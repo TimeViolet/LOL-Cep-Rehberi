@@ -1,0 +1,16 @@
+# Gizli anahtarlar ve yerel ortam değişkenleri
+.env
+.env.*
+
+# Rehber güncelleyici test ve yedek klasörleri
+data/_dry_run/
+data/_backup/
+
+# Python önbellekleri
+__pycache__/
+*.py[cod]
+*$py.class
+
+# İşletim sistemi artıkları
+.DS_Store
+Thumbs.db

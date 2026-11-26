@@ -1,0 +1,466 @@
+{
+  "card_class": "dict-card",
+  "role_badge_html": "Rehber",
+  "title_html": "📖 Genel Sözlük &amp; Kapanış: Ortak Kurallar, Terimler, Kısaltmalar, Delme &amp; Ödül Rehberi (v6.4 - 26.23 Yaması)",
+  "sections": [
+    {
+      "id": 0,
+      "section_class": "section-block",
+      "title_class": "section-title title-rune",
+      "title_html": "🔗 0. 13 Şampiyonda Senaryo Ortaklığı &amp; 🔄 Esnek Rol (Flex) Şeması Özeti (26.23 Güncel)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "rune-why-box r-common",
+          "style": "",
+          "html": "<strong>1. 3 Ana Senaryoda Anahtar Rünü Ortak Kalanlar (3 Şampiyon):</strong> <span class=\"rune-tag\">Ortak Çekirdek</span> <strong>Mordekaiser</strong> (Yenilmez), <strong>Samira</strong> (Yenilmez) ve <strong>Nilah</strong> (Yenilmez — Standart/Nükleer'de İlham: Nakit İade + Kozmik Sezgi; Ön Hat/Kriz'de Azim: İkinci Şans + Canlandır). Bu 3 şampiyonda Standart, Nükleer veya Tank fark etmeksizin anahtar rün ortak kalır."
+        },
+        {
+          "tag": "div",
+          "class": "rune-why-box",
+          "style": "",
+          "html": "<strong>2. ⚖️ Standart ve 🔨 Tank Rünü Ortak Olup Nükleer / Kriz'de Değişenler (6 Şampiyon):</strong> <span class=\"rune-tag\">6 Şampiyon</span> <strong>Dr. Mundo</strong> (Hortlağın Pençesi + Hızını Al &rarr; menzilliye Ayağı Çabuk), <strong>Vi</strong> (Yenilmez &rarr; Keskin Sağanak), <strong>Viego</strong> (Yenilmez &rarr; Keskin Sağanak / alternatif Saldırıya Devam), <strong>Sylas</strong> (Yenilmez &rarr; Elektrik Ver), <strong>Jhin</strong> (Ayağı Çabuk &rarr; Kara Hasat), <strong>Morgana</strong> (Sihirli Yıldız &rarr; Kara Hasat / Kriz'de Muhafız alternatifi)."
+        },
+        {
+          "tag": "div",
+          "class": "rune-why-box",
+          "style": "",
+          "html": "<strong>3. ⚖️ Standart ve 💥 Nükleer Rünü Ortak Olup Tank / Kriz'de Değişenler (3 Şampiyon) + Briar:</strong> <span class=\"rune-tag\">3 Şampiyon + Briar</span> <strong>Nasus</strong> (Ayağı Çabuk &rarr; Tank'ta Hortlağın Pençesi / Kriz'de Sihirli Yıldız), <strong>Diana</strong> (Elektrik Ver &rarr; Yenilmez), <strong>Talon</strong> (Elektrik Ver &rarr; Yenilmez). <strong>Briar</strong> ise Standart'ta Saldırıya Devam, Nükleer'de Keskin Sağanak, Tank'ta Yenilmez alır."
+        },
+        {
+          "tag": "div",
+          "class": "rune-why-box r-only-flex",
+          "style": "",
+          "html": "<strong>4. 🔄 İkincil Ana Roller &amp; Deneysel / Off-Meta Flex Dönüşümünün 3 Temel Kuralı:</strong> <em>(Not: Diana, Talon ve Sylas Orman ile Morgana Orta gerçek ikincil rollerdir; Mundo/Morde/Nasus/Morgana Orman, Nasus/Sylas/Jhin Destek ve Vi/Viego/Briar/Samira/Nilah/Jhin tekli koridor seçimleri ise yalnızca deneysel/off-meta ve durumsal seçeneklerdir)</em><br />\n              • <strong>Koridordan &rarr; Ormana Geçiş (Mundo, Morde, Nasus, Diana, Sylas, Talon, Morgana):</strong> Ormanda <em>İkinci Şans / Kemik Zırh</em> canavarlara karşı çalışmaz; yan ağaca 300G çizme ekonomisi sağlayan <strong>İlham (Sihirli Pabuçlar + Hızını Al / Kozmik Sezgi)</strong> çekilir ve ilk eşya kamp hızı veren <strong>Çelikyürek / Günateşi / Liandry / Nashor / Gündüz ve Gece / Youmuu / Karartma / Hisaryıkan / Kara Ateş Meşalesi</strong> olur.<br />\n              • <strong>Ormandan &rarr; Üst/Orta Koridora Geçiş (Vi, Viego, Briar) &amp; Alt Koridordan &rarr; Tekli Koridora Geçiş (Samira, Nilah, Jhin):</strong> Yan ağaca koridor takasında hayatta tutan <strong>Azim (Kemik Zırh / İkinci Şans + Canlandır / Kalkan Darbesi)</strong> ve 3. küçük rüne <strong>65 Sabit Can</strong> alınır; 1. eşya <strong>Kararma / Mahvolmuş Kral / Kanasusamış / Statik Hançer</strong> olur.<br />\n              • <strong>Destek (Sup) Flex Geçişi (Nasus, Sylas, Jhin):</strong> 1. yuva <strong>Dünya Atlası</strong> (<em>Semavi Muhalefet / Kana Susamış Şarkı / Zak'Zak</em>) ile ayrıldığı için 3333G'lik pahalı eşyalar (Üçlü Kuvvet vb.) yerine doğrudan ucuz görev/işlev eşyalarına (<strong>Donmuş Yürek / Roketkemer / Youmuu + Bombardıman</strong>) geçilir."
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "section_class": "section-block",
+      "title_class": "section-title title-vamp",
+      "title_html": "🩸 1. Üç Vampir Tipine Karşı Kurallar &amp; Ağır Yara Değişim Planı",
+      "container_class": "vamp-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "vamp-box",
+          "style": "",
+          "html": "<strong>1. Vladimir / Swain (AP Yetenek Vampiri):</strong> <span class=\"vamp-tag\">Dikenli Yelek Çalışmaz!</span> Dikenli Yelek yalnızca rakip sana <strong>Düz Vuruş</strong> yaptığında çalışır ve Zırh verir; Vlad ise düz vurmadan Q/R ile iyileşir. Bu eşleşmelerde <strong>Celladın Çağrısı (800G - AD)</strong>, <strong>Bilinmezlik Küresi (800G - AP)</strong> veya <strong>Tutuştur</strong> gerekir. Barı kırmızıya (3. Q) döndüğünde 2,5 sn geri çekil!"
+        },
+        {
+          "tag": "div",
+          "class": "vamp-box",
+          "style": "",
+          "html": "<strong>2. Warwick / Briar / Irelia (AD Düz Vuruş Vampiri):</strong> <span class=\"vamp-tag\">%50 ve %25 Can Kuralı</span> Dikenli Yelek + Çelik Kaplamalı Çizme doğrudan çalışır. Ancak Warwick'in canı <strong>%50'nin altındayken pasif iyileştirmesi artar</strong> ve canı <strong>%25'in altındayken iyileştirme pasif hasarının %250'sine (yani 2,5 katına) çıkar!</strong> Sersemletme (CC) ve Ulti/Bitiriş hasarını savaş başında harcamayıp canı azaldığında bu pencereye sakla."
+        },
+        {
+          "tag": "div",
+          "class": "vamp-box",
+          "style": "",
+          "html": "<strong>3. Aatrox &amp; Rhaast (Azaltma Sonrası Hasar Sömürüsü) vs. Illaoi (Dokunaç İsabetiyle Eksik Can İyileşmesi):</strong> <span class=\"vamp-tag\">Aatrox/Rhaast &ne; Illaoi!</span> <strong>Aatrox ve Rhaast</strong> rakip şampiyona verdikleri <strong>azaltma sonrası (post-mitigation) fiziksel hasarın yüzdesi kadar</strong> iyileşir; bu yüzden Zırh (Çelik Kaplamalı Çizme / Donmuş Yürek / Ölümün Dansı) aldığında verdikleri hasar düşer ve <strong>iyileşmeleri de doğrudan azalır</strong>. <strong>Illaoi'nin pasif iyileştirmesi ise verdiği hasara bağlı değildir:</strong> Bir dokunaç rakip şampiyona veya E ile çekilen ruha isabet ettiğinde hedefin zırhından bağımsız olarak Illaoi'nin <strong>eksik canının %4,5'i</strong> kadar iyileştirir; bu yüzden dokunaçtan kaçınmak ve aktif Ağır Yara uygulamak gerekir. Aatrox Q1 ve Q2 kaldırırken ise doğrudan içine/arkasına kayarak keskin uçtan kaçın."
+        },
+        {
+          "tag": "div",
+          "class": "vamp-box",
+          "style": "border-left-color:var(--win-gold); background:rgba(241, 196, 15, 0.1);",
+          "html": "<strong>🔄 4. Evrensel Ağır Yara Yedek Kuralı (Yazılı Eşya Buildde Yoksa Ne Değişir?):</strong><br />\n              • <strong>Adım 1 (Erken Oyun):</strong> İlk 3 çekirdek eşya yuvasını (<strong>[1]</strong>, <strong>[2] Çizme</strong>, <strong>[3]</strong>) geciktirmeden yalnızca <strong>800G alt parçayı</strong> (<em>Dikenli Yelek / Celladın Çağrısı / Bilinmezlik Küresi</em>) alıp 5. veya 6. eşyaya kadar beklet <em>(Dikenli Yelek yalnızca rakip normal saldırı yaptığında Ağır Yara uygular; Vlad/Swain veya Illaoi dokunaçlarına karşı kendi başına tetiklenmez ve takımda güvenilir alan etkili Ağır Yara varsa bireysel yükseltme şart değildir)</em>.<br />\n              • <strong>Adım 2 (AD Kritik &amp; Suikastçılar - Jhin, Samira, Nilah, Vi, Viego, Briar, Talon):</strong> Diziliminde <em>Dominik Efendi'nin Hürmetleri</em> veya <em>Serylda'nın Garezi</em> varsa ilgili yuvada doğrudan <strong>Fani Hatıratı (%30 Zırh Delme + %40 Ağır Yara)</strong> al. Diziliminde <em>Kara Balta</em> varsa Fani Hatıratı kilitlenir; bu durumda <strong>6. yuvadaki son savunma eşyasını (Koruyucu Melek / Ölümün Dansı / Sterak / Ruh Gömleği)</strong> çıkarıp <strong>Zaun Zincirkılıcı</strong> al.<br />\n              • <strong>Adım 3 (AP &amp; Tanklar - Mundo, Morde, Nasus, Diana, Sylas, Morgana):</strong> Yazılı eşya diziliminde yoksa <strong>5. veya 6. yuvadaki son savunma/esnek eşyayı</strong> (Tankta: <em>Şahbaz Jak'Sho / Sonsuz Çaresizlik / Randuin</em> &rarr; <strong>Çivili Zırh</strong>; AP'de: <em>Gölgealev / Rylai / Kozmik Hızlandırıcı / Ruh Gömleği</em> &rarr; <strong>Morellonomikon</strong>) değiştir."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section_class": "section-block",
+      "title_class": "section-title title-rune",
+      "title_html": "🔮 2. Rün Seçim Mantığı, Hakimiyet/Büyücülük Alt Rünleri &amp; 🔹 3 Küçük Rün Parçası",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "rune-why-box",
+          "style": "",
+          "html": "<strong>Kemik Zırh vs. İkinci Şans &amp; Canlandır Koşulu:</strong> <span class=\"rune-tag\">Azim Ağacı</span> Karşında <strong>Riven, Renekton, Sett, Zed, Talon, Fizz, Pantheon</strong> gibi kısa sürede çoklu vuruş yapan ani takasçılar varsa <strong>Kemik Zırh</strong> al. Uzaktan tekli vuruşlarla dürten <strong>Teemo, Vayne, Vladimir, Viktor, Syndra, Caitlyn</strong> gibi rakiplere karşı ise <strong>İkinci Şans</strong> tercih et. <strong>Canlandır</strong> rünü temel olarak <strong>%5 iyileştirme/kalkan gücü</strong> verir; hedef veya kendi canın <strong>%40'ın altındayken ilave %10 çarpan</strong> eklenir (toplam yaklaşık <strong>%15,5</strong> artış)."
+        },
+        {
+          "tag": "div",
+          "class": "rune-why-box",
+          "style": "",
+          "html": "<strong>Son Direniş vs. Son Darbe, Altıncı His / Acı Hatıra / Derin Totem &amp; Aksiyom Üstadı:</strong> <span class=\"rune-tag\">İsabet, Hakimiyet &amp; Büyücülük</span> Kendi canı azaldığında savaşmaya devam edenlerde (<strong>Mundo, Morde, Nasus, Briar, Sylas, Samira, Nilah</strong>) genellikle <strong>Son Direniş</strong>; rakibi ani komboyla bitirenlerde (<strong>Vi, Viego, Jhin</strong>) <strong>Son Darbe</strong> seçilir. Çalıdan pusu kuranlarda (<strong>Vi, Briar, Diana, Talon</strong>) <strong>Altıncı His</strong>, ziynet hızı odaklılarda (<strong>Sylas, Jhin, Morgana</strong>) <strong>Acı Hatıra</strong>, nehir/rakip orman totemlerini uzatmak isteyen destek/ormancılarda <strong>Derin Totem</strong> alınır. Büyücülükteki <strong>Aksiyom Üstadı</strong> ise Ulti hasarını/iyileştirmesini/kalkanını artırıp skorlarda Ulti bekleme süresini iade eder (<strong>Talon ve Morgana</strong> için güçlü alternatif)."
+        },
+        {
+          "tag": "div",
+          "class": "rune-why-box r-shards",
+          "style": "",
+          "html": "<strong>🔹 Sağ Alttaki 3 Küçük Rün Parçası Seçim Kuralları (26.23 Güncel):</strong><br />\n              • <strong>1. Satır (Hücum):</strong> Düz vuruş ve pasif hızı gerekenlere (<strong>Morde, Vi, Viego, Samira, Nilah</strong> ve Orman Flex <strong>Mundo/Nasus/Diana</strong>) <strong>%10 Saldırı Hızı</strong>; tek kombo, W hızı veya sabit şarjör yapısı olanlara (<strong>Briar, Diana, Talon, Jhin</strong>) <strong>9 Değişken Kuvvet</strong>; Q/W/E bekleme süresi kritik olanlara (<strong>Mundo, Nasus, Sylas, Morgana</strong>) <strong>8 Yetenek Hızı</strong>.<br />\n              • <strong>2. Satır (Esnek):</strong> Hasar taşıyıcılarının tamamına <strong>9 Değişken Kuvvet</strong>; <strong>Mundo ve Nasus</strong>'a <strong>Büyüyen Can</strong>; <strong>Jhin</strong>'e <strong>%2 Hareket Hızı</strong>.<br />\n              • <strong>3. Satır (Savunma):</strong> 1-3. seviyede koridorda sert takasa gireceksen (<strong>Talon, Sylas, Diana, Jhin, Samira, Nilah, Morgana</strong> ve Koridor Flex <strong>Vi/Viego/Briar</strong>) <strong>65 Sabit Can</strong>; ormanda ve 6. seviyeyi bekleyenlerde (<strong>Mundo, Morde, Vi, Viego, Briar</strong> ve Orman Flex'lerin tamamı) <strong>Büyüyen Can</strong>; karşıda ağır CC/Yavaşlatma varsa (<strong>Nasus</strong>) <strong>%10 Sıvışma ve Yavaşlatma Direnci</strong>."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section_class": "section-block",
+      "title_class": "section-title title-win",
+      "title_html": "💰 3. İlk Üsse Dönüş Altın Eşikleri (Ne Zaman B Atılır?)",
+      "container_class": "item-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "gold-box",
+          "style": "",
+          "html": "<strong>• 800G Eşiği (Anti-Vampir &amp; Zırh):</strong> <span class=\"gold-tag\">800G</span> <strong>Dikenli Yelek</strong> (Mundo/Morde/Nasus), <strong>Celladın Çağrısı</strong> (Vi/Viego/Briar/Talon), <strong>Bilinmezlik Küresi</strong> (Diana/Sylas/Morgana). İlk dönüşte 800G'ye al, 5. eşyaya kadar yükseltmeden beklet."
+        },
+        {
+          "tag": "div",
+          "class": "gold-box",
+          "style": "",
+          "html": "<strong>• 850G - 900G Eşiği (Pırıltı, Kamp Yakma &amp; İlk Güç):</strong> <span class=\"gold-tag\">850G</span> <strong>İnfilak Değneği</strong> (Mordekaiser) veya <strong>Tiamat tamamlaması</strong> (Uzun Kılıç başlayan Talon için) | <span class=\"gold-tag\">900G</span> <strong>Pırıltı / Sheen</strong> (Nasus, Sylas, Diana, Vi, Viego), <strong>Vampirî Asa</strong> (Viego, Briar, Samira, Nilah), <strong>Bami'nin Alevi</strong> (Mundo Orman/Orta), <strong>Kader Külleri</strong> (Morde/Diana/Morgana Orman/Orta Flex), <strong>Buzul Örtü</strong> (Nasus Off-Meta Destek Flex) ve <strong>Ionia Çizmeleri</strong> (Morgana)."
+        },
+        {
+          "tag": "div",
+          "class": "gold-box",
+          "style": "",
+          "html": "<strong>• 1000G - 1100G Eşiği (Suikastçı, Hız &amp; AP Patlaması):</strong> <span class=\"gold-tag\">1000G</span> <strong>Dişli Kama</strong> (Vi, Briar, Talon, Jhin, Samira, Nilah), <strong>Atiklik Çizmeleri</strong> (Jhin, Mundo) | <span class=\"gold-tag\">1100G</span> <strong>Hextech Alternatör</strong> (Diana, Sylas) ve <strong>Sihirbaz Pabuçları (1100 Altın)</strong>."
+        },
+        {
+          "tag": "div",
+          "class": "gold-box",
+          "style": "",
+          "html": "<strong>• 1200G - 1300G Eşiği (Zırh Çizmesi, Dalga Silme, Kritik &amp; CC Kırma):</strong> <span class=\"gold-tag\">1200G</span> <strong>Çelik Kaplamalı Çizmeler (1200 Altın)</strong>, <strong>Tiamat</strong> (sıfırdan alanlar için) ve <strong>Kayıp Cilt</strong> (Morgana) | <span class=\"gold-tag\">1300G</span> <strong>TEK Kılıcı</strong> (Jhin, Samira, Nilah için güçlü dönüş) ve <strong>Cıva Kuşak</strong> (ağır bastırma tehditlerine karşı erken savunma)."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section_class": "section-block",
+      "title_class": "section-title title-gold",
+      "title_html": "🥾 4. Çizme Seçim Mantığı, 2026 Sezonu 5 Rol Görevi &amp; Geç Oyun Çizme Kuralı",
+      "container_class": "item-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "item-why-box",
+          "style": "",
+          "html": "<strong>Çelik Kaplamalı vs. Merkür vs. Atiklik vs. Ionia vs. Sihirbaz Pabuçları vs. Obur Çizmeler:</strong> Düz vuruş ağırlıklı rakiplere (WW, Irelia, Yasuo, 2+ nişancı) <strong>Çelik Kaplamalı Çizmeler</strong>; kaldırılabilir ağır CC'ye (Leona, Morgana) <strong>Merkür'ün Adımları</strong>; yavaşlatmalara (Nasus, Ashe, Aatrox W) <strong>Atiklik Çizmeleri</strong>; yetenek ve sihirdar büyüsü hızı için <strong>Ionia Çizmeleri</strong>; düz büyü nüfuzu için <strong>Sihirbaz Pabuçları</strong>; çatışma içi mutlak sömürü ile sürdürülebilirlik arayan saldırgan dövüşçü/nişancılarda (Samira, Nilah) ise <strong>Obur Çizmeler</strong> tercih edilebilir."
+        },
+        {
+          "tag": "div",
+          "class": "item-why-box",
+          "style": "",
+          "html": "<strong>💰 2026 Sezonu 5 Rol Görevi &amp; Dk. 35+ Geç Oyun Çizme Kuralı:</strong><br />\n              • <strong>Üst Koridor:</strong> Azami seviye sınırı <strong>20. seviyeye</strong> yükselir ve güçlendirilmiş <strong>Işınlan</strong> kazanılır.<br />\n              • <strong>Orta Koridor:</strong> Ücretsiz <strong>3. Aşama (Tier 3) Çizme</strong> yükseltmesi ve güçlendirilmiş hızlı <strong>4 sn dönüş</strong> kazanılır (3. Aşama çizme pasifi nedeniyle genellikle korunur).<br />\n              • <strong>Alt Koridor (Nişancı - Jhin, Samira, Nilah):</strong> Çizmeler ayrı <strong>7. Rol Görevi yuvasına</strong> taşınır; böylece çizmeyi satmadan <strong>6 Efsanevi eşya + çizme</strong> kullanılır—alt koridor nişancılarında çizmeleri satma!<br />\n              • <strong>Destek &amp; Orman:</strong> Destek rol görevinde <strong>40G Kontrol Totemi (özel yuvada 2 adet)</strong>; Ormanda ise pet evrimiyle orman/nehir hareket hızı ve <strong>600 &rarr; 1000 &rarr; 1400 Çarp</strong> gelişimi açılır. Dk. 35+ son oyunda diğer rollerde önce 500G <strong>İksir</strong> al; çizme satıp 6. Efsanevi eşyaya (Tank: <em>Ölü Adamın Zırhı / Doğanın Kudreti</em>, AP: <em>Kozmik Hızlandırıcı / Lich Boğan</em>, Suikastçı: <em>Youmuu / Kibir</em>) yalnızca hareket hızı ihtiyacı karşılanabiliyorsa geç."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section_class": "section-block",
+      "title_class": "section-title title-cyan",
+      "title_html": "🌊 5. Minyon Dalgası Yönetimi (4 Temel Dalga Kuralı)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "wave-box",
+          "style": "",
+          "html": "<strong>1. Dondurma (Freeze - +4 Büyücü Minyon Kuralı):</strong> Rakip minyon sayısı seninkinden <strong>4 büyücü minyon fazlaysa</strong>, dalgayı kendi kule menzil çizginin hemen dışında tutup yalnızca son vuruş (last hit) yapmaktır. <strong>Nasus, Mundo, Samira, Nilah ve Sylas</strong> için hem ormancı baskınından korunma hem de rakibi deneyim/altından uzak tutma yöntemidir."
+        },
+        {
+          "tag": "div",
+          "class": "wave-box",
+          "style": "",
+          "html": "<strong>2. Yavaş İttirme (Slow Push - Büyük Dalga Kurma):</strong> Kendi kulenin önünden başlayan dalgada minyonlara yetenek atmadan yalnızca son vuruş yaparak <strong>2-3 dalgayı üst üste biriktirmektir</strong>. Erken seviyelerde yanında büyük bir minyon dalgası varken rakibin uzun takasa girmesi zorlaşır (rakibin seviye/eşya üstünlüğü, güçlü alan etkili dalga temizliği, savuşturma veya ormancı desteği varsa dikkatli ol)."
+        },
+        {
+          "tag": "div",
+          "class": "wave-box",
+          "style": "",
+          "html": "<strong>3. Kuleye Çakma &amp; Sıfırlama (Crash &amp; Reset):</strong> Üsse dönmeden (Recall) veya haritada gezmeye (Roam / Ejderha) gitmeden önce tüm yeteneklerinle dalgayı hızla eritip <strong>rakip kulenin altına sokmaktır</strong>. Böylece sen üsten dönene kadar kule senin minyonlarını keser ve rakip dalgayı karşılayıp itemez."
+        },
+        {
+          "tag": "div",
+          "class": "wave-box",
+          "style": "",
+          "html": "<strong>4. Geri Sekme (Bounce):</strong> Dalgayı rakip kuleye tam çaktığında (Crash), bir sonraki dalga rakip kule önünde birikir ve sana doğru geri itmeye başlar. Bu anda <strong>ileri yürüyüp minyonlara vurma!</strong> Yeni minyon dalgası 30 saniyede bir doğar; karşı kuleye çarpan dalganın senin kulenin önüne geri gelmesi koridor uzunluğuna, minyon sayısına ve rakibin müdahalesine bağlı olarak <strong>1–3 dalga (yaklaşık 30–90 saniye)</strong> sürebilir ve sana <strong>Freeze</strong> fırsatı verir."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section_class": "section-block",
+      "title_class": "section-title title-vision",
+      "title_html": "👁️ 6. Görüş, Kontrol Totemi (75G / Destekte 40G) &amp; Ziynet Kuralları (26.23 Güncel)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "vision-box",
+          "style": "",
+          "html": "<strong>1. Hangi Şampiyon Hangi Ziyneti Alır? (Kırmızı vs. Mavi vs. Sarı):</strong><br />\n              • <strong>🔴 Kırmızı Tarayıcı (Kâhin Merceği):</strong> <strong>Vi, Viego, Talon, Diana, Sylas ve Morgana</strong> — Çalıdan pusu kuran ve baskın atan şampiyonlar ilk/ikinci dönüşte Kırmızı Tarayıcıya geçer.<br />\n              • <strong>🔵 Mavi Küre (Uzak Görüş - 9. Seviye+):</strong> <strong>Jhin, Samira, Nilah (ve duruma göre Nasus)</strong> — Karanlık çalıya yüz yüze girmemek (Facecheck yapmamak) için 9. seviyeden sonra duruma göre Mavi Küreye geçilebilir.<br />\n              • <strong>🟡 Sarı Totem:</strong> <strong>Mundo, Mordekaiser, Briar</strong> (yan koridor iterken veya cinnette çalı görüşü için) ve <strong>Samira</strong> (erken koridor savaşlarında rakibin kaçtığı çalıya anlık hedef görüşü atıp E basabilmek için Sarı Totemi hazır tutar)."
+        },
+        {
+          "tag": "div",
+          "class": "vision-box",
+          "style": "",
+          "html": "<strong>2. Kontrol Totemi Fiyatı (75 Altın / Destek Görevinde 40 Altın) &amp; Yerleşim:</strong><br />\n              • <strong>Fiyat ve Destek Rolü Görevi İstisnası:</strong> Standart Kontrol Totemi fiyatı <strong>75 Altın</strong>dır. <strong>2026 Destek Rol Görevini</strong> tamamlayan oyuncular için Kontrol Totemi fiyatı <strong>40 Altın</strong> olur ve görev yuvasında <strong>2 adet Kontrol Totemi</strong> taşınabilir.<br />\n              • <strong>Koridor ve Hedef Öncesi:</strong> Koridoru kendi tarafında dondurduysan <strong>kendi Üçlü Çalına (Tri-Bush)</strong>, itiyorsan <strong>Nehir Piksel Çalısına</strong> koy. Ejderha / Kurtçuk / Baron çıkmadan 1 dk önce <strong>çukur içine</strong> veya <strong>ölüm çalısına</strong> yerleştir; rakip totemi kırmaya yürüdüğünde Vi/Diana/Talon/Morgana ile yakalama ara."
+        },
+        {
+          "tag": "div",
+          "class": "vision-box",
+          "style": "",
+          "html": "<strong>3. Kararmış Toteme Vurmama Tuzağı (Baron/Ejderha Kuralı):</strong> Çukurun içine <strong>Kontrol Totemi</strong> attığında rakibin sarı totemleri devre dışı kalır (kararır) ve görüş vermez. <strong>Hedef kesilirken bu kararmış totemlere saldırma!</strong> Devre dışı kalmış toteme saldırmak, saldıran şampiyonları ve çukur içini (destansı canavarın can barı dahil) birkaç saniyeliğine rakip takıma doğrudan görünür kılar."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section_class": "section-block",
+      "title_class": "section-title title-shield",
+      "title_html": "🛡️ 7. Kalkan Kırma, 3 Kalkan Türü, Gölgealev &amp; Kalkan Süreleri (26.23 Güncel)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "shield-box",
+          "style": "",
+          "html": "<strong>1. AD Şampiyonlarda Yılan Dişi (2500G) &amp; 3 Kalkan Türü Ayrımı:</strong><br />\n              • <strong>Normal / Fiziksel Kalkanlar (Lulu E, Karma E, Janna E, Shen R, Sett W, Tahm Kench E, Sterak, Ölümsüz Kalkanyay, Bariyer):</strong> <strong>Talon, Vi, Briar, Viego ve Nilah</strong> yakın dövüşçü oldukları için mevcut normal kalkanları ve takip eden <strong>3 saniye</strong> içinde kazanılan yeni normal kalkanları <strong>%50 azaltır</strong> (menzilli Jhin ve Samira'da <strong>%35</strong> azaltır).<br />\n              • <strong>Büyü Hasarı Kalkanları vs. Yetenek Kalkanları (Spell Shield):</strong> <strong>Morgana E (100–300 + %70 YG), Galio W (26.23'te azami canın %8–%20'si), Malmortius'un Ağzı ve Kaenic Rookern</strong> yalnızca büyü hasarını emen <em>Büyü Hasarı Kalkanı</em>dır; <strong>Banshee'nin Duvağı, Gecenin Kıyısı, Sivir E ve Nocturne W</strong> ise tek bir yeteneği iptal eden <em>Yetenek Kalkanı</em>dır. <strong>Yılan Dişi bu iki grubu da azaltmaz;</strong> büyü hasarı kalkanları büyü hasarıyla, yetenek kalkanları ise ana kontrol/hasar yeteneğinden önce düşük bedelli bir dürtme yeteneğiyle düşürülür."
+        },
+        {
+          "tag": "div",
+          "class": "shield-box",
+          "style": "",
+          "html": "<strong>2. AP Şampiyonlarda Gölgealev Gerçeği (Kalkan Kırmaz &amp; İnfaz Değildir!):</strong><br />\n              <strong>Gölgealev (Shadowflame)</strong> kalkan kırmaz ve bir infaz eşyası değildir; canı <strong>%40'ın altındaki</strong> hedeflere karşı büyü hasarının ve gerçek hasarın <strong>%20 artışla kritik vurmasını</strong> sağlar. Oyunda AP şampiyonlar (<strong>Mordekaiser, Diana, Sylas, Morgana</strong>) için normal kalkan kıran bir eşya yoktur."
+        },
+        {
+          "tag": "div",
+          "class": "shield-box",
+          "style": "",
+          "html": "<strong>3. Kalkan Süreleri &amp; Bekleme Kuralı:</strong><br />\n              <strong>Tahm Kench E: 2,5 saniye</strong>, <strong>Bariyer: 2,5 saniye</strong>, <strong>Sett W: 3 saniye boyunca hızla eriyen kalkan</strong> ve <strong>Shen R: 5 saniye</strong> sürer. Kısa süreli bir kalkan açıldığında en yüksek hasarlı vuruşunu (Morde Tekli Q, Mundo E+Hydra, Diana R, Sylas E2, Jhin 4. Mermi) kalkan sönene kadar bekletip ardından vurabilirsin; ancak <strong>Shen R 5 saniye sürdüğü için</strong> kısa sürede kendiliğinden biteceğini varsayma."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section_class": "section-block",
+      "title_class": "section-title title-wall",
+      "title_html": "🧱 8. 13 Şampiyonda Duvar Atlama &amp; Yetenek + Sıçra Etkileşimleri (26.23 Güncel)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "wall-box",
+          "style": "",
+          "html": "<strong>1. Doğrudan (Hedefsiz) Duvar Geçenler (5 Şampiyon):</strong><br />\n              • <strong>Vi (Q):</strong> Normal/orta duvarların üstünden geçer (duvarı aşarken menzil yalnızca <strong>+50 birim</strong> uzar; aşırı kalın blokları aşamaz).<br />\n              • <strong>Talon (E):</strong> Farklı duvarlar arasında <strong>2 sn genel bekleme süresi</strong>, aynı duvarı tekrar kullanmak için E seviyesine göre <strong>160 / 135 / 110 / 85 / 60 sn bekleme süresi</strong> vardır (beklemedeki duvarda sönen bir çerçeve görünür).<br />\n              • <strong>Briar (W1) &amp; Sylas (E1):</strong> Briar W1 yönlü atılımıyla ince duvarları ve uygun açıları geçebilir; Sylas E1 ince ve orta duvarlardan geçer (<em>Hextech Roketkemer atılması duvardan geçmez!</em>).<br />\n              • <strong>Viego (Yalnızca R):</strong> Viego <strong>W (Hortlağın Dişleri) ile hiçbir duvardan geçemez</strong>; yalnızca Ultisi (R) veya ele geçirdiği ruhun duvar aşan yeteneğiyle duvar aşar."
+        },
+        {
+          "tag": "div",
+          "class": "wall-box",
+          "style": "",
+          "html": "<strong>2. Duvar Arkasında Hedef / Kamp / Totem Varsa Geçenler &amp; Briar W+Q Kuralı:</strong><br />\n              • <strong>Diana (Q+E):</strong> Duvar arkasındaki orman kampına Q atıp aydınlatır ve E (Ay Koşusu) ile uçar.<br />\n              • <strong>Samira (E):</strong> Duvar arkasındaki <strong>rakip birime, yapıya veya orman canavarına</strong> kayarak duvarı geçer (dost birime atlayamaz).<br />\n              • <strong>Nilah (E):</strong> Duvar arkasındaki rakibe, canavara veya <strong>dost birime</strong> menzil ve duvar kalınlığı uygunsa kayarak duvarı geçer.<br />\n              • <strong>Briar (Q):</strong> Duvar arkasındaki birim/toteme Q basarak duvar aşar. <strong>Kritik W+Q Kuralı:</strong> W (Cinnet) normalde şampiyonlara öncelik verir; ancak W sırasındayken Q'yu minyon veya canavar gibi şampiyon dışı bir hedefe atarsan şampiyon kilidi kalkar ve öncelik sırası yakındaki hedef grubuna döner.<br />\n              • <strong>Sylas (E2) &amp; Vi (R):</strong> Duvar arkasındaki rakibe kilitlenip duvarı aşar. <em>(Mundo, Morde, Nasus, Jhin ve Morgana yetenekle duvar geçemez).</em>"
+        },
+        {
+          "tag": "div",
+          "class": "wall-box",
+          "style": "",
+          "html": "<strong>3. Tepki Süresini Kısaltan Yetenek + Sıçra (Animasyon Taşıma) Etkileşimleri:</strong><br />\n              • <strong>Vi (Q Tutarken &rarr; Sıçra) &amp; Viego (W Tutarken &rarr; Sıçra):</strong> Mesafe, görüş ve zamanlamaya bağlı olarak rakibin tepki penceresini daraltır.<br />\n              • <strong>Mordekaiser (Q &rarr; Sıçra) &amp; Morgana (Q &rarr; Sıçra):</strong> Mordekaiser Q'da gürzün vuruş alanını yeni konuma taşır; Morgana Q'da atışın çıkış noktasını ileri taşıyarak tepki süresini kısaltır.<br />\n              • <strong>Talon (W &rarr; Sıçra), Diana (R &rarr; Sıçra) &amp; Sylas (E2 &rarr; Sıçra):</strong> Talon W'nun çıkış açısını Sıçra ile taşır; Diana R çekiş alanını Sıçra sonrası yeni konuma taşır; Sylas zincir havadayken açıyı değiştirir.<br />\n              • <strong>Samira &amp; Nilah (R Dönerken &rarr; Sıçra):</strong> İkisinin de Ultisi Sıçra atınca bozulmaz, alanını yeni konuma taşır.<br />\n              • <strong>Jhin (W &rarr; Sıçra İstisnası):</strong> Jhin'de W atışı Sıçra öncesi ilk basıldığı noktadan çıkar; Sıçra yalnızca Jhin'in kendi konumunu değiştirir."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section_class": "section-block",
+      "title_class": "section-title title-pen",
+      "title_html": "🧮 9. Direnç İşlem Sırası, Delme Matematiği &amp; 3 Kilitli Eşya Grubu (26.23 Güncel)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "pen-box",
+          "style": "",
+          "html": "<strong>1. Hasar Hesabında Direnç İşlem Sırası &amp; AD Zırh Delme:</strong><br />\n              • <strong>4 Adımlı İşlem Sırası:</strong> 1. Düz Direnç Azaltma &rarr; 2. Yüzdelik Direnç Azaltma &rarr; 3. Yüzdelik Delme / Nüfuz &rarr; 4. Düz Zırh Deşme (<em>1:1 sabit zırh yok sayma</em>) / Düz Büyü Nüfuzu. Yüzdelik delme düz deşmeden <strong>önce</strong> işlediği için ikisini birlikte bulundurmak düz deşmenin verimini düşürmez.<br />\n              • <strong>Seçim Kuralı &amp; Dominik Dev Katili:</strong> Rakibin toplam zırhına, ilave canına ve iyileştirme gücüne göre 3.–5. yuvada <strong>Dominik Efendi'nin Hürmetleri (%35 Delme + en fazla 1500 ilave canda %15'e kadar Dev Katili hasarı)</strong>, <strong>Serylda'nın Garezi (%35 Delme + %50 can altı yavaşlatma)</strong>, <strong>Kara Balta (5 yükte %30 Gerçek Zırh Azaltma)</strong> veya <strong>Fani Hatıratı (%30 Delme + %40 Ağır Yara)</strong> tercih edilir.<br />\n              • <strong>26.23 Voltaik Döngükılıç Notu:</strong> 26.23 yamasıyla <em>Voltaik Döngükılıç</em> tetiklenme hasarı yakın dövüşte hedefin mevcut canının <strong>%8</strong>'ine, menzillide <strong>%6</strong>'sına çekildiğinden tekli dürtme yerine tam kombo ve yavaşlatma kurulumlarında değerlendirilir."
+        },
+        {
+          "tag": "div",
+          "class": "pen-box",
+          "style": "",
+          "html": "<strong>2. AP Şampiyonlarda Düz Nüfuz vs. Yüzdelik Nüfuz (Gölgealev vs. Hiçlik / Kan Dökücü / Makber):</strong><br />\n              • <strong>Sihirbaz Pabuçları (12) + Gölgealev (15) = 27 Düz Büyü Nüfuzu</strong> MR almayan kırılganlara yüksek hasar vurur.<br />\n              • Rakip <strong>Merkür'ün Adımları, Sihiriçen veya Aklın Sonu</strong> gibi MR eşyaları biriktirdiğinde <strong>Hiçlik Değneği (%40 Büyü Nüfuzu)</strong>, AP dövüşçülerde Can + Yetenek Hızı veren <strong>Kan Dökücünün Laneti (büyü hasarıyla yüklenerek %30'a kadar MR azaltma)</strong> veya <strong>Makber Çiçeği (%30 Büyü Nüfuzu + Yetenek Hızı + skor halkası)</strong> çok daha yüksek verim sağlar."
+        },
+        {
+          "tag": "div",
+          "class": "pen-box",
+          "style": "",
+          "html": "<strong>3. Doğal Direnç Kırma Yetenekleri, Çarpımsal Toplamlar &amp; 3 Kilitli Eşya Grubu:</strong><br />\n              • <strong>Nasus (E Alanı Rank 1-5: %30–%50):</strong> E5 (%50) + <strong>Serylda (%35)</strong> = <strong>%67,5</strong> | + <strong>Kara Balta (%30)</strong> = <strong>%65 Toplam Zırh Azaltma</strong>.<br />\n              • <strong>Vi (W Pasifi %20) &amp; Briar (Q Rank 5 %20 Zırh/MR):</strong> <strong>Kara Balta (%30)</strong> ile <strong>%44</strong>, <strong>Fani Hatıratı (%30)</strong> ile <strong>%44</strong>, <strong>Dominik (%35)</strong> ile <strong>%48</strong>.<br />\n              • <strong>Mordekaiser (E Pasifi Rank 1-5: %5–%15):</strong> E5 (%15) + <strong>Kan Dökücü (%30)</strong> veya <strong>Makber (%30)</strong> = <strong>%40,5</strong> | + <strong>Hiçlik Değneği (%40)</strong> = <strong>%49</strong>.<br />\n              • <strong>Nilah (Q Pasifi: dört kritik eşyasıyla tam kritik oranında %30):</strong> <strong>Dominik (%35)</strong> ile <strong>%54,5</strong> | <strong>Fani Hatıratı (%30)</strong> ile <strong>%51</strong> (Tahsildar'ın düz zırh deşmesi ayrı uygulanır).<br />\n              • <strong>Takım Azaltması vs. Kişisel Delme:</strong> <em>Nasus E, Vi W, Briar Q, Kara Balta ve Kan Dökücünün Laneti</em> hedefin gerçek direncini düşürerek <strong>tüm takıma yarar</strong>; <em>Dominik, Serylda, Fani Hatıratı, Nilah Q, Mordekaiser E, Hiçlik ve Makber</em> ise <strong>yalnızca kendi hasar hesabında</strong> geçerlidir.<br />\n              • <strong>Aynı Anda Alınamayan 3 Kilitli Grup:</strong> (1) <em>Dominik / Serylda / Fani Hatıratı / Kara Balta</em> | (2) <em>Hiçlik Değneği / Makber Çiçeği / Kan Dökücünün Laneti</em> | (3) <em>Sterak'ın Güvencesi / Ölümsüz Kalkanyay / Malmortius'un Ağzı</em>."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section_class": "section-block",
+      "title_class": "section-title title-bounty",
+      "title_html": "💰 10. Kelle Ödülü (Shutdown) &amp; Hedef Ödülleri Kuralları (26.23 Güncel)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "bounty-box",
+          "style": "",
+          "html": "<strong>1. Ödül Altını (Shutdown), Hedef Ödülleri &amp; 1'e 1 Takas Riski:</strong><br />\n              • <strong>Ödül Altını Nasıl Oluşur?:</strong> Ödül miktarı oyuncunun altın/skor kazancına ve genel maç durumuna göre dinamik hesaplanır; güncel tutar skor tablosundaki (<strong>Tab</strong>) göstergeden takip edilmelidir.<br />\n              • <strong>Azami Ödül, Dağılım &amp; Hedef Ödülleri:</strong> Azami şampiyon ödülü normal öldürme altınına (300G) ek olarak <strong>+700 Altın ek ödüle</strong> (toplam 1000G'a kadar) ulaşabilir ve doğrudan <strong>son vuruşu yapan rakibe</strong> gider (asist yapanlar ayrıca asist altını alır). Gerideki takım için <strong>Hedef Ödülleri (Objective Bounties)</strong> açıldığında kuleler ve destansı canavarlar tüm takıma ek geri dönüş altını kazandırır.<br />\n              • <strong>Stratejik Karar:</strong> Üzerinde yüksek ödül varken ödülü olmayan bir rakiple 1'e 1 takasa girmeden önce kendi ödül miktarını, hedefin değerini, ölüm sürelerini ve haritadaki yakın hedefleri tart."
+        },
+        {
+          "tag": "div",
+          "class": "bounty-box",
+          "style": "",
+          "html": "<strong>2. 13 Şampiyonun Tamamında (1-13) Ödül Sigortası Eşyaları:</strong><br />\n              Üzerinde yüksek ödül biriktiğinde oyun ve odak durumuna göre hasar eşyasını bir yuva erteleyip şu sigorta eşyalarını öne çekebilirsin:<br />\n              • <strong>Mordekaiser, Diana, Sylas, Morgana (AP):</strong> <strong>Zhonya'nın Kumsaati</strong> (veya 1600G <strong>Arayıcı'nın Kolluğu</strong>).<br />\n              • <strong>Vi, Viego, Briar, Talon (AD Orman/Orta):</strong> <strong>Sterak'ın Güvencesi, Ölümün Dansı, Gecenin Kıyısı veya Koruyucu Melek</strong>.<br />\n              • <strong>Jhin, Samira, Nilah (Alt Koridor):</strong> <strong>Ölümsüz Kalkanyay, Kanasusamış veya Koruyucu Melek</strong>.<br />\n              • <strong>Mundo, Nasus (Tank/Üst):</strong> Rakip haritada görünmüyorken görüşsüz 2. kuleye kadar açılma; <strong>Ruh Gömleği / Sterak / Şahbaz Jak'Sho</strong> tamamla."
+        },
+        {
+          "tag": "div",
+          "class": "bounty-box",
+          "style": "",
+          "html": "<strong>3. Rakibin Kelle Ödülünü (Shutdown) Alma Kuralı:</strong><br />\n              Geride olduğun maçta rakibin yüksek ek ödüllü oyuncusunu yakaladığında kontrol yeteneklerini (Morde R, Vi R, Morgana Q, Nasus W) o hedefe odakla; güvenli olduğunda son vuruşu kendi taşıyıcına (<strong>Viego, Samira, Nilah, Jhin, Diana, Sylas, Talon</strong>) bırakarak geri dönüş altınını aktar (kaçma riski varsa skoru güvenceye al)."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section_class": "section-block",
+      "title_class": "section-title title-orange",
+      "title_html": "⚡ 11. Gerçek Hasar Karşı Oyunu &amp; Kule Altı Hedefleme (Agro) Kuralları (26.23 Güncel)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "spike-box",
+          "style": "",
+          "html": "<strong>1. Sabit Gerçek Hasar vs. Yüzdelik Gerçek Hasar &amp; Gwen Ayrımı:</strong><br />\n              • <strong>Sabit Gerçek Hasara Karşı (Darius R, Garen R, Camille Q2, Cho'Gath R, Sett W merkezi):</strong> Zırh ve Büyü Direnci bu hasarı azaltmaz; temel savunma <strong>Saf Can + Kalkan (Sterak'ın Güvencesi, Ölümsüz Kalkanyay, Çelikyürek, Kanasusamış)</strong> ile <strong>Zhonya / merkezden çıkma</strong> konumlanmasıdır.<br />\n              • <strong>Yüzdelik Gerçek Hasar (Vayne W, Fiora Pasif/R) ve Gwen Ayrımı:</strong> Vayne W ve Fiora Pasif/R hedefin azami canına bağlı yüzdelik gerçek hasar vurur. <strong>Gwen'in pasifi (Bin Kesik) ise hedefin azami canına bağlı büyü hasarı verir; yalnızca Gwen Q'nun merkez kısmı gerçek hasar verebilir</strong> (Gwen'in pasifindeki yüzdeye dayalı hasar büyü direnciyle azalır). Vayne ve Fiora'ya karşı <strong>Saldırı Hızını Kırmak (Donmuş Yürek, Randuin, Nasus W - %71,25'e kadar azaltır)</strong> veya <strong>Nilah W</strong> ile düz vuruş savuşturmak; Gwen'e karşı ise <strong>Büyü Direnci</strong> alıp Q merkezinden kaçınmak gerekir."
+        },
+        {
+          "tag": "div",
+          "class": "spike-box",
+          "style": "",
+          "html": "<strong>2. Kule Altı Baskın (Tower Dive), Kule Hedefleme Kuralları &amp; Viego Kule Tuzağı:</strong><br />\n              • <strong>Kule Hedefleme Kuralları:</strong> Kule bir şampiyona saldırmıyorken (örneğin minyonlara vuruyorken) menzil içindeki bir şampiyon rakip şampiyona hasar verirse kule o saldıran şampiyona döner; ancak kule zaten bir şampiyonu hedefliyorsa başka bir şampiyonun yaptığı yeni saldırıda hedefini değiştirmez. <strong>Zhonya'nın Kumsaati</strong> gibi etkilerle mevcut hedefin hedef alınamaz hâle gelmesi kulenin başka bir geçerli hedefe geçmesini sağlar. Ayrıca <strong>Talon E</strong> ile kule menzilinden çıkmak, önceden ateşlenmiş (havadaki) kule mermisini iptal etmez.<br />\n              • <strong>⚠️ Viego Kule Tuzağı:</strong> Viego bir ruhu ele geçirirken yalnızca kule dışı birimlere (rakip şampiyonlara ve minyonlara) karşı hedef alınamaz olur; <strong>kulelere karşı hedef alınamaz değildir!</strong> Ruh ele geçirmek kule hedefini (agrosunu) sıfırlamaz ve ateşlenmiş kule mermilerini yok etmez; kule altında düşük canla ruh alırken R ile kule menzili dışına çık."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section_class": "section-block",
+      "title_class": "section-title title-cyan",
+      "title_html": "⏱️ 12. Vadi Zaman Çizelgesi &amp; Sihirdar Büyüsü Zamanlaması (26.23 Güncel)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "wave-box",
+          "style": "",
+          "html": "<strong>1. Maç İçi Kritik Saatler (Vadi Kronometresi):</strong><br />\n              • <strong>00:55:</strong> <strong>Kurtlar, Mavi Güçlendirme, Kırmızı Güçlendirme ve Keskin Gagalar</strong> doğar (İstila / Invade kontrolü için erken yerleş).<br />\n              • <strong>01:07:</strong> <strong>Kayacıllar ve Gromp</strong> doğar | <strong>02:35 - 02:50:</strong> 3 kamp kesen erken baskıncıların koridora ilk baskın aralığı.<br />\n              • <strong>02:55:</strong> İlk <strong>Vadi Yengeci</strong> doğar <em>(00:55 kamp doğuşuna göre 6 kamp optimal temizleme hedefi ~02:35–02:45 aralığıdır)</em>.<br />\n              • <strong>05:00:</strong> İlk <strong>Ejderha</strong> doğuşu.<br />\n              • <strong>08:00:</strong> <strong>Hiçlik Kurtçukları</strong> doğuşu (Üst taraftaki çukurda tek sefer doğar, dokunulmazsa <strong>14:45'te</strong> kaybolur).<br />\n              • <strong>11:00 - 15:00 (Kalıcı Kule Plakaları):</strong> Plakalar 14:00'te ortadan kalkmaz, kalıcıdır. Plaka temel değeri <strong>11:00'de 120 Altın</strong>dır; 11. dakikadan itibaren dakikada 10 Altın azalarak <strong>15:00 ve sonrasında 80 Altına</strong> iner (toplam 40 Altın azalma) | <strong>15:00:</strong> <strong>Vadi'nin Alameti (Rift Herald)</strong> Baron çukurunda doğar (dokunulmazsa <strong>19:45'te</strong> kaybolur).<br />\n              • <strong>20:00:</strong> <strong>Baron Nashor</strong> doğuşu (öldürüldükten <strong>6 dk</strong> sonra yeniden doğar) | <strong>Kadim Ejderha (Elder Dragon):</strong> Bir takım <strong>4. ejderhayı alıp Ejderha Ruhu'nu kazandıktan 6 dk sonra</strong> ilk kez doğar ve kesildikten sonra <strong>6 dk'da bir</strong> yeniden doğar."
+        },
+        {
+          "tag": "div",
+          "class": "wave-box",
+          "style": "",
+          "html": "<strong>2. Tutuştur (180 sn), Bitkinlik (240 sn) ve Sıçra (300 sn / Kozmik &amp; Ionia) Zamanlaması:</strong><br />\n              • <strong>Tutuştur'u Sona Bırakma:</strong> Vampirlere (Vlad, WW, Aatrox, Sylas, Mundo, Briar) karşı Tutuştur'u rakip çok düşük cana indiğinde değil, <strong>savaşın başında (iyileşme yeteneğini basmadan önce)</strong> at ki %40 Ağır Yara baştan işlesin.<br />\n              • <strong>Bitkinlik'i İlk Giriş Anında Bas:</strong> Zed, Talon, Samira, Katarina içeri atladığı ilk anda Bitkinlik bas (<strong>3 sn boyunca %35 hasar azaltma + yavaşlatma</strong>); komboyu yedikten sonra basarsan boşa gider.<br />\n              • <strong>Sıçra Süre Hesabı:</strong> Taban Sıçra süresi <strong>300 sn (5 dk)</strong>'dır; ancak rakipte <strong>Kozmik Sezgi (+18 Sihirdar Hızı)</strong> varsa <strong>~254 sn (~4 dk 14 sn)</strong>, buna <strong>Ionia Çizmeleri</strong> eklendiğinde ise <strong>~230–235 sn (~3 dk 50–55 sn)</strong> aralığına iner."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section_class": "section-block",
+      "title_class": "section-title title-purple",
+      "title_html": "🛡️ 13. Sıvışma &amp; Arındır Sınırları + 🐾 Orman Yavrusu &amp; Çarp Birleştirme (26.23 Güncel)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "item-why-box",
+          "style": "",
+          "html": "<strong>1. Merkür Çizmesi (Sıvışma) ve Arındır (Cleanse) Neleri ÇÖZMEZ?:</strong><br />\n              • <strong>Havaya Savurma (Knock-up / Knockback):</strong> Sıvışma (Merkür Çizmesi / Sterak / %10 Sıvışma ve Yavaşlatma Direnci rün parçası), <strong>Malphite R, Yasuo Q3/R, Nautilus Q/R, Blitzcrank Q/E, Alistar Q/W, Lee Sin R</strong> gibi havaya savurma sürelerini <strong>kısaltmaz</strong>. Rakip CC'si ağırlıklı olarak havaya savurmaysa Merkür Çizmesi tercih etme.<br />\n              • <strong>Baskılama / Sindirme (Suppression):</strong> <strong>Malzahar R, Warwick R, Skarner R ve Urgot R</strong> gibi baskılama etkilerini <strong>Arındır büyüsü kaldıramaz</strong>; çıkmak için <strong>1300 Altın Cıva Kuşak (QSS)</strong> gerekir (CC'yi kaldırır, yetenek hasarını silmez). <strong>Morgana E (Kara Kalkan)</strong> önceden uygulanmış baskılamayı temizlemez; yalnızca etki değmeden önce büyü kalkanı aktifken engelleyebilir."
+        },
+        {
+          "tag": "div",
+          "class": "item-why-box",
+          "style": "",
+          "html": "<strong>2. 3 Orman Yavrusu (Pet) Seçimi &amp; Yetenek + 1000 / 1400 Çarp Birleştirme (Vi / Viego / Briar / Diana):</strong><br />\n              • <strong>🟢 Yeşil (Yosuneten):</strong> Kalkan verir; <strong>Vi, Viego, Briar ve Mundo</strong> ile standart/tank dövüşçü oynarken güvenli seçimdir.<br />\n              • <strong>🔴 Kızıl (Alazpençe):</strong> Yavaşlatma ve yüzdelik yakma verir; <strong>Vi, Briar, Sylas ve Talon</strong> ile Nükleer Suikastçı oynarken seçilir.<br />\n              • <strong>🔵 Mavi (Rüzgârtilki):</strong> Çalıdan çıkınca yüksek Hareket Hızı verir; <strong>Viego, Diana, Morde, Talon ve Morgana</strong> ile haritada hızlı dönüp yandan (flank) girmek için seçilir.<br />\n              • <strong>Çarp Hasarı (600 &rarr; 1000 &rarr; 1400) ve Hedef Birleştirme:</strong> İlk aşama <strong>600</strong>, orta aşama <strong>1000</strong>, son aşama Çarp ise <strong>1400 gerçek hasar</strong> vurur. 1400 vuran son aşama Çarp'ı tek başına basmak yerine hedefin canı <strong>1700–1900</strong> bandına indiğinde en yüksek anlık hasar tuşunla (<strong>Briar W2 Isırık + Çarp</strong>, <strong>Vi E + Çarp</strong>, <strong>Viego Q + Çarp</strong>, <strong>Diana Pasif 3. Vuruş + Q + Çarp</strong>) aynı anda birleştir (ancak rakip kontrol etkileri altında hiçbir kombinasyon çalınmaya karşı tam koruma sağlamaz)."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section_class": "section-block",
+      "title_class": "section-title title-gold",
+      "title_html": "📈 14. Seviye 2 / 3 Minyon Eşikleri, Kalıcı Kule Plakaları &amp; Erken 500G İksir (26.23 Güncel)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "gold-box",
+          "style": "",
+          "html": "<strong>1. Rakipten Önce Seviye Atlama Minyon Sayısı:</strong><br />\n              • <strong>Üst &amp; Orta Koridor (Mundo, Morde, Nasus, Diana, Sylas, Talon + Tekli Flex'ler):</strong> İlk dalga (6 minyon) + <strong>2. dalgadan 1 yakın dövüşçü minyon = 7. Minyonda</strong> 2. seviye olursun. İlk 2 dalga (12 minyon) + <strong>3. dalgadan 2 yakın dövüşçü minyon = 14. Minyonda</strong> 3. seviye olursun <em>(3. dalgadan büyücü minyon kesilirse 15. minyonda 3. seviye olunur)</em>.<br />\n              • <strong>Alt Koridor İkilisi (Jhin, Samira, Morgana):</strong> İlk dalga (6 minyon) + <strong>2. dalgadan 3 yakın dövüşçü minyon = 9. Minyonda</strong> 2. seviye olursun.<br />\n              • <strong>Nilah'ın Deneyim Avantajı (Alt Koridor İkilisinde Son Vuruş Koşulu):</strong> Bu avantaj Nilah'ın pasifine bağlıdır ve <strong>Nilah'ın minyona kendisinin son vuruş (last hit) yapması koşuluna</strong> dayanır (yalnızca koridorda bulunmak aynı deneyim avantajını sağlamaz). Nilah minyonlara bizzat son vuruş yaptığında ikili alt koridorda 9. değil, <strong>8. minyonda</strong> 2. seviyeye ulaşabilir."
+        },
+        {
+          "tag": "div",
+          "class": "gold-box",
+          "style": "",
+          "html": "<strong>2. Kalıcı Kule Plakaları &amp; Erken 500G İksir:</strong><br />\n              • <strong>Skor Sonrası Dönüş Disiplini:</strong> Kule plakaları kalıcı olsa da koridorda rakibi kestikten sonra canın/manan azken fazladan plaka için kule altında oyalanma; doğan rakip <strong>Sığınak (Homeguard)</strong> hızıyla koridora döner ve ödülünü alabilir. Skor alınca dalgayı kuleye çak (Crash) ve zaman kaybetmeden <strong>B (Recall) at</strong>.<br />\n              • <strong>Erken 500G İksir:</strong> 500G İksirleri almak için 6 eşyanın dolmasını bekleme; Dk. 24+ sonrası maçı belirleyecek <strong>Ruh Ejderhası veya Baron</strong> savaşı öncesi üste döndüğünde parça eşya alacak altın yoksa (500G-700G varsa) <strong>500G Gazap / Büyücülük / Demir İksiri</strong> içip savaşa katıl."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section_class": "section-block",
+      "title_class": "section-title title-rune",
+      "title_html": "🔤 15. Terimler, Kısaltmalar &amp; Rehber Sembolleri Sözlüğü (26.23 Güncel)",
+      "container_class": "rune-why-list",
+      "items": [
+        {
+          "tag": "div",
+          "class": "rune-why-box",
+          "style": "",
+          "html": "<strong>1. Yetenek &amp; Nitelik Kısaltmaları:</strong> <span class=\"rune-tag\">Temel Kısaltmalar</span> <strong>DV:</strong> Düz Vuruş / Normal Saldırı | <strong>SG (AD):</strong> Saldırı Gücü | <strong>YG (AP):</strong> Yetenek Gücü | <strong>YH (AH):</strong> Yetenek Hızı | <strong>BS (CD):</strong> Bekleme Süresi | <strong>ZS / MR:</strong> Zırh ve Büyü Direnci | <strong>CC:</strong> Kitle Kontrolü (Sersemletme, Kök, Korkutma, Kışkırtma, Havaya Savurma, Bastırma) | <strong>DPS:</strong> Saniye Başına Sürekli Hasar."
+        },
+        {
+          "tag": "div",
+          "class": "item-why-box",
+          "style": "",
+          "html": "<strong>2. Eşya &amp; Hasar Terimleri:</strong> <span class=\"item-tag\">Matematik &amp; Eşya Grupları</span> <strong>Zırh Deşme (Lethality):</strong> 1:1 sabit zırh yok sayma (yüzdelik delmeden sonra uygulanır) | <strong>Yüzdelik Delme / Nüfuz vs. Direnç Azaltma:</strong> Kişisel yok sayma vs. tüm takımın yararlandığı gerçek direnç kırma | <strong>Azaltma Sonrası (Post-Mitigation) Hasar:</strong> Zırh/MR hesabından geçip can barına işleyen net hasar | <strong>Ağır Yara:</strong> %40 iyileştirme azaltma | <strong>Can Çalma vs. Mutlak Sömürü:</strong> Normal saldırı ve özel yetenek iyileşmesi vs. tüm hasar türlerinden iyileşme | <strong>Can Simidi (Lifeline):</strong> Ortak düşük can kalkan grubu (<em>Sterak / Ölümsüz Kalkanyay / Malmortius</em>) | <strong>Dev Katili:</strong> Dominik pasifi (ilave cana göre %15'e kadar ek hasar) | <strong>Blight Grubu:</strong> Ortak büyü nüfuzu/azaltma grubu (<em>Hiçlik Değneği / Makber Çiçeği / Kan Dökücünün Laneti</em>)."
+        },
+        {
+          "tag": "div",
+          "class": "wave-box",
+          "style": "",
+          "html": "<strong>3. Harita, Dalga &amp; Seçim Terimleri:</strong> <span class=\"gold-tag\">Seçim &amp; Makro</span> <strong>🟢 Kör Seçim (1-2. Sıra):</strong> Karşı seçimi görmeden güvenli kilitlenebilen | <strong>🟡 Orta Sıra / Flex:</strong> Esnek rol veya kadro uyumu | <strong>🔴 Son Sıra / Counter (4-5. Sıra):</strong> Rakip kadro görüldükten sonra seçilen | <strong>Freeze / Slow Push / Crash / Bounce:</strong> Dalgayı dondurma / biriktirerek yavaş itme / kuleye çakıp sıfırlama / geri sekme | <strong>Flank:</strong> Yandan veya arkadan sızma | <strong>Peel:</strong> Taşıyıcıyı koruma | <strong>Splitpush:</strong> Yan koridor baskısı | <strong>All-In:</strong> Tüm kaynaklarla bitiriş girişi | <strong>Facecheck:</strong> Görüşsüz çalıya doğrudan yürüme | <strong>Agro:</strong> Kule veya canavarın hedef kilidi."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section_class": "section-block",
+      "title_class": "section-title title-win",
+      "title_html": "🏁 16. Kapanış Notları &amp; Maç Öncesi Hızlı Kontrol Özeti (v6.4 - 26.23 Yaması)",
+      "container_class": "win-box",
+      "items": [
+        {
+          "tag": "span",
+          "class": "win-role-tag",
+          "style": "",
+          "html": "⚔️ LoL Cep Rehberi v6.4 • 26.23 Yaması Kullanım &amp; Kapanış Özeti"
+        },
+        {
+          "tag": "div",
+          "class": "",
+          "style": "",
+          "html": "<strong>• Durumsal Karar İlkesi:</strong> Rehberdeki 6 eşyalı senaryolar (<strong>⚖️ Standart</strong>, <strong>💥 Nükleer</strong>, <strong>🔨 Tank</strong>, <strong>🚨 Kriz</strong>, <strong>🔄 Flex</strong>) sabit şablonlar değil, 26.23 yamasındaki referans kurulumlardır; eşya sırasını ve savunma tercihlerini rakibin hasar türüne, iyileştirme/kalkan kaynaklarına ve kitle kontrol tehditlerine göre uyarla."
+        },
+        {
+          "tag": "div",
+          "class": "",
+          "style": "",
+          "html": "<strong>• Yükleme Ekranında 3 Soruluk Kontrol:</strong> (1) İlk 3 seviyede dalga ve seviye üstünlüğü kimde; ilk dönüşte <strong>800G</strong> Ağır Yara veya erken <strong>1300G Cıva Kuşak</strong> gerekecek mi? (2) Rakibin savunması normal kalkan mı (<em>Yılan Dişi</em> / kısa kalkan sönmesini bekleme), büyü hasarı kalkanı mı (<em>Morgana E / Galio W</em>), yoksa yetenek kalkanı mı (<em>Banshee / Gecenin Kıyısı</em> — ana kontrol yeteneğinden önce düşük bedelli yetenekle düşür)? (3) <strong>2026 Rol Görevi</strong> tamamlandığında (<em>Üst: Sv. 20 + Işınlan | Orta: 3. Aşama Çizme + 4 sn Dönüş | Alt: 7. Yuva Çizme | Destek: 40G 2x Kontrol Totemi | Orman: Pet Evrimi + 1400 Çarp</em>) kazanma koşulun yan koridor baskısı mı yoksa 5v5 hedef savaşı mı?"
+        },
+        {
+          "tag": "div",
+          "class": "",
+          "style": "",
+          "html": "<strong>• Hızlı Filtre Kullanımı:</strong> Üst menüdeki <strong>Rol / Sıra / Şampiyon</strong>, <strong>Görünüm Modu</strong> ve <strong>Senaryo</strong> seçicilerini birlikte kullanarak maç öncesinde yalnızca ilgili kartı ve senaryoyu tek ekranda sade biçimde açabilirsin."
+        }
+      ]
+    }
+  ]
+}

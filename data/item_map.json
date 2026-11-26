@@ -1,0 +1,2072 @@
+{
+  "version": "16.23.1",
+  "locale": "tr_TR",
+  "generated_at": "2026-11-26T14:40:33.655748+00:00",
+  "total_mapped_items": 112,
+  "by_guide_name": {
+    "Aklın Sonu": "3091",
+    "Aksiyom Akımı": "6696",
+    "Alazpençe": "1101",
+    "Atiklik": "3009",
+    "Atiklik Çizmeleri": "3009",
+    "Atiklik Çizmesi": "3009",
+    "Ağırkan": "3044",
+    "Bami'nin Alevi": "6660",
+    "Banshee": "3102",
+    "Banshee'nin Duvağı": "3102",
+    "Bilinmezlik Küresi": "3916",
+    "Bloodletter's Curse": "8010",
+    "Bombardıman Topu": "3094",
+    "Buzul Örtü": "3024",
+    "Büyüme": "1524",
+    "Can İksiri": "2003",
+    "Celladın Çağrısı": "3123",
+    "Cıva Yatağan": "3139",
+    "Demir Solari": "3190",
+    "Derebeyi'nin Kanlı Zırhı": "2501",
+    "Derebeyi'nin Kanlı Zırhı (Bloodmail)": "2501",
+    "Dev Kemeri": "1011",
+    "Dikenli Yelek": "3076",
+    "Dişli Kama": "3134",
+    "Doldurulabilir İksir": "2031",
+    "Dominik": "3036",
+    "Dominik Efendi'nin Hürmetleri": "3036",
+    "Donmuş Yürek": "3110",
+    "Donuk Işıltı": "6664",
+    "Doran'ın Kalkanı": "1054",
+    "Doran'ın Kılıcı": "1055",
+    "Doran'ın Yüzüğü": "1056",
+    "Doğanın Kudreti": "4401",
+    "Dönüş": "2001",
+    "Dünya Atlası": "3865",
+    "Düşgetiren": "3870",
+    "Ebedi Kılıç": "3031",
+    "Fani Hatıratı": "3033",
+    "Gecenin Kıyısı": "3814",
+    "Gölgealev": "4645",
+    "Gölgealev (Shadowflame)": "4645",
+    "Günateşi": "3068",
+    "Günateşi Kalkanı": "3068",
+    "Gündönümü Kızağı": "3876",
+    "Gündüz ve Gece": "2510",
+    "Hançer": "1042",
+    "Hayalet Dansçı": "3046",
+    "Haşmetli Hydra": "3748",
+    "Hexgörü C44": "2523",
+    "Hextech Roketkemer": "3152",
+    "Hisaryıkan": "2520",
+    "Hiçlik": "3135",
+    "Hiçlik Değneği": "3135",
+    "Ionia": "3158",
+    "Ionia Çizmeleri": "3158",
+    "Ionia Çizmesi": "3158",
+    "Jak'Sho": "6665",
+    "Kan Dökücü": "8010",
+    "Kan Dökücünün Laneti": "8010",
+    "Kan Dökücünün Laneti (Bloodletter's Curse)": "8010",
+    "Kana Susamış Şarkı": "3877",
+    "Kanasusamış": "3072",
+    "Kara Ateş Meşalesi": "2503",
+    "Kara Balta": "3071",
+    "Kararma": "6692",
+    "Karartma": "3179",
+    "Kayıp Cilt": "3802",
+    "Kazma": "1037",
+    "Kefaret": "3107",
+    "Kibir": "6697",
+    "Kontrol Totemi": "2055",
+    "Koruyucu Melek": "3026",
+    "Kozmik": "4629",
+    "Kozmik Hızlandırıcı": "4629",
+    "Kraken Katili": "6672",
+    "Kâhin Merceği": "3364",
+    "Kırmızı Tarayıcı": "3364",
+    "Kızıl Orman Yavrusu": "1101",
+    "Liandry": "6653",
+    "Liandry'nin Eziyeti": "6653",
+    "Lich Boğan": "3100",
+    "Mahvolmuş Kral": "3153",
+    "Mahvolmuş Kralın Kılıcı": "3153",
+    "Makber": "3137",
+    "Makber Çiçeği": "3137",
+    "Malmortius": "3156",
+    "Malmortius'un Ağzı": "3156",
+    "Merkür": "3111",
+    "Merkür Çizmesi": "3111",
+    "Merkür'ün Adımları": "3111",
+    "Morellonomikon": "3165",
+    "Nashor": "3115",
+    "Nashor'un Dişi": "3115",
+    "Obur Çizmeler": "3008",
+    "Pırıltı": "3057",
+    "Rabadon": "3089",
+    "Rabadon'un Ölüm Şapkası": "3089",
+    "Randuin": "3143",
+    "Randuin'in Alameti": "3143",
+    "Roketkemer": "3152",
+    "Ruh Gömleği": "3065",
+    "Rylai": "3116",
+    "Rylai'nin Kristal Asası": "3116",
+    "Sarı Totem": "3340",
+    "Savaşçı": "3006",
+    "Semavi Muhalefet": "3869",
+    "Serylda": "6694",
+    "Serylda'nın Garezi": "6694",
+    "Sihirbaz": "3020",
+    "Sihirbaz Pabuçları": "3020",
+    "Sihirbaz Çizmesi": "3020",
+    "Sihiriçen": "3155",
+    "Solari": "3190",
+    "Son Fısıltı": "3035",
+    "Sonsuz Çaresizlik": "2502",
+    "Sterak": "3053",
+    "Sterak'ın Güvencesi": "3053",
+    "TEK Kılıcı": "1038",
+    "Tahsildar": "6676",
+    "Tiamat": "3077",
+    "Uzun Kılıç": "1036",
+    "Vadiyaran": "4633",
+    "Vampirî Asa": "1053",
+    "Voltaik Döngükılıç": "6699",
+    "Warmog'un Zırhı": "3083",
+    "Yarık Gökyüzü": "6610",
+    "Youmuu": "3142",
+    "Youmuu'nun Hayaletkılıcı": "3142",
+    "Yılan Dişi": "6695",
+    "Yıldırım Asası": "4646",
+    "Zak'Zak'ın Taşkını": "3871",
+    "Zaun Zincirkılıcı": "6609",
+    "Zeke'nin Ahengi": "3050",
+    "Zhonya": "3157",
+    "Zhonya'nın Kumsaati": "3157",
+    "Zırh Çizmesi": "3047",
+    "Çelik Kaplamalı": "3047",
+    "Çelik Kaplamalı Çizme": "3047",
+    "Çelik Kaplamalı Çizmeler": "3047",
+    "Çelikyürek": "3084",
+    "Çivili": "3075",
+    "Çivili Zırh": "3075",
+    "Çizme": "1001",
+    "Ölü Adam": "3742",
+    "Ölü Adamın Zırhı": "3742",
+    "Ölümsüz Kalkanyay": "6673",
+    "Ölümün Dansı": "6333",
+    "Üçlü Kuvvet": "3078",
+    "İnfilak Değneği": "1026",
+    "İtikatsız Hydra": "6698",
+    "Şahbaz Jak'Sho": "6665",
+    "Şövalyenin Adağı": "3109"
+  },
+  "items": {
+    "1001": {
+      "item_id": "1001",
+      "official_name": "Çizme",
+      "guide_names": [
+        "Çizme"
+      ],
+      "gold_total": 300,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Mordekaiser",
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Diana",
+        "Sylas",
+        "Talon",
+        "Jhin",
+        "Samira",
+        "Nilah",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "1011": {
+      "item_id": "1011",
+      "official_name": "Dev Kemeri",
+      "guide_names": [
+        "Dev Kemeri"
+      ],
+      "gold_total": 900,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo"
+      ],
+      "in_glossary": false
+    },
+    "1026": {
+      "item_id": "1026",
+      "official_name": "İnfilak Değneği",
+      "guide_names": [
+        "İnfilak Değneği"
+      ],
+      "gold_total": 850,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser"
+      ],
+      "in_glossary": true
+    },
+    "1036": {
+      "item_id": "1036",
+      "official_name": "Uzun Kılıç",
+      "guide_names": [
+        "Uzun Kılıç"
+      ],
+      "gold_total": 350,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Talon"
+      ],
+      "in_glossary": true
+    },
+    "1037": {
+      "item_id": "1037",
+      "official_name": "Kazma",
+      "guide_names": [
+        "Kazma"
+      ],
+      "gold_total": 875,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Viego",
+        "Briar"
+      ],
+      "in_glossary": false
+    },
+    "1038": {
+      "item_id": "1038",
+      "official_name": "TEK Kılıcı",
+      "guide_names": [
+        "TEK Kılıcı"
+      ],
+      "gold_total": 1300,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Jhin",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "1042": {
+      "item_id": "1042",
+      "official_name": "Hançer",
+      "guide_names": [
+        "Hançer"
+      ],
+      "gold_total": 250,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Jhin"
+      ],
+      "in_glossary": true
+    },
+    "1053": {
+      "item_id": "1053",
+      "official_name": "Vampirî Asa",
+      "guide_names": [
+        "Vampirî Asa"
+      ],
+      "gold_total": 900,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Viego",
+        "Briar",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "1054": {
+      "item_id": "1054",
+      "official_name": "Doran'ın Kalkanı",
+      "guide_names": [
+        "Doran'ın Kalkanı"
+      ],
+      "gold_total": 450,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Mordekaiser",
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Nilah"
+      ],
+      "in_glossary": false
+    },
+    "1055": {
+      "item_id": "1055",
+      "official_name": "Doran'ın Kılıcı",
+      "guide_names": [
+        "Doran'ın Kılıcı"
+      ],
+      "gold_total": 450,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Talon",
+        "Jhin",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": false
+    },
+    "1056": {
+      "item_id": "1056",
+      "official_name": "Doran'ın Yüzüğü",
+      "guide_names": [
+        "Doran'ın Yüzüğü"
+      ],
+      "gold_total": 400,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Diana",
+        "Sylas",
+        "Morgana"
+      ],
+      "in_glossary": false
+    },
+    "1101": {
+      "item_id": "1101",
+      "official_name": "Alazpençe Yavrusu",
+      "guide_names": [
+        "Alazpençe",
+        "Kızıl Orman Yavrusu"
+      ],
+      "gold_total": 450,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Briar"
+      ],
+      "in_glossary": true
+    },
+    "1524": {
+      "item_id": "1524",
+      "official_name": "Büyüme",
+      "guide_names": [
+        "Büyüme"
+      ],
+      "gold_total": 0,
+      "purchasable": false,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Mordekaiser",
+        "Nasus",
+        "Viego",
+        "Talon",
+        "Jhin",
+        "Samira"
+      ],
+      "in_glossary": false
+    },
+    "2001": {
+      "item_id": "2001",
+      "official_name": "Dönüş",
+      "guide_names": [
+        "Dönüş"
+      ],
+      "gold_total": 60,
+      "purchasable": false,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Nasus",
+        "Viego",
+        "Diana",
+        "Sylas",
+        "Talon",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "2003": {
+      "item_id": "2003",
+      "official_name": "Can İksiri",
+      "guide_names": [
+        "Can İksiri"
+      ],
+      "gold_total": 50,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Jhin",
+        "Samira",
+        "Nilah",
+        "Morgana"
+      ],
+      "in_glossary": false
+    },
+    "2031": {
+      "item_id": "2031",
+      "official_name": "Doldurulabilir İksir",
+      "guide_names": [
+        "Doldurulabilir İksir"
+      ],
+      "gold_total": 150,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Talon"
+      ],
+      "in_glossary": false
+    },
+    "2055": {
+      "item_id": "2055",
+      "official_name": "Kontrol Totemi",
+      "guide_names": [
+        "Kontrol Totemi"
+      ],
+      "gold_total": 75,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Mordekaiser",
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Diana",
+        "Sylas",
+        "Talon",
+        "Jhin",
+        "Samira",
+        "Nilah",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "2501": {
+      "item_id": "2501",
+      "official_name": "Savaş Beyinin Kanzırhı",
+      "guide_names": [
+        "Derebeyi'nin Kanlı Zırhı (Bloodmail)",
+        "Derebeyi'nin Kanlı Zırhı"
+      ],
+      "gold_total": 3300,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo"
+      ],
+      "in_glossary": false
+    },
+    "2502": {
+      "item_id": "2502",
+      "official_name": "Sonsuz Çaresizlik",
+      "guide_names": [
+        "Sonsuz Çaresizlik"
+      ],
+      "gold_total": 2800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo"
+      ],
+      "in_glossary": true
+    },
+    "2503": {
+      "item_id": "2503",
+      "official_name": "Siyahateş Meşalesi",
+      "guide_names": [
+        "Kara Ateş Meşalesi"
+      ],
+      "gold_total": 2800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "2510": {
+      "item_id": "2510",
+      "official_name": "Gündüz ve Gece",
+      "guide_names": [
+        "Gündüz ve Gece"
+      ],
+      "gold_total": 3100,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Diana"
+      ],
+      "in_glossary": true
+    },
+    "2520": {
+      "item_id": "2520",
+      "official_name": "Hisaryıkan",
+      "guide_names": [
+        "Hisaryıkan"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Talon"
+      ],
+      "in_glossary": true
+    },
+    "2523": {
+      "item_id": "2523",
+      "official_name": "Hexgörü C44",
+      "guide_names": [
+        "Hexgörü C44"
+      ],
+      "gold_total": 2800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Jhin"
+      ],
+      "in_glossary": false
+    },
+    "3006": {
+      "item_id": "3006",
+      "official_name": "Savaşçı Çizmeleri",
+      "guide_names": [
+        "Savaşçı"
+      ],
+      "gold_total": 1100,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Viego"
+      ],
+      "in_glossary": false
+    },
+    "3008": {
+      "item_id": "3008",
+      "official_name": "Açgözlü Çizmeleri",
+      "guide_names": [
+        "Obur Çizmeler"
+      ],
+      "gold_total": 1100,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "3009": {
+      "item_id": "3009",
+      "official_name": "Atiklik Çizmeleri",
+      "guide_names": [
+        "Atiklik Çizmeleri",
+        "Atiklik Çizmesi",
+        "Atiklik"
+      ],
+      "gold_total": 1000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Mordekaiser",
+        "Jhin",
+        "Nasus",
+        "Vi",
+        "Talon"
+      ],
+      "in_glossary": true
+    },
+    "3020": {
+      "item_id": "3020",
+      "official_name": "Sihirbaz Pabuçları",
+      "guide_names": [
+        "Sihirbaz Pabuçları",
+        "Sihirbaz Çizmesi",
+        "Sihirbaz"
+      ],
+      "gold_total": 1100,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Diana",
+        "Sylas",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "3024": {
+      "item_id": "3024",
+      "official_name": "Buzul Kalkan",
+      "guide_names": [
+        "Buzul Örtü"
+      ],
+      "gold_total": 900,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus"
+      ],
+      "in_glossary": true
+    },
+    "3026": {
+      "item_id": "3026",
+      "official_name": "Koruyucu Melek",
+      "guide_names": [
+        "Koruyucu Melek"
+      ],
+      "gold_total": 3200,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Viego",
+        "Jhin",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "3031": {
+      "item_id": "3031",
+      "official_name": "Ebedi Kılıç",
+      "guide_names": [
+        "Ebedi Kılıç"
+      ],
+      "gold_total": 3500,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Viego",
+        "Briar",
+        "Jhin",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": false
+    },
+    "3033": {
+      "item_id": "3033",
+      "official_name": "Fani Hatıratı",
+      "guide_names": [
+        "Fani Hatıratı"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Talon",
+        "Jhin",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "3035": {
+      "item_id": "3035",
+      "official_name": "Son Fısıltı",
+      "guide_names": [
+        "Son Fısıltı"
+      ],
+      "gold_total": 1450,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Talon",
+        "Jhin"
+      ],
+      "in_glossary": false
+    },
+    "3036": {
+      "item_id": "3036",
+      "official_name": "Dominik Efendi'nin Hürmetleri",
+      "guide_names": [
+        "Dominik Efendi'nin Hürmetleri",
+        "Dominik"
+      ],
+      "gold_total": 3300,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Viego",
+        "Briar",
+        "Jhin",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "3044": {
+      "item_id": "3044",
+      "official_name": "Ağırkan",
+      "guide_names": [
+        "Ağırkan"
+      ],
+      "gold_total": 1100,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi"
+      ],
+      "in_glossary": false
+    },
+    "3046": {
+      "item_id": "3046",
+      "official_name": "Hayalet Dansçı",
+      "guide_names": [
+        "Hayalet Dansçı"
+      ],
+      "gold_total": 2650,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Jhin"
+      ],
+      "in_glossary": false
+    },
+    "3047": {
+      "item_id": "3047",
+      "official_name": "Çelik Kaplamalı Çizme",
+      "guide_names": [
+        "Çelik Kaplamalı Çizme",
+        "Çelik Kaplamalı Çizmeler",
+        "Çelik Kaplamalı",
+        "Zırh Çizmesi"
+      ],
+      "gold_total": 1200,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Mordekaiser",
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Diana",
+        "Talon",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "3050": {
+      "item_id": "3050",
+      "official_name": "Zeke'nin Ahengi",
+      "guide_names": [
+        "Zeke'nin Ahengi"
+      ],
+      "gold_total": 2200,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus"
+      ],
+      "in_glossary": false
+    },
+    "3053": {
+      "item_id": "3053",
+      "official_name": "Sterak'ın Güvencesi",
+      "guide_names": [
+        "Sterak'ın Güvencesi",
+        "Sterak"
+      ],
+      "gold_total": 3200,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Talon",
+        "Samira"
+      ],
+      "in_glossary": true
+    },
+    "3057": {
+      "item_id": "3057",
+      "official_name": "Pırıltı",
+      "guide_names": [
+        "Pırıltı"
+      ],
+      "gold_total": 900,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Diana",
+        "Sylas"
+      ],
+      "in_glossary": true
+    },
+    "3065": {
+      "item_id": "3065",
+      "official_name": "Ruh Gömleği",
+      "guide_names": [
+        "Ruh Gömleği"
+      ],
+      "gold_total": 2700,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Mordekaiser",
+        "Nasus",
+        "Briar",
+        "Sylas",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "3068": {
+      "item_id": "3068",
+      "official_name": "Günateşi Kalkanı",
+      "guide_names": [
+        "Günateşi Kalkanı",
+        "Günateşi"
+      ],
+      "gold_total": 2800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo"
+      ],
+      "in_glossary": true
+    },
+    "3071": {
+      "item_id": "3071",
+      "official_name": "Kara Balta",
+      "guide_names": [
+        "Kara Balta"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Talon",
+        "Jhin"
+      ],
+      "in_glossary": true
+    },
+    "3072": {
+      "item_id": "3072",
+      "official_name": "Kanasusamış",
+      "guide_names": [
+        "Kanasusamış"
+      ],
+      "gold_total": 3400,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Jhin",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "3075": {
+      "item_id": "3075",
+      "official_name": "Çivili Zırh",
+      "guide_names": [
+        "Çivili Zırh",
+        "Çivili"
+      ],
+      "gold_total": 2450,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Nasus"
+      ],
+      "in_glossary": true
+    },
+    "3076": {
+      "item_id": "3076",
+      "official_name": "Dikenli Yelek",
+      "guide_names": [
+        "Dikenli Yelek"
+      ],
+      "gold_total": 800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Mordekaiser",
+        "Nasus"
+      ],
+      "in_glossary": true
+    },
+    "3077": {
+      "item_id": "3077",
+      "official_name": "Tiamat",
+      "guide_names": [
+        "Tiamat"
+      ],
+      "gold_total": 1200,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Briar",
+        "Talon"
+      ],
+      "in_glossary": true
+    },
+    "3078": {
+      "item_id": "3078",
+      "official_name": "Üçlü Kuvvet",
+      "guide_names": [
+        "Üçlü Kuvvet"
+      ],
+      "gold_total": 3333,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Vi",
+        "Viego"
+      ],
+      "in_glossary": true
+    },
+    "3083": {
+      "item_id": "3083",
+      "official_name": "Warmog'un Zırhı",
+      "guide_names": [
+        "Warmog'un Zırhı"
+      ],
+      "gold_total": 3100,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo"
+      ],
+      "in_glossary": false
+    },
+    "3084": {
+      "item_id": "3084",
+      "official_name": "Çelikyürek",
+      "guide_names": [
+        "Çelikyürek"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo"
+      ],
+      "in_glossary": true
+    },
+    "3089": {
+      "item_id": "3089",
+      "official_name": "Rabadon'un Şapkası",
+      "guide_names": [
+        "Rabadon'un Ölüm Şapkası",
+        "Rabadon"
+      ],
+      "gold_total": 3500,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Diana",
+        "Sylas",
+        "Morgana"
+      ],
+      "in_glossary": false
+    },
+    "3091": {
+      "item_id": "3091",
+      "official_name": "Aklın Sonu",
+      "guide_names": [
+        "Aklın Sonu"
+      ],
+      "gold_total": 2800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Viego"
+      ],
+      "in_glossary": true
+    },
+    "3094": {
+      "item_id": "3094",
+      "official_name": "Bombardıman Topu",
+      "guide_names": [
+        "Bombardıman Topu"
+      ],
+      "gold_total": 2650,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Jhin"
+      ],
+      "in_glossary": false
+    },
+    "3100": {
+      "item_id": "3100",
+      "official_name": "Lich Boğan",
+      "guide_names": [
+        "Lich Boğan"
+      ],
+      "gold_total": 2900,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Diana",
+        "Sylas"
+      ],
+      "in_glossary": true
+    },
+    "3102": {
+      "item_id": "3102",
+      "official_name": "Banshee'nin Duvağı",
+      "guide_names": [
+        "Banshee'nin Duvağı",
+        "Banshee"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Diana",
+        "Sylas",
+        "Morgana",
+        "Mordekaiser",
+        "Vi",
+        "Talon",
+        "Jhin"
+      ],
+      "in_glossary": true
+    },
+    "3107": {
+      "item_id": "3107",
+      "official_name": "Kefaret",
+      "guide_names": [
+        "Kefaret"
+      ],
+      "gold_total": 2300,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Morgana"
+      ],
+      "in_glossary": false
+    },
+    "3109": {
+      "item_id": "3109",
+      "official_name": "Şövalyenin Adağı",
+      "guide_names": [
+        "Şövalyenin Adağı"
+      ],
+      "gold_total": 2300,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus"
+      ],
+      "in_glossary": false
+    },
+    "3110": {
+      "item_id": "3110",
+      "official_name": "Donmuş Yürek",
+      "guide_names": [
+        "Donmuş Yürek"
+      ],
+      "gold_total": 2500,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus"
+      ],
+      "in_glossary": true
+    },
+    "3111": {
+      "item_id": "3111",
+      "official_name": "Merkür'ün Adımları",
+      "guide_names": [
+        "Merkür'ün Adımları",
+        "Merkür Çizmesi",
+        "Merkür"
+      ],
+      "gold_total": 1250,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Viego",
+        "Briar",
+        "Sylas",
+        "Samira",
+        "DrMundo",
+        "Mordekaiser",
+        "Diana",
+        "Talon",
+        "Nilah",
+        "Nasus"
+      ],
+      "in_glossary": true
+    },
+    "3115": {
+      "item_id": "3115",
+      "official_name": "Nashor'un Dişi",
+      "guide_names": [
+        "Nashor'un Dişi",
+        "Nashor"
+      ],
+      "gold_total": 2900,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Diana"
+      ],
+      "in_glossary": true
+    },
+    "3116": {
+      "item_id": "3116",
+      "official_name": "Rylai'nin Kristal Asası",
+      "guide_names": [
+        "Rylai'nin Kristal Asası",
+        "Rylai"
+      ],
+      "gold_total": 2600,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Nasus",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "3123": {
+      "item_id": "3123",
+      "official_name": "Celladın Çağrısı",
+      "guide_names": [
+        "Celladın Çağrısı"
+      ],
+      "gold_total": 800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Talon",
+        "Jhin",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "3134": {
+      "item_id": "3134",
+      "official_name": "Dişli Kama",
+      "guide_names": [
+        "Dişli Kama"
+      ],
+      "gold_total": 1000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Briar",
+        "Talon",
+        "Jhin",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "3135": {
+      "item_id": "3135",
+      "official_name": "Hiçlik Değneği",
+      "guide_names": [
+        "Hiçlik Değneği",
+        "Hiçlik"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Diana",
+        "Sylas",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "3137": {
+      "item_id": "3137",
+      "official_name": "Makber Çiçeği",
+      "guide_names": [
+        "Makber Çiçeği",
+        "Makber"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Diana",
+        "Sylas",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "3139": {
+      "item_id": "3139",
+      "official_name": "Cıva Yatağan",
+      "guide_names": [
+        "Cıva Yatağan"
+      ],
+      "gold_total": 3200,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": false
+    },
+    "3142": {
+      "item_id": "3142",
+      "official_name": "Youmuu'nun Hayaletkılıcı",
+      "guide_names": [
+        "Youmuu'nun Hayaletkılıcı",
+        "Youmuu"
+      ],
+      "gold_total": 2800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Briar",
+        "Talon",
+        "Jhin"
+      ],
+      "in_glossary": true
+    },
+    "3143": {
+      "item_id": "3143",
+      "official_name": "Randuin'in Alameti",
+      "guide_names": [
+        "Randuin'in Alameti",
+        "Randuin"
+      ],
+      "gold_total": 2700,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo"
+      ],
+      "in_glossary": true
+    },
+    "3152": {
+      "item_id": "3152",
+      "official_name": "Hextech Füzekemer",
+      "guide_names": [
+        "Hextech Roketkemer",
+        "Roketkemer"
+      ],
+      "gold_total": 2650,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Diana",
+        "Sylas"
+      ],
+      "in_glossary": true
+    },
+    "3153": {
+      "item_id": "3153",
+      "official_name": "Mahvolmuş Kralın Kılıcı",
+      "guide_names": [
+        "Mahvolmuş Kralın Kılıcı",
+        "Mahvolmuş Kral"
+      ],
+      "gold_total": 3200,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Viego",
+        "Briar"
+      ],
+      "in_glossary": true
+    },
+    "3155": {
+      "item_id": "3155",
+      "official_name": "Sihiriçen",
+      "guide_names": [
+        "Sihiriçen"
+      ],
+      "gold_total": 1300,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [],
+      "in_glossary": true
+    },
+    "3156": {
+      "item_id": "3156",
+      "official_name": "Malmortius'un Ağzı",
+      "guide_names": [
+        "Malmortius'un Ağzı",
+        "Malmortius"
+      ],
+      "gold_total": 3100,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Viego",
+        "Talon",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "3157": {
+      "item_id": "3157",
+      "official_name": "Zhonya'nın Kumsaati",
+      "guide_names": [
+        "Zhonya'nın Kumsaati",
+        "Zhonya"
+      ],
+      "gold_total": 3250,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Diana",
+        "Sylas",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "3158": {
+      "item_id": "3158",
+      "official_name": "Ionia Çizmeleri",
+      "guide_names": [
+        "Ionia Çizmeleri",
+        "Ionia Çizmesi",
+        "Ionia"
+      ],
+      "gold_total": 900,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Sylas",
+        "Morgana",
+        "Nasus",
+        "Vi",
+        "Briar",
+        "Talon"
+      ],
+      "in_glossary": true
+    },
+    "3165": {
+      "item_id": "3165",
+      "official_name": "Morellonomikon",
+      "guide_names": [
+        "Morellonomikon"
+      ],
+      "gold_total": 2850,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Nasus",
+        "Diana",
+        "Sylas",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "3179": {
+      "item_id": "3179",
+      "official_name": "Umbra Mızrağı",
+      "guide_names": [
+        "Karartma"
+      ],
+      "gold_total": 2800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Talon",
+        "Jhin"
+      ],
+      "in_glossary": true
+    },
+    "3190": {
+      "item_id": "3190",
+      "official_name": "Demir Solari'nin Broşu",
+      "guide_names": [
+        "Demir Solari",
+        "Solari"
+      ],
+      "gold_total": 2200,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus"
+      ],
+      "in_glossary": false
+    },
+    "3340": {
+      "item_id": "3340",
+      "official_name": "Görünmez Totem",
+      "guide_names": [
+        "Sarı Totem"
+      ],
+      "gold_total": 0,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Mordekaiser",
+        "Nasus",
+        "Briar",
+        "Sylas"
+      ],
+      "in_glossary": true
+    },
+    "3364": {
+      "item_id": "3364",
+      "official_name": "Kâhin Merceği",
+      "guide_names": [
+        "Kâhin Merceği",
+        "Kırmızı Tarayıcı"
+      ],
+      "gold_total": 0,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Viego",
+        "Diana",
+        "Sylas",
+        "Talon",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "3742": {
+      "item_id": "3742",
+      "official_name": "Ölü Adamın Zırhı",
+      "guide_names": [
+        "Ölü Adamın Zırhı",
+        "Ölü Adam"
+      ],
+      "gold_total": 2900,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Mordekaiser",
+        "Nasus"
+      ],
+      "in_glossary": true
+    },
+    "3748": {
+      "item_id": "3748",
+      "official_name": "Haşmetli Hydra",
+      "guide_names": [
+        "Haşmetli Hydra"
+      ],
+      "gold_total": 3300,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Briar"
+      ],
+      "in_glossary": false
+    },
+    "3802": {
+      "item_id": "3802",
+      "official_name": "Kayıp Cilt",
+      "guide_names": [
+        "Kayıp Cilt"
+      ],
+      "gold_total": 1200,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "3814": {
+      "item_id": "3814",
+      "official_name": "Gecenin Kıyısı",
+      "guide_names": [
+        "Gecenin Kıyısı"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Vi",
+        "Diana",
+        "Talon",
+        "Jhin",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "3865": {
+      "item_id": "3865",
+      "official_name": "Dünya Atlası",
+      "guide_names": [
+        "Dünya Atlası"
+      ],
+      "gold_total": 400,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Sylas",
+        "Jhin",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "3869": {
+      "item_id": "3869",
+      "official_name": "Semavi Muhalefet",
+      "guide_names": [
+        "Semavi Muhalefet"
+      ],
+      "gold_total": 400,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "3870": {
+      "item_id": "3870",
+      "official_name": "Düşgetiren",
+      "guide_names": [
+        "Düşgetiren"
+      ],
+      "gold_total": 400,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Morgana"
+      ],
+      "in_glossary": false
+    },
+    "3871": {
+      "item_id": "3871",
+      "official_name": "Zaz'Zak'ın Taşkını",
+      "guide_names": [
+        "Zak'Zak'ın Taşkını"
+      ],
+      "gold_total": 400,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Sylas",
+        "Jhin",
+        "Morgana"
+      ],
+      "in_glossary": false
+    },
+    "3876": {
+      "item_id": "3876",
+      "official_name": "Gündönümü Kızağı",
+      "guide_names": [
+        "Gündönümü Kızağı"
+      ],
+      "gold_total": 400,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Morgana"
+      ],
+      "in_glossary": false
+    },
+    "3877": {
+      "item_id": "3877",
+      "official_name": "Kan Şarkısı",
+      "guide_names": [
+        "Kana Susamış Şarkı"
+      ],
+      "gold_total": 400,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Sylas",
+        "Jhin"
+      ],
+      "in_glossary": true
+    },
+    "3916": {
+      "item_id": "3916",
+      "official_name": "Bilinmezlik Küresi",
+      "guide_names": [
+        "Bilinmezlik Küresi"
+      ],
+      "gold_total": 800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Nasus",
+        "Diana",
+        "Sylas",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "4401": {
+      "item_id": "4401",
+      "official_name": "Doğanın Kudreti",
+      "guide_names": [
+        "Doğanın Kudreti"
+      ],
+      "gold_total": 2800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [],
+      "in_glossary": true
+    },
+    "4629": {
+      "item_id": "4629",
+      "official_name": "Kozmik Hızlandırıcı",
+      "guide_names": [
+        "Kozmik Hızlandırıcı",
+        "Kozmik"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Sylas",
+        "Vi",
+        "Viego",
+        "Diana",
+        "Talon",
+        "Nilah",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "4633": {
+      "item_id": "4633",
+      "official_name": "Vadiyaran",
+      "guide_names": [
+        "Vadiyaran"
+      ],
+      "gold_total": 3100,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Diana",
+        "Sylas"
+      ],
+      "in_glossary": false
+    },
+    "4645": {
+      "item_id": "4645",
+      "official_name": "Gölgealev",
+      "guide_names": [
+        "Gölgealev",
+        "Gölgealev (Shadowflame)"
+      ],
+      "gold_total": 3200,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Diana",
+        "Sylas",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "4646": {
+      "item_id": "4646",
+      "official_name": "Yıldırım Asası",
+      "guide_names": [
+        "Yıldırım Asası"
+      ],
+      "gold_total": 2800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Diana"
+      ],
+      "in_glossary": false
+    },
+    "6333": {
+      "item_id": "6333",
+      "official_name": "Ölümün Dansı",
+      "guide_names": [
+        "Ölümün Dansı"
+      ],
+      "gold_total": 3300,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Talon",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "6609": {
+      "item_id": "6609",
+      "official_name": "Zaun Zincirkılıcı",
+      "guide_names": [
+        "Zaun Zincirkılıcı"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Talon",
+        "Jhin"
+      ],
+      "in_glossary": true
+    },
+    "6610": {
+      "item_id": "6610",
+      "official_name": "Yarık Gökyüzü",
+      "guide_names": [
+        "Yarık Gökyüzü"
+      ],
+      "gold_total": 3100,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Talon"
+      ],
+      "in_glossary": false
+    },
+    "6653": {
+      "item_id": "6653",
+      "official_name": "Liandry'nin Eziyeti",
+      "guide_names": [
+        "Liandry'nin Eziyeti",
+        "Liandry"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Diana",
+        "Sylas",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "6660": {
+      "item_id": "6660",
+      "official_name": "Bami'nin Alevi",
+      "guide_names": [
+        "Bami'nin Alevi"
+      ],
+      "gold_total": 900,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo"
+      ],
+      "in_glossary": true
+    },
+    "6664": {
+      "item_id": "6664",
+      "official_name": "Donuk Işıltı",
+      "guide_names": [
+        "Donuk Işıltı"
+      ],
+      "gold_total": 2800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo"
+      ],
+      "in_glossary": false
+    },
+    "6665": {
+      "item_id": "6665",
+      "official_name": "Şahbaz Jak'Sho",
+      "guide_names": [
+        "Şahbaz Jak'Sho",
+        "Jak'Sho"
+      ],
+      "gold_total": 3200,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Mordekaiser",
+        "Nasus",
+        "Vi",
+        "Viego",
+        "Diana"
+      ],
+      "in_glossary": true
+    },
+    "6672": {
+      "item_id": "6672",
+      "official_name": "Kraken Katili",
+      "guide_names": [
+        "Kraken Katili"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Viego"
+      ],
+      "in_glossary": false
+    },
+    "6673": {
+      "item_id": "6673",
+      "official_name": "Ölümsüz Kalkanyay",
+      "guide_names": [
+        "Ölümsüz Kalkanyay"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Viego",
+        "Jhin",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "6676": {
+      "item_id": "6676",
+      "official_name": "Tahsildar",
+      "guide_names": [
+        "Tahsildar"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Viego",
+        "Briar",
+        "Jhin",
+        "Samira",
+        "Nilah"
+      ],
+      "in_glossary": true
+    },
+    "6692": {
+      "item_id": "6692",
+      "official_name": "Kararma",
+      "guide_names": [
+        "Kararma"
+      ],
+      "gold_total": 2900,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Briar",
+        "Talon"
+      ],
+      "in_glossary": true
+    },
+    "6694": {
+      "item_id": "6694",
+      "official_name": "Serylda'nın Garezi",
+      "guide_names": [
+        "Serylda'nın Garezi",
+        "Serylda"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Nasus",
+        "Vi",
+        "Talon",
+        "Jhin",
+        "Briar"
+      ],
+      "in_glossary": true
+    },
+    "6695": {
+      "item_id": "6695",
+      "official_name": "Yılan Dişi",
+      "guide_names": [
+        "Yılan Dişi"
+      ],
+      "gold_total": 2500,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "DrMundo",
+        "Vi",
+        "Viego",
+        "Briar",
+        "Talon",
+        "Jhin",
+        "Samira",
+        "Nilah",
+        "Morgana"
+      ],
+      "in_glossary": true
+    },
+    "6696": {
+      "item_id": "6696",
+      "official_name": "Aksiyom Akımı",
+      "guide_names": [
+        "Aksiyom Akımı"
+      ],
+      "gold_total": 2750,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Talon"
+      ],
+      "in_glossary": false
+    },
+    "6697": {
+      "item_id": "6697",
+      "official_name": "Kibir",
+      "guide_names": [
+        "Kibir"
+      ],
+      "gold_total": 2800,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Briar",
+        "Talon",
+        "Jhin"
+      ],
+      "in_glossary": true
+    },
+    "6698": {
+      "item_id": "6698",
+      "official_name": "İtikatsız Hydra",
+      "guide_names": [
+        "İtikatsız Hydra"
+      ],
+      "gold_total": 2850,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Vi",
+        "Briar",
+        "Talon"
+      ],
+      "in_glossary": false
+    },
+    "6699": {
+      "item_id": "6699",
+      "official_name": "Elektrikli Devirkılıcı",
+      "guide_names": [
+        "Voltaik Döngükılıç"
+      ],
+      "gold_total": 3000,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Briar",
+        "Talon"
+      ],
+      "in_glossary": true
+    },
+    "8010": {
+      "item_id": "8010",
+      "official_name": "Kandöken'in Laneti",
+      "guide_names": [
+        "Kan Dökücünün Laneti (Bloodletter's Curse)",
+        "Kan Dökücünün Laneti",
+        "Kan Dökücü",
+        "Bloodletter's Curse"
+      ],
+      "gold_total": 2900,
+      "purchasable": true,
+      "maps_11": true,
+      "used_by_champions": [
+        "Mordekaiser",
+        "Diana",
+        "Sylas",
+        "Morgana"
+      ],
+      "in_glossary": true
+    }
+  },
+  "unmatched_terms": [
+    "6 Eşya",
+    "AD'ye",
+    "AP ağırlıklıya",
+    "Alternatif",
+    "CC'ye",
+    "Deneysel",
+    "Deneysel ve Durumsal - 6 Eşya",
+    "Eşleşmeye Bağlı",
+    "Eşleşmeye Bağlı - 1. Slot Görev Eşyası",
+    "Hasara",
+    "Kalkana",
+    "Kritiğe",
+    "Nesneye",
+    "Normal kalkana",
+    "Off-Meta",
+    "Off-Meta Dövüşçü",
+    "Yaygın İkincil Rol",
+    "Zırh",
+    "dürtmeye önce"
+  ]
+}

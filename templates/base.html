@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#091428" />
+  <title>LoL Cep Rehberi v6.4 (26.23 Yaması | Esnek Rol + Tam 6 Eşya)</title>
+  <style>
+    :root {
+      --bg-dark: #091428;
+      --bg-panel: #111E36;
+      --gold: #C8AA6E;
+      --gold-bright: #F0E6D2;
+      --blue-hex: #0AC8B9;
+      --rune-blue: #3498DB;
+      --rune-bright: #85C1E9;
+      --purple-item: #9B59B6;
+      --purple-bright: #D2B4DE;
+      --red-nuke: #FF4E50;
+      --vamp-red: #E74C3C;
+      --vamp-bright: #F5B7B1;
+      --green-good: #2ECC71;
+      --orange-warn: #F39C12;
+      --win-gold: #F1C40F;
+      --vision-pink: #E91E63;
+      --vision-bright: #F8BBD0;
+      --shield-cyan: #00BCD4;
+      --shield-bright: #B2EBF2;
+      --wall-teal: #1ABC9C;
+      --wall-bright: #A3E4D7;
+      --pen-orange: #E67E22;
+      --pen-bright: #FAD7A0;
+      --bounty-gold: #D4AC0D;
+      --bounty-bright: #FCF3CF;
+      --flex-violet: #A569BD;
+      --flex-bright: #E8DAEF;
+      --text-main: #E6E6E6;
+      --text-muted: #A09B8C;
+      --border-gold: rgba(200, 170, 110, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #091428;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+    .state-ctrl, .ct-ctrl { display: none; }
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(9, 20, 40, 0.98);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 8px 10px 6px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .app-title { font-size: 1rem; font-weight: 800; color: var(--gold-bright); display: flex; align-items: center; gap: 7px; }
+    .version-badge {
+      background: linear-gradient(135deg, #1ABC9C, #0E6655);
+      color: #fff; font-size: 0.68rem; font-weight: 900;
+      padding: 2px 7px; border-radius: 5px; letter-spacing: 0.3px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .filter-row { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .chip {
+      display: inline-block; background: #152238; color: var(--text-muted);
+      border: 1px solid rgba(200, 170, 110, 0.24);
+      padding: 5px 9px; border-radius: 6px; font-size: 0.73rem; font-weight: 700;
+      white-space: nowrap; cursor: pointer; user-select: none;
+    }
+    #f-all:checked ~ header label[for="f-all"],
+    #f-top:checked ~ header label[for="f-top"],
+    #f-jg:checked ~ header label[for="f-jg"],
+    #f-mid:checked ~ header label[for="f-mid"],
+    #f-bot:checked ~ header label[for="f-bot"],
+    #f-sup:checked ~ header label[for="f-sup"],
+    #f-blind:checked ~ header label[for="f-blind"],
+    #f-flex:checked ~ header label[for="f-flex"],
+    #f-counter:checked ~ header label[for="f-counter"],
+    #f-c1:checked ~ header label[for="f-c1"],
+    #f-c2:checked ~ header label[for="f-c2"],
+    #f-c3:checked ~ header label[for="f-c3"],
+    #f-c4:checked ~ header label[for="f-c4"],
+    #f-c5:checked ~ header label[for="f-c5"],
+    #f-c6:checked ~ header label[for="f-c6"],
+    #f-c7:checked ~ header label[for="f-c7"],
+    #f-c8:checked ~ header label[for="f-c8"],
+    #f-c9:checked ~ header label[for="f-c9"],
+    #f-c10:checked ~ header label[for="f-c10"],
+    #f-c11:checked ~ header label[for="f-c11"],
+    #f-c12:checked ~ header label[for="f-c12"],
+    #f-c13:checked ~ header label[for="f-c13"] {
+      background: linear-gradient(135deg, #C8AA6E, #937341);
+      color: #091428; border-color: var(--gold-bright);
+    }
+    #v-compact:checked ~ header label[for="v-compact"],
+    #v-all:checked ~ header label[for="v-all"],
+    #v-select:checked ~ header label[for="v-select"],
+    #v-runes:checked ~ header label[for="v-runes"],
+    #v-items:checked ~ header label[for="v-items"],
+    #v-vamp:checked ~ header label[for="v-vamp"],
+    #v-combos:checked ~ header label[for="v-combos"],
+    #v-early:checked ~ header label[for="v-early"],
+    #v-win:checked ~ header label[for="v-win"],
+    #v-dict:checked ~ header label[for="v-dict"] {
+      background: linear-gradient(135deg, #0AC8B9, #057A70);
+      color: #041014; border-color: #72F7ED;
+    }
+    #s-all:checked ~ header label[for="s-all"],
+    #s-std:checked ~ header label[for="s-std"],
+    #s-nuke:checked ~ header label[for="s-nuke"],
+    #s-tank:checked ~ header label[for="s-tank"],
+    #s-crisis:checked ~ header label[for="s-crisis"],
+    #s-flex:checked ~ header label[for="s-flex"] {
+      background: linear-gradient(135deg, #FF4E50, #B82628);
+      color: #fff; border-color: #FF9495;
+    }
+    #f-top:checked ~ main .champ-card:not(.role-top) { display: none; }
+    #f-jg:checked ~ main .champ-card:not(.role-jg) { display: none; }
+    #f-mid:checked ~ main .champ-card:not(.role-mid) { display: none; }
+    #f-bot:checked ~ main .champ-card:not(.role-bot) { display: none; }
+    #f-sup:checked ~ main .champ-card:not(.role-sup) { display: none; }
+    #f-blind:checked ~ main .champ-card:not(.p-blind) { display: none; }
+    #f-flex:checked ~ main .champ-card:not(.p-flex) { display: none; }
+    #f-counter:checked ~ main .champ-card:not(.p-counter) { display: none; }
+    #f-c1:checked ~ main .champ-card:not(.c-1) { display: none; }
+    #f-c2:checked ~ main .champ-card:not(.c-2) { display: none; }
+    #f-c3:checked ~ main .champ-card:not(.c-3) { display: none; }
+    #f-c4:checked ~ main .champ-card:not(.c-4) { display: none; }
+    #f-c5:checked ~ main .champ-card:not(.c-5) { display: none; }
+    #f-c6:checked ~ main .champ-card:not(.c-6) { display: none; }
+    #f-c7:checked ~ main .champ-card:not(.c-7) { display: none; }
+    #f-c8:checked ~ main .champ-card:not(.c-8) { display: none; }
+    #f-c9:checked ~ main .champ-card:not(.c-9) { display: none; }
+    #f-c10:checked ~ main .champ-card:not(.c-10) { display: none; }
+    #f-c11:checked ~ main .champ-card:not(.c-11) { display: none; }
+    #f-c12:checked ~ main .champ-card:not(.c-12) { display: none; }
+    #f-c13:checked ~ main .champ-card:not(.c-13) { display: none; }
+
+    .card-mini-tabs {
+      display: flex; gap: 4px; background: #0B1528; padding: 6px 10px;
+      border-bottom: 1px solid rgba(200, 170, 110, 0.18);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .card-mini-tabs::-webkit-scrollbar { display: none; }
+    .m-tab {
+      background: #16243E; color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 8px; border-radius: 5px; font-size: 0.72rem; font-weight: 700;
+      white-space: nowrap; cursor: pointer; user-select: none;
+    }
+    .ct-sel:checked ~ .card-mini-tabs .m-sel,
+    .ct-run:checked ~ .card-mini-tabs .m-run,
+    .ct-itm:checked ~ .card-mini-tabs .m-itm,
+    .ct-vmp:checked ~ .card-mini-tabs .m-vmp,
+    .ct-cmb:checked ~ .card-mini-tabs .m-cmb,
+    .ct-ear:checked ~ .card-mini-tabs .m-ear,
+    .ct-win:checked ~ .card-mini-tabs .m-win,
+    .ct-all:checked ~ .card-mini-tabs .m-all {
+      background: linear-gradient(135deg, #C8AA6E, #8C6D3B);
+      color: #091428; border-color: var(--gold-bright);
+    }
+    #v-compact:checked ~ main .champ-card .ct-sel:checked ~ .card-body .section-block:not(.sec-select) { display: none; }
+    #v-compact:checked ~ main .champ-card .ct-run:checked ~ .card-body .section-block:not(.sec-runes) { display: none; }
+    #v-compact:checked ~ main .champ-card .ct-itm:checked ~ .card-body .section-block:not(.sec-items) { display: none; }
+    #v-compact:checked ~ main .champ-card .ct-vmp:checked ~ .card-body .section-block:not(.sec-vamp) { display: none; }
+    #v-compact:checked ~ main .champ-card .ct-cmb:checked ~ .card-body .section-block:not(.sec-combos) { display: none; }
+    #v-compact:checked ~ main .champ-card .ct-ear:checked ~ .card-body .section-block:not(.sec-early) { display: none; }
+    #v-compact:checked ~ main .champ-card .ct-win:checked ~ .card-body .section-block:not(.sec-win) { display: none; }
+    #v-compact:checked ~ main .dict-card { display: none; }
+
+    #v-all:checked ~ main .card-mini-tabs,
+    #v-select:checked ~ main .card-mini-tabs,
+    #v-runes:checked ~ main .card-mini-tabs,
+    #v-items:checked ~ main .card-mini-tabs,
+    #v-vamp:checked ~ main .card-mini-tabs,
+    #v-combos:checked ~ main .card-mini-tabs,
+    #v-early:checked ~ main .card-mini-tabs,
+    #v-win:checked ~ main .card-mini-tabs { display: none; }
+
+    #v-select:checked ~ main .sec-runes, #v-select:checked ~ main .sec-items, #v-select:checked ~ main .sec-vamp, #v-select:checked ~ main .sec-combos, #v-select:checked ~ main .sec-early, #v-select:checked ~ main .sec-win, #v-select:checked ~ main .dict-card { display: none; }
+    #v-runes:checked ~ main .master-ban-banner, #v-runes:checked ~ main .sec-select, #v-runes:checked ~ main .sec-items, #v-runes:checked ~ main .sec-vamp, #v-runes:checked ~ main .sec-combos, #v-runes:checked ~ main .sec-early, #v-runes:checked ~ main .sec-win, #v-runes:checked ~ main .dict-card { display: none; }
+    #v-items:checked ~ main .master-ban-banner, #v-items:checked ~ main .sec-select, #v-items:checked ~ main .sec-runes, #v-items:checked ~ main .sec-vamp, #v-items:checked ~ main .sec-combos, #v-items:checked ~ main .sec-early, #v-items:checked ~ main .sec-win, #v-items:checked ~ main .dict-card { display: none; }
+    #v-vamp:checked ~ main .master-ban-banner, #v-vamp:checked ~ main .sec-select, #v-vamp:checked ~ main .sec-runes, #v-vamp:checked ~ main .sec-items, #v-vamp:checked ~ main .sec-combos, #v-vamp:checked ~ main .sec-early, #v-vamp:checked ~ main .sec-win, #v-vamp:checked ~ main .dict-card { display: none; }
+    #v-combos:checked ~ main .master-ban-banner, #v-combos:checked ~ main .sec-select, #v-combos:checked ~ main .sec-runes, #v-combos:checked ~ main .sec-items, #v-combos:checked ~ main .sec-vamp, #v-combos:checked ~ main .sec-early, #v-combos:checked ~ main .sec-win, #v-combos:checked ~ main .dict-card { display: none; }
+    #v-early:checked ~ main .master-ban-banner, #v-early:checked ~ main .sec-select, #v-early:checked ~ main .sec-runes, #v-early:checked ~ main .sec-items, #v-early:checked ~ main .sec-vamp, #v-early:checked ~ main .sec-combos, #v-early:checked ~ main .sec-win, #v-early:checked ~ main .dict-card { display: none; }
+    #v-win:checked ~ main .master-ban-banner, #v-win:checked ~ main .sec-select, #v-win:checked ~ main .sec-runes, #v-win:checked ~ main .sec-items, #v-win:checked ~ main .sec-vamp, #v-win:checked ~ main .sec-combos, #v-win:checked ~ main .sec-early, #v-win:checked ~ main .dict-card { display: none; }
+    #v-dict:checked ~ main .master-ban-banner, #v-dict:checked ~ main .champ-card { display: none; }
+
+    /* Senaryo Seçicilere Göre Eşya ve Rün Gizleme/Gösterme Motoru (.champ-card ile sınırlandırılmış) */
+    #s-std:checked ~ main .champ-card .b-nuke, #s-std:checked ~ main .champ-card .b-tank, #s-std:checked ~ main .champ-card .b-crisis, #s-std:checked ~ main .champ-card .b-flex, #s-std:checked ~ main .champ-card .r-only-nuke, #s-std:checked ~ main .champ-card .r-only-tank, #s-std:checked ~ main .champ-card .r-only-crisis, #s-std:checked ~ main .champ-card .r-only-flex { display: none; }
+    #s-nuke:checked ~ main .champ-card .b-std, #s-nuke:checked ~ main .champ-card .b-tank, #s-nuke:checked ~ main .champ-card .b-crisis, #s-nuke:checked ~ main .champ-card .b-flex, #s-nuke:checked ~ main .champ-card .r-only-std, #s-nuke:checked ~ main .champ-card .r-only-tank, #s-nuke:checked ~ main .champ-card .r-std-tank, #s-nuke:checked ~ main .champ-card .r-only-crisis, #s-nuke:checked ~ main .champ-card .r-only-flex { display: none; }
+    #s-tank:checked ~ main .champ-card .b-std, #s-tank:checked ~ main .champ-card .b-nuke, #s-tank:checked ~ main .champ-card .b-crisis, #s-tank:checked ~ main .champ-card .b-flex, #s-tank:checked ~ main .champ-card .r-only-std, #s-tank:checked ~ main .champ-card .r-only-nuke, #s-tank:checked ~ main .champ-card .r-std-nuke, #s-tank:checked ~ main .champ-card .r-only-crisis, #s-tank:checked ~ main .champ-card .r-only-flex { display: none; }
+    #s-crisis:checked ~ main .champ-card .b-std, #s-crisis:checked ~ main .champ-card .b-nuke, #s-crisis:checked ~ main .champ-card .b-tank, #s-crisis:checked ~ main .champ-card .b-flex, #s-crisis:checked ~ main .champ-card .r-only-std, #s-crisis:checked ~ main .champ-card .r-only-nuke, #s-crisis:checked ~ main .champ-card .r-only-tank, #s-crisis:checked ~ main .champ-card .r-std-tank, #s-crisis:checked ~ main .champ-card .r-std-nuke, #s-crisis:checked ~ main .champ-card .r-only-flex { display: none; }
+    #s-flex:checked ~ main .champ-card .b-std, #s-flex:checked ~ main .champ-card .b-nuke, #s-flex:checked ~ main .champ-card .b-tank, #s-flex:checked ~ main .champ-card .b-crisis, #s-flex:checked ~ main .champ-card .r-common, #s-flex:checked ~ main .champ-card .r-only-std, #s-flex:checked ~ main .champ-card .r-only-nuke, #s-flex:checked ~ main .champ-card .r-only-tank, #s-flex:checked ~ main .champ-card .r-only-crisis, #s-flex:checked ~ main .champ-card .r-std-tank, #s-flex:checked ~ main .champ-card .r-std-nuke, #s-flex:checked ~ main .champ-card .r-shards { display: none; }
+
+    main { max-width: 900px; margin: 10px auto; padding: 0 9px; display: flex; flex-direction: column; gap: 11px; }
+    details.master-ban-banner {
+      background: linear-gradient(135deg, rgba(255, 78, 80, 0.14) 0%, rgba(17, 30, 54, 0.95) 100%);
+      border: 1px solid rgba(255, 78, 80, 0.45); border-radius: 9px; padding: 8px 11px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+    details.master-ban-banner summary {
+      font-size: 0.77rem; font-weight: 900; color: #FF7678; text-transform: uppercase;
+      letter-spacing: 0.4px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    details.master-ban-banner summary::-webkit-details-marker { display: none; }
+    .master-ban-grid {
+      margin-top: 8px; padding-top: 7px; border-top: 1px solid rgba(255, 78, 80, 0.25);
+      display: grid; grid-template-columns: 1fr; gap: 5px; font-size: 0.79rem; line-height: 1.36;
+    }
+    .ban-role-item strong { color: var(--gold-bright); }
+    .champ-card, .dict-card {
+      background: var(--bg-panel); border: 1px solid var(--border-gold); border-radius: 11px;
+      overflow: hidden; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.48);
+    }
+    .card-header {
+      background: linear-gradient(90deg, #162847 0%, #0E1B31 100%);
+      padding: 9px 12px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(200, 170, 110, 0.2); flex-wrap: wrap; gap: 6px;
+    }
+    .champ-title-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .role-badge {
+      background: rgba(10, 200, 185, 0.15); color: var(--blue-hex); border: 1px solid rgba(10, 200, 185, 0.4);
+      font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; text-transform: uppercase;
+    }
+    .champ-name { font-size: 1.04rem; font-weight: 800; color: var(--gold-bright); }
+    .quick-meta { display: flex; gap: 4px; flex-wrap: wrap; }
+    .meta-pill { font-size: 0.69rem; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+    .pick-blind { background: rgba(46, 204, 113, 0.16); color: #58D68D; border: 1px solid rgba(46, 204, 113, 0.45); }
+    .pick-flex { background: rgba(243, 156, 18, 0.16); color: #F5B041; border: 1px solid rgba(243, 156, 18, 0.45); }
+    .pick-counter { background: rgba(255, 78, 80, 0.18); color: #FF7678; border: 1px solid rgba(255, 78, 80, 0.5); }
+    .ban-pill { background: rgba(255, 78, 80, 0.12); color: #FF9495; border: 1px solid rgba(255, 78, 80, 0.3); }
+    .skill-pill { background: rgba(200, 170, 110, 0.15); color: var(--gold-bright); border: 1px solid var(--border-gold); }
+    .card-body { padding: 9px 11px; display: flex; flex-direction: column; gap: 8px; }
+    .section-block { background: rgba(9, 20, 40, 0.65); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 7px; padding: 8px 10px; }
+    .section-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
+    .title-gold { color: var(--gold); }
+    .title-rune { color: var(--rune-bright); }
+    .title-purple { color: var(--purple-bright); }
+    .title-vamp { color: var(--vamp-bright); }
+    .title-cyan { color: var(--blue-hex); }
+    .title-orange { color: var(--orange-warn); }
+    .title-win { color: var(--win-gold); }
+    .title-vision { color: var(--vision-bright); }
+    .title-shield { color: var(--shield-bright); }
+    .title-wall { color: var(--wall-bright); }
+    .title-pen { color: var(--pen-bright); }
+    .title-bounty { color: var(--bounty-bright); }
+    .info-grid { display: flex; flex-direction: column; gap: 6px; font-size: 0.81rem; line-height: 1.42; }
+    .info-row strong { color: var(--gold-bright); }
+
+    .rune-scen-group {
+      background: rgba(52, 152, 219, 0.07); border: 1px solid rgba(52, 152, 219, 0.28);
+      border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .rune-scen-row {
+      font-size: 0.79rem; line-height: 1.38; padding: 3px 6px; border-radius: 4px;
+      background: rgba(9, 20, 40, 0.55); border-left: 3px solid var(--rune-blue);
+    }
+    .rune-scen-row.r-common { border-left-color: var(--green-good); background: rgba(46, 204, 113, 0.08); }
+    .rune-scen-row.r-only-nuke { border-left-color: var(--red-nuke); }
+    .rune-scen-row.r-only-tank { border-left-color: var(--blue-hex); }
+    .rune-scen-row.r-only-crisis { border-left-color: var(--orange-warn); background: rgba(243, 156, 18, 0.1); }
+    .rune-scen-row.r-only-flex { border-left-color: var(--flex-violet); background: rgba(165, 105, 189, 0.14); }
+    .rune-scen-row.r-shards { border-left-color: var(--gold); background: rgba(200, 170, 110, 0.1); }
+    .common-badge {
+      display: inline-block; background: rgba(46, 204, 113, 0.22); color: #58D68D;
+      border: 1px solid rgba(46, 204, 113, 0.45); font-size: 0.67rem; font-weight: 800;
+      padding: 0 5px; border-radius: 3px; margin-right: 4px;
+    }
+    .scen-badge {
+      display: inline-block; background: rgba(52, 152, 219, 0.22); color: #AED6F1;
+      font-size: 0.67rem; font-weight: 800; padding: 0 5px; border-radius: 3px; margin-right: 4px;
+    }
+    .flex-badge {
+      display: inline-block; background: rgba(165, 105, 189, 0.28); color: #E8DAEF;
+      border: 1px solid rgba(165, 105, 189, 0.55); font-size: 0.67rem; font-weight: 800;
+      padding: 0 5px; border-radius: 3px; margin-right: 4px;
+    }
+    .shard-badge {
+      display: inline-block; background: rgba(200, 170, 110, 0.25); color: var(--gold-bright);
+      border: 1px solid rgba(200, 170, 110, 0.5); font-size: 0.67rem; font-weight: 800;
+      padding: 0 5px; border-radius: 3px; margin-right: 4px;
+    }
+    .build-row { background: rgba(15, 28, 52, 0.75); border-left: 3px solid var(--gold); padding: 6px 8px; border-radius: 4px; }
+    .build-row.b-nuke { border-left-color: var(--red-nuke); }
+    .build-row.b-tank { border-left-color: var(--blue-hex); }
+    .build-row.b-crisis { border-left-color: var(--orange-warn); }
+    .build-row.b-flex { border-left-color: var(--flex-violet); background: rgba(165, 105, 189, 0.13); }
+    .build-row.b-vamp { border-left-color: var(--vamp-red); background: rgba(231, 76, 60, 0.12); }
+    .slot-num {
+      display: inline-block; background: rgba(200, 170, 110, 0.22); color: var(--gold-bright);
+      font-size: 0.68rem; font-weight: 800; padding: 0 5px; border-radius: 3px; margin: 0 2px;
+    }
+    .draft-rule-box { background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--gold); padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; }
+    .rune-why-list, .item-why-list, .vamp-why-list { display: flex; flex-direction: column; gap: 5px; }
+    .rune-why-box { background: rgba(52, 152, 219, 0.09); border-left: 3px solid var(--rune-blue); padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; line-height: 1.38; }
+    .rune-why-box.r-common { background: rgba(46, 204, 113, 0.09); border-left-color: var(--green-good); }
+    .rune-why-box.r-only-nuke { border-left-color: var(--red-nuke); }
+    .rune-why-box.r-only-tank { border-left-color: var(--blue-hex); }
+    .rune-why-box.r-only-crisis { background: rgba(243, 156, 18, 0.1); border-left-color: var(--orange-warn); }
+    .rune-why-box.r-only-flex { background: rgba(165, 105, 189, 0.12); border-left-color: var(--flex-violet); }
+    .rune-why-box.r-shards { background: rgba(200, 170, 110, 0.1); border-left-color: var(--gold); }
+    .rune-why-box strong { color: #AED6F1; }
+    .rune-why-box.r-common strong { color: #82E0AA; }
+    .rune-why-box.r-only-crisis strong { color: #F5B041; }
+    .rune-why-box.r-only-flex strong { color: var(--flex-bright); }
+    .rune-why-box.r-shards strong { color: var(--gold-bright); }
+    .rune-tag { display: inline-block; background: rgba(52, 152, 219, 0.22); color: #D6EAF8; font-size: 0.68rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 3px; }
+    .item-why-box { background: rgba(155, 89, 182, 0.08); border-left: 3px solid var(--purple-item); padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; line-height: 1.38; }
+    .item-why-box strong { color: #E8DAEF; }
+    .item-tag { display: inline-block; background: rgba(200, 170, 110, 0.18); color: var(--gold-bright); font-size: 0.68rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 3px; }
+
+    .shield-box {
+      background: rgba(0, 188, 212, 0.1);
+      border-left: 3px solid var(--shield-cyan);
+      padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; line-height: 1.38;
+    }
+    .shield-box strong { color: var(--shield-bright); }
+    .shield-tag {
+      display: inline-block; background: rgba(0, 188, 212, 0.25); color: #E0F7FA;
+      font-size: 0.68rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-left: 3px;
+    }
+
+    .wall-box {
+      background: rgba(26, 188, 156, 0.1);
+      border-left: 3px solid var(--wall-teal);
+      padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; line-height: 1.38;
+    }
+    .wall-box strong { color: var(--wall-bright); }
+    .wall-tag {
+      display: inline-block; background: rgba(26, 188, 156, 0.25); color: #E8F8F5;
+      font-size: 0.68rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-left: 3px;
+    }
+
+    .pen-box {
+      background: rgba(230, 126, 34, 0.1);
+      border-left: 3px solid var(--pen-orange);
+      padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; line-height: 1.38;
+    }
+    .pen-box strong { color: var(--pen-bright); }
+    .pen-tag {
+      display: inline-block; background: rgba(230, 126, 34, 0.25); color: #FEF5E7;
+      font-size: 0.68rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-left: 3px;
+    }
+
+    .bounty-box {
+      background: rgba(212, 172, 13, 0.12);
+      border-left: 3px solid var(--bounty-gold);
+      padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; line-height: 1.38;
+    }
+    .bounty-box strong { color: var(--bounty-bright); }
+    .bounty-tag {
+      display: inline-block; background: rgba(212, 172, 13, 0.28); color: #FEF9E7;
+      font-size: 0.68rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin-left: 3px;
+    }
+
+    .vamp-box { background: rgba(231, 76, 60, 0.09); border-left: 3px solid var(--vamp-red); padding: 6px 8px; border-radius: 4px; font-size: 0.8rem; line-height: 1.4; }
+    .vamp-box strong { color: #FADBD8; }
+    .vamp-tag { display: inline-block; background: rgba(231, 76, 60, 0.24); color: #FDEDEC; font-size: 0.68rem; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-left: 3px; }
+    .combo-box { background: #0C172B; border-left: 3px solid var(--blue-hex); padding: 5px 8px; border-radius: 4px; font-family: monospace; font-size: 0.8rem; color: #72F7ED; margin-top: 2px; font-weight: 700; }
+    .early-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+    .do-box { background: rgba(46, 204, 113, 0.08); border-left: 3px solid var(--green-good); padding: 6px 8px; border-radius: 4px; font-size: 0.8rem; }
+    .dont-box { background: rgba(255, 78, 80, 0.08); border-left: 3px solid var(--red-nuke); padding: 6px 8px; border-radius: 4px; font-size: 0.8rem; }
+    .spike-box { background: rgba(243, 156, 18, 0.1); border-left: 3px solid var(--orange-warn); padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; }
+    .gold-box { background: rgba(241, 196, 15, 0.11); border-left: 3px solid var(--win-gold); padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; line-height: 1.38; }
+    .gold-box strong { color: #F9E79F; }
+    .gold-tag { display: inline-block; background: rgba(241, 196, 15, 0.24); color: #FEF9E7; font-size: 0.68rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin: 0 2px; }
+    .wave-box { background: rgba(10, 200, 185, 0.09); border-left: 3px solid var(--blue-hex); padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; line-height: 1.38; }
+    .wave-box strong { color: #72F7ED; }
+    .vision-box {
+      background: rgba(233, 30, 99, 0.1); border-left: 3px solid var(--vision-pink);
+      padding: 5px 8px; border-radius: 4px; font-size: 0.8rem; line-height: 1.38;
+    }
+    .vision-box strong { color: var(--vision-bright); }
+    .vision-tag {
+      display: inline-block; background: rgba(233, 30, 99, 0.25); color: #FCE4EC;
+      font-size: 0.68rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; margin: 0 2px;
+    }
+    .win-box {
+      background: linear-gradient(90deg, rgba(241, 196, 15, 0.12) 0%, rgba(17, 30, 54, 0.6) 100%);
+      border-left: 3px solid var(--win-gold); padding: 7px 9px; border-radius: 4px; font-size: 0.81rem; line-height: 1.4;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .win-role-tag {
+      display: inline-block; background: rgba(241, 196, 15, 0.2); color: #F9E79F;
+      border: 1px solid rgba(241, 196, 15, 0.45); font-size: 0.7rem; font-weight: 800;
+      padding: 2px 6px; border-radius: 4px; width: fit-content;
+    }
+    @media (min-width: 640px) {
+      .early-grid { grid-template-columns: 1fr 1fr; }
+      .master-ban-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SAF CSS GENEL KONTROL MOTORU -->
+  <input type="radio" name="filter" id="f-all" class="state-ctrl" checked />
+  <input type="radio" name="filter" id="f-top" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-jg" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-mid" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-bot" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-sup" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-blind" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-flex" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-counter" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c1" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c2" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c3" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c4" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c5" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c6" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c7" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c8" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c9" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c10" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c11" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c12" class="state-ctrl" />
+  <input type="radio" name="filter" id="f-c13" class="state-ctrl" />
+
+  <!-- Görünüm Modu Seçiciler -->
+  <input type="radio" name="view" id="v-compact" class="state-ctrl" checked />
+  <input type="radio" name="view" id="v-all" class="state-ctrl" />
+  <input type="radio" name="view" id="v-select" class="state-ctrl" />
+  <input type="radio" name="view" id="v-runes" class="state-ctrl" />
+  <input type="radio" name="view" id="v-items" class="state-ctrl" />
+  <input type="radio" name="view" id="v-vamp" class="state-ctrl" />
+  <input type="radio" name="view" id="v-combos" class="state-ctrl" />
+  <input type="radio" name="view" id="v-early" class="state-ctrl" />
+  <input type="radio" name="view" id="v-win" class="state-ctrl" />
+  <input type="radio" name="view" id="v-dict" class="state-ctrl" />
+
+  <!-- Senaryo Seçiciler -->
+  <input type="radio" name="scen" id="s-all" class="state-ctrl" checked />
+  <input type="radio" name="scen" id="s-std" class="state-ctrl" />
+  <input type="radio" name="scen" id="s-nuke" class="state-ctrl" />
+  <input type="radio" name="scen" id="s-tank" class="state-ctrl" />
+  <input type="radio" name="scen" id="s-crisis" class="state-ctrl" />
+  <input type="radio" name="scen" id="s-flex" class="state-ctrl" />
+
+  <header>
+    <div class="top-bar">
+      <div class="app-title">
+        <span>⚔️ LoL Cep Rehberi</span>
+        <span class="version-badge">v6.4 GÜNCEL (26.23 YAMASI)</span>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <label for="f-all" class="chip">Tümü (13)</label>
+      <label for="f-top" class="chip">Üst</label>
+      <label for="f-jg" class="chip">Orman</label>
+      <label for="f-mid" class="chip">Orta</label>
+      <label for="f-bot" class="chip">Alt</label>
+      <label for="f-sup" class="chip">Destek</label>
+      <label for="f-blind" class="chip">🟢 İlk Sıra (6)</label>
+      <label for="f-flex" class="chip">🟡 Orta Sıra (3)</label>
+      <label for="f-counter" class="chip">🔴 Son Sıra (4)</label>
+    </div>
+
+    <div class="filter-row">
+      <label for="f-c1" class="chip">Mundo</label>
+      <label for="f-c2" class="chip">Morde</label>
+      <label for="f-c3" class="chip">Nasus</label>
+      <label for="f-c4" class="chip">Vi</label>
+      <label for="f-c5" class="chip">Viego</label>
+      <label for="f-c6" class="chip">Briar</label>
+      <label for="f-c7" class="chip">Diana</label>
+      <label for="f-c8" class="chip">Sylas</label>
+      <label for="f-c9" class="chip">Talon</label>
+      <label for="f-c10" class="chip">Jhin</label>
+      <label for="f-c11" class="chip">Samira</label>
+      <label for="f-c12" class="chip">Nilah</label>
+      <label for="f-c13" class="chip">Morgana</label>
+    </div>
+
+    <div class="filter-row">
+      <label for="v-compact" class="chip">📱 Kompakt Sekmeli</label>
+      <label for="v-select" class="chip">🛡️ Seçim &amp; 6 Eşya</label>
+      <label for="v-runes" class="chip">🔮 Rün, Büyü &amp; Küçük Parçalar</label>
+      <label for="v-vamp" class="chip">🩸 Anti-Vampir (Vlad/WW/Aatrox)</label>
+      <label for="v-dict" class="chip">📖 Genel Sözlük</label>
+      <label for="v-all" class="chip">📋 Tümünü Aç</label>
+      <label for="v-items" class="chip">🎒 Eşyalar, Kalkan &amp; Delme</label>
+      <label for="v-combos" class="chip">⚡ Kombolar &amp; Duvar/Sıçra</label>
+      <label for="v-early" class="chip">⏱️ 15 Dk, Dalga, Altın &amp; Görüş</label>
+      <label for="v-win" class="chip">🏆 Win &amp; Kelle Ödülü</label>
+    </div>
+
+    <div class="filter-row">
+      <label for="s-all" class="chip">Tüm Senaryolar (Rün + 6 Eşya)</label>
+      <label for="s-std" class="chip">⚖️ Standart</label>
+      <label for="s-nuke" class="chip">💥 Nükleer</label>
+      <label for="s-tank" class="chip">🔨 Tank Eritme</label>
+      <label for="s-crisis" class="chip">🚨 Kriz Planı</label>
+      <label for="s-flex" class="chip">🔄 Flex Şeması</label>
+    </div>
+  </header>
+
+  <main>
+    <!-- AÇILIR/KAPANIR ORTAK BAN HAVUZU -->
+{{MASTER_BAN_BANNER}}
+
+{{CHAMPION_CARDS}}
+
+{{GLOSSARY_CARD}}
+  </main>
+  <footer style="max-width:900px; margin:12px auto 0; padding:10px 12px 4px; border-top:1px solid rgba(200,170,110,0.18); text-align:center; font-size:0.74rem; color:var(--text-muted);">⚔️ LoL Cep Rehberi v6.4 • 26.23 Yaması • 13 Şampiyonluk Saf HTML/CSS Çevrimdışı Cep Sürümü</footer>
+</body>
+</html>

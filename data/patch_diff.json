@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "old_version": "16.21.1",
+    "new_version": "16.23.1",
+    "generated_at": "2026-11-26T14:40:45.564343+00:00",
+    "checked_champions": 13,
+    "changed_champions": 0,
+    "checked_items": 112,
+    "changed_items": 1
+  },
+  "champions": [],
+  "items": [
+    {
+      "item_id": "2501",
+      "official_name": "Savaş Beyinin Kanzırhı",
+      "status": "modified",
+      "used_by_champions": [
+        "DrMundo"
+      ],
+      "in_glossary": false,
+      "changes": {
+        "raw_stats": {
+          "before": {
+            "FlatHPPoolMod": 550,
+            "FlatPhysicalDamageMod": 30
+          },
+          "after": {
+            "FlatHPPoolMod": 550,
+            "FlatPhysicalDamageMod": 40
+          }
+        },
+        "stat_lines": {
+          "before": [
+            "30 Saldırı Gücü",
+            "550 Can"
+          ],
+          "after": [
+            "40 Saldırı Gücü",
+            "550 Can"
+          ]
+        },
+        "passive_text": {
+          "before": "Tiranlık | İlave canının %2.5 kadarına eşdeğer miktarda saldırı gücü sağlar. | Öç | Eksik canının yüzdesine bağlı olarak en fazla %12 Saldırı Gücü artışı sağlar.",
+          "after": "Tiranlık | İlave canının %2.5 kadarına eşdeğer miktarda saldırı gücü sağlar. | Öç | Eksik canının yüzdesine bağlı olarak en fazla %10 Saldırı Gücü artışı sağlar."
+        }
+      }
+    }
+  ]
+}

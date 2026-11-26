@@ -1,0 +1,189 @@
+name: Otomatik Yama Güncellemesi (PR)
+
+on:
+  schedule:
+    # Her Perşembe sabahı 05:00 UTC (08:00 TSİ)
+    - cron: "0 5 * * 4"
+  workflow_dispatch:
+    inputs:
+      force_check:
+        description: "Yeni yama olmasa bile fark ve güncelleme kontrolünü zorla çalıştır"
+        required: false
+        default: false
+        type: boolean
+      base_version:
+        description: "Opsiyonel başlangıç yaması (ör. 16.21.1); boş bırakılırsa item_map.json sürümü alınır"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-update-guide
+  cancel-in-progress: false
+
+jobs:
+  check-and-update:
+    name: Riot Yama Kontrolü ve PR Oluşturma
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python 3.13 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Mevcut rehber yama sürümünü oku
+        id: current
+        env:
+          INPUT_BASE_VERSION: ${{ inputs.base_version }}
+        run: |
+          python3 - << 'EOF'
+          import json, os
+          from pathlib import Path
+
+          base_override = os.environ.get("INPUT_BASE_VERSION", "").strip()
+          item_map = json.loads(Path("data/item_map.json").read_text(encoding="utf-8"))
+          old_version = base_override or item_map.get("version", "")
+          if not old_version:
+              raise SystemExit("Mevcut yama sürümü belirlenemedi.")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"old_version={old_version}\n")
+          print(f"Mevcut başlangıç yaması: {old_version}")
+          EOF
+
+      - name: Riot Data Dragon son yamayı senkronize et
+        id: sync
+        env:
+          OLD_VERSION: ${{ steps.current.outputs.old_version }}
+          FORCE_CHECK: ${{ inputs.force_check }}
+        run: |
+          python3 scripts/sync_riot.py --latest 1
+          python3 - << 'EOF'
+          import json, os, subprocess
+          from pathlib import Path
+
+          old_ver = os.environ["OLD_VERSION"]
+          force = os.environ.get("FORCE_CHECK", "false").lower() == "true"
+          new_ver = json.loads(Path("data/item_map.json").read_text(encoding="utf-8"))["version"]
+
+          should_diff = force or (new_ver != old_ver)
+          if should_diff and new_ver != old_ver:
+              subprocess.run(
+                  ["python3", "scripts/sync_riot.py", "--versions", old_ver, new_ver],
+                  check=True,
+              )
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"new_version={new_ver}\n")
+              fh.write(f"should_diff={'true' if should_diff else 'false'}\n")
+
+          if not should_diff:
+              print(f"Yeni Riot yaması yayınlanmamış ({new_ver}). İşlem sonlandırılıyor.")
+          else:
+              print(f"Yama kontrolü yapılacak: {old_ver} -> {new_ver}")
+          EOF
+
+      - name: Yama farkını çıkar (diff_patch.py)
+        id: diff
+        if: steps.sync.outputs.should_diff == 'true'
+        env:
+          OLD_VERSION: ${{ steps.current.outputs.old_version }}
+          NEW_VERSION: ${{ steps.sync.outputs.new_version }}
+        run: |
+          if [ "$OLD_VERSION" != "$NEW_VERSION" ]; then
+            python3 scripts/diff_patch.py --old "$OLD_VERSION" --new "$NEW_VERSION"
+          else
+            python3 scripts/diff_patch.py
+          fi
+          python3 - << 'EOF'
+          import json, os
+          from pathlib import Path
+
+          meta = json.loads(Path("data/patch_diff.json").read_text(encoding="utf-8")).get("meta", {})
+          total_changes = int(meta.get("changed_champions", 0)) + int(meta.get("changed_items", 0))
+          has_changes = total_changes > 0
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"has_relevant_changes={'true' if has_changes else 'false'}\n")
+          print(f"Etkilenen şampiyon/eşya toplamı: {total_changes}")
+          EOF
+
+      - name: Gemini API ile rehberi güncelle (update_guide.py)
+        id: update
+        if: steps.diff.outputs.has_relevant_changes == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "HATA: GitHub Repository Secret olarak GEMINI_API_KEY tanımlı değil." >&2
+            exit 1
+          fi
+          python3 scripts/update_guide.py
+
+      - name: DOM doğrulaması ve eski önbellek temizliği
+        id: verify
+        if: steps.diff.outputs.has_relevant_changes == 'true'
+        env:
+          OLD_VERSION: ${{ steps.current.outputs.old_version }}
+          NEW_VERSION: ${{ steps.sync.outputs.new_version }}
+        run: |
+          python3 build.py --verify
+          python3 - << 'EOF'
+          import json, os, sys
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          from diff_patch import version_sort_key
+
+          old_ver = os.environ["OLD_VERSION"]
+          new_ver = os.environ["NEW_VERSION"]
+          cache_files = sorted(Path("data/riot_cache").glob("*.json"), key=lambda p: version_sort_key(p.stem))
+          keep_stems = {old_ver, new_ver} | {p.stem for p in cache_files[-2:]}
+          for cf in cache_files:
+              if cf.stem not in keep_stems:
+                  cf.unlink()
+                  print(f"Eski önbellek silindi: {cf}")
+
+          guide_patch = json.loads(Path("data/champions.json").read_text(encoding="utf-8")).get("meta", {}).get("patch", new_ver)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"guide_patch={guide_patch}\n")
+          EOF
+
+          CHANGED=$(git status --porcelain data/champions.json data/glossary.json templates/base.html dist/index.html)
+          if [ -n "$CHANGED" ]; then
+            echo "should_open_pr=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_open_pr=false" >> "$GITHUB_OUTPUT"
+            echo "Rehber dosyalarında değişiklik oluşmadı; PR açılmayacak."
+          fi
+
+      - name: Otomatik Pull Request aç veya güncelle
+        if: steps.verify.outputs.should_open_pr == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_VERSION: ${{ steps.sync.outputs.new_version }}
+          GUIDE_PATCH: ${{ steps.verify.outputs.guide_patch }}
+        run: |
+          BRANCH="auto-update/patch-${NEW_VERSION}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add -A data/ templates/ dist/index.html
+          git commit -m "chore(patch): ${GUIDE_PATCH} (${NEW_VERSION}) otomatik rehber güncellemesi"
+          git push --force origin "$BRANCH"
+
+          PR_TITLE="⚔️ Otomatik Yama Güncellemesi: ${GUIDE_PATCH} Yaması (${NEW_VERSION})"
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --title "$PR_TITLE" --body-file data/update_report.md
+            echo "Mevcut PR güncellendi: #${EXISTING_PR}"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$PR_TITLE" --body-file data/update_report.md
+          fi
