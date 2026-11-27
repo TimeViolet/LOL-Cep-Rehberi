@@ -24,6 +24,7 @@ DEFAULT_GLOBAL_DIFF_PATH = ROOT / "data" / "global_patch_diff.json"
 DEFAULT_META_HISTORY_PATH = ROOT / "data" / "meta_history.json"
 MAX_META_HISTORY = 10
 DEFAULT_MODEL = "gemini-4-hydrogen"
+FALLBACK_MODELS: tuple[str, ...] = ("gemini-3.5-flash-lite",)
 DEPRECATED_MODEL_PREFIXES = ("gemini-2.5-", "gemini-2.0-", "gemini-1.5-")
 
 INTERACTIONS_URL = "https://generativelanguage.googleapis.com/v1/interactions"
@@ -602,67 +603,86 @@ def call_gemini_api(
     expected_key: str = "updates",
 ) -> dict:
     user_text = json.dumps(user_payload, ensure_ascii=False, indent=2)
-
-    if api_surface == "interactions":
-        url = INTERACTIONS_URL
-        headers = {
-            "x-goog-api-key": api_key,
-            "Content-Type": "application/json; charset=utf-8",
-            "Api-Revision": "2026-05-20",
-            "User-Agent": "LoL-Cep-Rehberi-Updater/6.4",
-        }
-        body = {
-            "model": model,
-            "system_instruction": system_prompt,
-            "input": user_text,
-            "store": False,
-            "generation_config": {"thinking_level": thinking_level},
-            "response_format": {
-                "type": "text",
-                "mime_type": "application/json",
-                "schema": response_schema,
-            },
-        }
-    else:
-        url = GENERATE_CONTENT_URL_TMPL.format(model=model)
-        headers = {
-            "x-goog-api-key": api_key,
-            "Content-Type": "application/json; charset=utf-8",
-            "User-Agent": "LoL-Cep-Rehberi-Updater/6.4",
-        }
-        body = {
-            "systemInstruction": {"parts": [{"text": system_prompt}]},
-            "contents": [{"parts": [{"text": user_text}]}],
-            "generationConfig": {
-                "responseMimeType": "application/json",
-                "responseJsonSchema": response_schema,
-            },
-        }
-
-    data_bytes = json.dumps(body, ensure_ascii=False).encode("utf-8")
-    retry_delays = (2, 4, 8)
+    candidate_models = [model] + [m for m in FALLBACK_MODELS if m != model]
+    retry_delays = (2, 4)
     last_error: Exception | None = None
 
-    for attempt in range(len(retry_delays) + 1):
-        req = urllib.request.Request(url, data=data_bytes, headers=headers, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                raw = resp.read().decode("utf-8")
-                parsed = json.loads(raw)
-                return extract_structured_json(parsed, api_surface, expected_key=expected_key)
-        except urllib.error.HTTPError as exc:
-            err_body = exc.read().decode("utf-8", errors="replace")
-            last_error = RuntimeError(f"Gemini API HTTP {exc.code}: {err_body}")
-            if exc.code in (429, 500, 502, 503, 504) and attempt < len(retry_delays):
-                time.sleep(retry_delays[attempt])
-                continue
-            raise last_error from exc
-        except (urllib.error.URLError, TimeoutError) as exc:
-            last_error = RuntimeError(f"Gemini API bağlantı hatası: {exc}")
-            if attempt < len(retry_delays):
-                time.sleep(retry_delays[attempt])
-                continue
-            raise last_error from exc
+    for m_idx, cand_model in enumerate(candidate_models):
+        eff_thinking = "high" if (m_idx > 0 and thinking_level == "xhigh") else thinking_level
+
+        if api_surface == "interactions":
+            url = INTERACTIONS_URL
+            headers = {
+                "x-goog-api-key": api_key,
+                "Content-Type": "application/json; charset=utf-8",
+                "Api-Revision": "2026-05-20",
+                "User-Agent": "LoL-Cep-Rehberi-Updater/6.4",
+            }
+            body = {
+                "model": cand_model,
+                "system_instruction": system_prompt,
+                "input": user_text,
+                "store": False,
+                "generation_config": {"thinking_level": eff_thinking},
+                "response_format": {
+                    "type": "text",
+                    "mime_type": "application/json",
+                    "schema": response_schema,
+                },
+            }
+        else:
+            url = GENERATE_CONTENT_URL_TMPL.format(model=cand_model)
+            headers = {
+                "x-goog-api-key": api_key,
+                "Content-Type": "application/json; charset=utf-8",
+                "User-Agent": "LoL-Cep-Rehberi-Updater/6.4",
+            }
+            body = {
+                "systemInstruction": {"parts": [{"text": system_prompt}]},
+                "contents": [{"parts": [{"text": user_text}]}],
+                "generationConfig": {
+                    "responseMimeType": "application/json",
+                    "responseJsonSchema": response_schema,
+                },
+            }
+
+        data_bytes = json.dumps(body, ensure_ascii=False).encode("utf-8")
+
+        for attempt in range(len(retry_delays) + 1):
+            req = urllib.request.Request(url, data=data_bytes, headers=headers, method="POST")
+            try:
+                with urllib.request.urlopen(req, timeout=120) as resp:
+                    raw = resp.read().decode("utf-8")
+                    parsed = json.loads(raw)
+                    return extract_structured_json(parsed, api_surface, expected_key=expected_key)
+            except urllib.error.HTTPError as exc:
+                err_body = exc.read().decode("utf-8", errors="replace")
+                last_error = RuntimeError(f"Gemini API HTTP {exc.code}: {err_body}")
+                if exc.code in (429, 500, 502, 503, 504):
+                    if attempt < len(retry_delays):
+                        time.sleep(retry_delays[attempt])
+                        continue
+                    if m_idx + 1 < len(candidate_models):
+                        print(
+                            f"Uyarı: '{cand_model}' geçici yoğunluk/kota hatası döndürdü; "
+                            f"yedek model '{candidate_models[m_idx + 1]}' ile devam ediliyor.",
+                            file=sys.stderr,
+                        )
+                        break
+                raise last_error from exc
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last_error = RuntimeError(f"Gemini API bağlantı hatası: {exc}")
+                if attempt < len(retry_delays):
+                    time.sleep(retry_delays[attempt])
+                    continue
+                if m_idx + 1 < len(candidate_models):
+                    print(
+                        f"Uyarı: '{cand_model}' geçici yoğunluk/kota hatası döndürdü; "
+                        f"yedek model '{candidate_models[m_idx + 1]}' ile devam ediliyor.",
+                        file=sys.stderr,
+                    )
+                    break
+                raise last_error from exc
 
     assert last_error is not None
     raise last_error
@@ -838,9 +858,13 @@ def summarize_global_diff_for_prompt(global_diff: dict) -> dict:
                 bits.append(f"Menzil {sc['rangeBurn']['before']}->{sc['rangeBurn']['after']}")
             if "effectBurn" in sc:
                 bits.append(", ".join(f"{e['index']} {e['before']}->{e['after']}" for e in sc["effectBurn"]))
+            if "bin_values" in sc:
+                bits.append(", ".join(f"{b['field']} {b['before']}->{b['after']}" for b in sc["bin_values"]))
             if not bits and "tooltip" in sc:
                 bits.append(f"Ayrıntı güncellendi")
             sp_parts.append(f"{sp['slot']}({sp['direction']}): " + ("; ".join(bits) if bits else "açıklama değişti"))
+        for bc in ch.get("bin_changes", []):
+            sp_parts.append(f"{bc['group']}.{bc['field']}: {bc['before']}->{bc['after']}")
         pas = "Pasif değişti" if ch.get("passive") else ""
         champs_summary.append({
             "name": ch["name"],
@@ -861,6 +885,8 @@ def summarize_global_diff_for_prompt(global_diff: dict) -> dict:
             parts.append(f"Nitelik: {' / '.join(ic['stat_lines']['before'])} -> {' / '.join(ic['stat_lines']['after'])}")
         if "passive_text" in ic:
             parts.append(f"Pasif: {ic['passive_text']['after'][:180]}")
+        if "bin_values" in ic:
+            parts.append("Motor: " + ", ".join(f"{b['field']} {b['before']}->{b['after']}" for b in ic["bin_values"]))
         items_summary.append({
             "name": it["name"],
             "status": it["status"],

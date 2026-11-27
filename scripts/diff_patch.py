@@ -80,18 +80,35 @@ def norm_tr_name(text: str) -> str:
 
 
 def extract_numbers(val) -> list[float]:
+    if isinstance(val, bool):
+        return []
     if isinstance(val, (int, float)):
         return [float(val)]
+    if isinstance(val, (list, tuple)):
+        out: list[float] = []
+        for item in val:
+            out.extend(extract_numbers(item))
+        return out
     if isinstance(val, str):
         return [float(m) for m in re.findall(r"-?\d+(?:\.\d+)?", val)]
     return []
 
 
-def compare_num_series(before_val, after_val, lower_is_better: bool = False) -> tuple[int, int]:
+def compare_num_series(
+    before_val,
+    after_val,
+    lower_is_better: bool = False,
+    allow_scalar_broadcast: bool = False,
+) -> tuple[int, int]:
     b_nums = extract_numbers(before_val)
     a_nums = extract_numbers(after_val)
-    if not b_nums or not a_nums or len(b_nums) != len(a_nums):
+    if not b_nums or not a_nums:
         return (0, 0)
+    if allow_scalar_broadcast:
+        if len(b_nums) == 1 and 2 <= len(a_nums) <= 7:
+            b_nums = b_nums * len(a_nums)
+        elif len(a_nums) == 1 and 2 <= len(b_nums) <= 7:
+            a_nums = a_nums * len(b_nums)
     buff_pts = 0
     nerf_pts = 0
     for bv, av in zip(b_nums, a_nums):
@@ -135,6 +152,169 @@ def extract_item_passive_text(item_obj: dict) -> str:
     return clean_riot_text(without_stats)
 
 
+def format_rank_values(vals, is_ult: bool = False) -> str:
+    if not isinstance(vals, list):
+        return str(vals)
+    trimmed = vals[:3] if (is_ult and len(vals) >= 3) else vals
+    if not trimmed:
+        return ""
+    normed = []
+    for v in trimmed:
+        if isinstance(v, float) and abs(v - round(v)) <= 1e-6:
+            normed.append(str(int(round(v))))
+        else:
+            normed.append(str(v))
+    if len(set(normed)) == 1:
+        return normed[0]
+    return "/".join(normed)
+
+
+def _is_lower_better_field(field_name: str) -> bool:
+    low = field_name.lower()
+    return any(tok in low for tok in ("cooldown", "cd", "cost", "mana", "delay", "recharge"))
+
+
+def diff_champion_bin(oc: dict, nc: dict) -> tuple[dict[str, list[dict]], list[dict], int, int]:
+    """CommunityDragon .bin.json motor verilerini karşılaştırır."""
+    obin = oc.get("bin_data", {})
+    nbin = nc.get("bin_data", {})
+    if not obin or not nbin:
+        return {}, [], 0, 0
+
+    slot_by_id: dict[str, str] = {}
+    for slot, sp in zip(SPELL_KEYS, nc.get("spells", [])):
+        if sp.get("id"):
+            slot_by_id[sp["id"].lower()] = slot
+
+    slot_bin_map: dict[str, list[dict]] = {}
+    extra_changes: list[dict] = []
+    extra_buff = 0
+    extra_nerf = 0
+
+    # 1) Alt karakter nitelikleri (ör. AnnieTibbers)
+    o_subs = obin.get("sub_characters", {})
+    n_subs = nbin.get("sub_characters", {})
+    for sub_name in sorted(set(o_subs) & set(n_subs)):
+        os_ = o_subs[sub_name]
+        ns_ = n_subs[sub_name]
+        for fld in sorted(set(os_) | set(ns_)):
+            ov, nv = os_.get(fld), ns_.get(fld)
+            if ov == nv:
+                continue
+            bp, np_ = compare_num_series(ov, nv, lower_is_better=False)
+            extra_buff += bp
+            extra_nerf += np_
+            extra_changes.append({
+                "group": sub_name,
+                "field": STAT_LABELS.get(fld.lower(), fld),
+                "before": str(ov),
+                "after": str(nv),
+            })
+
+    # 2) Yetenek DataValues / mEffectAmount / mSpellCalculations
+    o_sp = obin.get("spells", {})
+    n_sp = nbin.get("spells", {})
+    seen_slot_triples: set[tuple[str, str, str]] = set()
+    unmapped_candidates: list[tuple[str, dict]] = []
+
+    for sp_name in sorted(set(o_sp) & set(n_sp)):
+        osp = o_sp[sp_name]
+        nsp = n_sp[sp_name]
+        mapped_slot = slot_by_id.get(sp_name.lower())
+        is_ult = mapped_slot == "R"
+        sp_entries: list[dict] = []
+
+        for section_key in ("data_values", "effect_amounts", "calc_coeffs"):
+            o_map = osp.get(section_key, {})
+            n_map = nsp.get(section_key, {})
+            for fname in sorted(set(o_map) | set(n_map)):
+                ov = o_map.get(fname)
+                nv = n_map.get(fname)
+                if ov == nv:
+                    continue
+                b_str = format_rank_values(ov, is_ult=is_ult)
+                a_str = format_rank_values(nv, is_ult=is_ult)
+                if b_str == a_str:
+                    continue
+                lower_better = _is_lower_better_field(fname)
+                bp, np_ = compare_num_series(
+                    b_str,
+                    a_str,
+                    lower_is_better=lower_better,
+                    allow_scalar_broadcast=(section_key != "calc_coeffs"),
+                )
+                sp_entries.append({
+                    "field": fname,
+                    "before": b_str,
+                    "after": a_str,
+                    "bp": bp,
+                    "np": np_,
+                })
+
+        if sp_entries:
+            if mapped_slot:
+                slot_bin_map.setdefault(mapped_slot, []).extend(sp_entries)
+                for ent in sp_entries:
+                    seen_slot_triples.add((ent["field"], ent["before"], ent["after"]))
+            else:
+                for ent in sp_entries:
+                    unmapped_candidates.append((sp_name, ent))
+
+    for sp_name, ent in unmapped_candidates:
+        triple = (ent["field"], ent["before"], ent["after"])
+        if triple in seen_slot_triples:
+            continue
+        extra_buff += ent["bp"]
+        extra_nerf += ent["np"]
+        extra_changes.append({
+            "group": sp_name,
+            "field": ent["field"],
+            "before": ent["before"],
+            "after": ent["after"],
+        })
+
+    return slot_bin_map, extra_changes, extra_buff, extra_nerf
+
+
+def diff_item_bin(oi: dict, ni: dict) -> tuple[list[dict], int, int]:
+    """CommunityDragon eşya .bin.json motor verilerini karşılaştırır."""
+    obin = oi.get("bin_data", {})
+    nbin = ni.get("bin_data", {})
+    if not obin or not nbin:
+        return [], 0, 0
+
+    diffs: list[dict] = []
+    buff_pts = 0
+    nerf_pts = 0
+    for section_key in ("data_values", "calc_coeffs"):
+        o_map = obin.get(section_key, {})
+        n_map = nbin.get(section_key, {})
+        for fname in sorted(set(o_map) | set(n_map)):
+            ov = o_map.get(fname)
+            nv = n_map.get(fname)
+            if ov == nv:
+                continue
+            b_str = format_rank_values(ov) if isinstance(ov, list) else str(ov)
+            a_str = format_rank_values(nv) if isinstance(nv, list) else str(nv)
+            if b_str == a_str:
+                continue
+            lower_better = _is_lower_better_field(fname)
+            bp, np_ = compare_num_series(
+                b_str,
+                a_str,
+                lower_is_better=lower_better,
+                allow_scalar_broadcast=(section_key != "calc_coeffs"),
+            )
+            buff_pts += bp
+            nerf_pts += np_
+            diffs.append({
+                "field": fname,
+                "before": b_str,
+                "after": a_str,
+            })
+    return diffs, buff_pts, nerf_pts
+
+
 def diff_champions(old_cache: dict, new_cache: dict, guide_champs: list[dict]) -> list[dict]:
     changes: list[dict] = []
     old_champs = old_cache.get("champions", {})
@@ -174,10 +354,13 @@ def diff_champions(old_cache: dict, new_cache: dict, guide_champs: list[dict]) -
         o_p_desc = clean_riot_text(o_pas.get("description", ""))
         n_p_desc = clean_riot_text(n_pas.get("description", ""))
         if o_p_name != n_p_name or o_p_desc != n_p_desc:
-            passive_diffs = {
-                "name": {"before": o_p_name, "after": n_p_name},
-                "description": {"before": o_p_desc, "after": n_p_desc},
-            }
+            if o_p_name != n_p_name or extract_numbers(o_p_desc) != extract_numbers(n_p_desc):
+                passive_diffs = {
+                    "name": {"before": o_p_name, "after": n_p_name},
+                    "description": {"before": o_p_desc, "after": n_p_desc},
+                }
+
+        slot_bin_map, extra_bin_changes, _, _ = diff_champion_bin(oc, nc)
 
         spell_diffs: list[dict] = []
         o_spells = oc.get("spells", [])
@@ -215,6 +398,27 @@ def diff_champions(old_cache: dict, new_cache: dict, guide_champs: list[dict]) -
             if o_tip != n_tip:
                 s_changes["tooltip"] = {"before": o_tip, "after": n_tip}
 
+            if slot in slot_bin_map:
+                eff_triples = {
+                    (e["index"], str(e["before"]), str(e["after"]))
+                    for e in s_changes.get("effectBurn", [])
+                }
+                filtered_bin = [
+                    x for x in slot_bin_map[slot]
+                    if (x["field"], x["before"], x["after"]) not in eff_triples
+                ]
+                if filtered_bin:
+                    s_changes["bin_values"] = [
+                        {"field": x["field"], "before": x["before"], "after": x["after"]}
+                        for x in filtered_bin
+                    ]
+
+            if set(s_changes.keys()) <= {"description", "tooltip"} and all(
+                extract_numbers(s_changes[k]["before"]) == extract_numbers(s_changes[k]["after"])
+                for k in s_changes
+            ):
+                continue
+
             if s_changes:
                 spell_diffs.append({
                     "slot": slot,
@@ -222,15 +426,18 @@ def diff_champions(old_cache: dict, new_cache: dict, guide_champs: list[dict]) -
                     "changes": s_changes,
                 })
 
-        if stat_diffs or passive_diffs or spell_diffs:
-            changes.append({
+        if stat_diffs or passive_diffs or spell_diffs or extra_bin_changes:
+            entry = {
                 "id": ch["id"],
                 "riot_id": rid,
                 "display_name": display_name,
                 "stats": stat_diffs,
                 "passive": passive_diffs,
                 "spells": spell_diffs,
-            })
+            }
+            if extra_bin_changes:
+                entry["bin_changes"] = extra_bin_changes
+            changes.append(entry)
 
     return changes
 
@@ -313,6 +520,13 @@ def diff_items(old_cache: dict, new_cache: dict, item_map: dict) -> list[dict]:
         if o_passive != n_passive:
             item_changes["passive_text"] = {"before": o_passive, "after": n_passive}
 
+        bin_item_diffs, _, _ = diff_item_bin(oi, ni)
+        if bin_item_diffs:
+            item_changes["bin_values"] = bin_item_diffs
+
+        if set(item_changes.keys()) == {"passive_text"} and extract_numbers(o_passive) == extract_numbers(n_passive):
+            item_changes = {}
+
         if item_changes:
             changes.append({
                 "item_id": iid,
@@ -367,13 +581,18 @@ def diff_all_champions(old_cache: dict, new_cache: dict, personal_riot_ids: set[
         o_p_desc = clean_riot_text(o_pas.get("description", ""))
         n_p_desc = clean_riot_text(n_pas.get("description", ""))
         if o_p_name != n_p_name or o_p_desc != n_p_desc:
-            bp, np_ = compare_num_series(o_p_desc, n_p_desc, lower_is_better=False)
-            total_buff += bp
-            total_nerf += np_
-            passive_diffs = {
-                "name": {"before": o_p_name, "after": n_p_name},
-                "description": {"before": o_p_desc, "after": n_p_desc},
-            }
+            if o_p_name != n_p_name or extract_numbers(o_p_desc) != extract_numbers(n_p_desc):
+                bp, np_ = compare_num_series(o_p_desc, n_p_desc, lower_is_better=False)
+                total_buff += bp
+                total_nerf += np_
+                passive_diffs = {
+                    "name": {"before": o_p_name, "after": n_p_name},
+                    "description": {"before": o_p_desc, "after": n_p_desc},
+                }
+
+        slot_bin_map, extra_bin_changes, bin_buff, bin_nerf = diff_champion_bin(oc, nc)
+        total_buff += bin_buff
+        total_nerf += bin_nerf
 
         spell_diffs: list[dict] = []
         o_spells = oc.get("spells", [])
@@ -391,9 +610,19 @@ def diff_all_champions(old_cache: dict, new_cache: dict, personal_riot_ids: set[
                 if os_.get(field) != ns_.get(field):
                     s_changes[field] = {"before": os_.get(field), "after": ns_.get(field)}
                     if field in ("cooldownBurn", "costBurn"):
-                        bp, np_ = compare_num_series(os_.get(field), ns_.get(field), lower_is_better=True)
+                        bp, np_ = compare_num_series(
+                            os_.get(field),
+                            ns_.get(field),
+                            lower_is_better=True,
+                            allow_scalar_broadcast=True,
+                        )
                     elif field == "rangeBurn":
-                        bp, np_ = compare_num_series(os_.get(field), ns_.get(field), lower_is_better=False)
+                        bp, np_ = compare_num_series(
+                            os_.get(field),
+                            ns_.get(field),
+                            lower_is_better=False,
+                            allow_scalar_broadcast=True,
+                        )
                     else:
                         bp, np_ = (0, 0)
                     sp_buff += bp
@@ -409,7 +638,12 @@ def diff_all_champions(old_cache: dict, new_cache: dict, personal_riot_ids: set[
                     nv = n_eff[ei] if ei < len(n_eff) else None
                     if ov != nv:
                         eff_diffs.append({"index": f"e{ei}", "before": ov, "after": nv})
-                        bp, np_ = compare_num_series(ov, nv, lower_is_better=False)
+                        bp, np_ = compare_num_series(
+                            ov,
+                            nv,
+                            lower_is_better=False,
+                            allow_scalar_broadcast=True,
+                        )
                         sp_buff += bp
                         sp_nerf += np_
                 if eff_diffs:
@@ -435,6 +669,29 @@ def diff_all_champions(old_cache: dict, new_cache: dict, personal_riot_ids: set[
                     sp_buff += bp
                     sp_nerf += np_
 
+            if slot in slot_bin_map:
+                eff_triples = {
+                    (e["index"], str(e["before"]), str(e["after"]))
+                    for e in s_changes.get("effectBurn", [])
+                }
+                filtered_bin = [
+                    x for x in slot_bin_map[slot]
+                    if (x["field"], x["before"], x["after"]) not in eff_triples
+                ]
+                if filtered_bin:
+                    s_changes["bin_values"] = [
+                        {"field": x["field"], "before": x["before"], "after": x["after"]}
+                        for x in filtered_bin
+                    ]
+                    sp_buff += sum(x["bp"] for x in filtered_bin)
+                    sp_nerf += sum(x["np"] for x in filtered_bin)
+
+            if set(s_changes.keys()) <= {"description", "tooltip"} and all(
+                extract_numbers(s_changes[k]["before"]) == extract_numbers(s_changes[k]["after"])
+                for k in s_changes
+            ):
+                continue
+
             if s_changes:
                 total_buff += sp_buff
                 total_nerf += sp_nerf
@@ -445,8 +702,8 @@ def diff_all_champions(old_cache: dict, new_cache: dict, personal_riot_ids: set[
                     "changes": s_changes,
                 })
 
-        if stat_diffs or passive_diffs or spell_diffs:
-            changes.append({
+        if stat_diffs or passive_diffs or spell_diffs or extra_bin_changes:
+            entry = {
                 "riot_id": rid,
                 "name": nc.get("name", oc.get("name", rid)),
                 "title": nc.get("title", ""),
@@ -456,7 +713,10 @@ def diff_all_champions(old_cache: dict, new_cache: dict, personal_riot_ids: set[
                 "stats": stat_diffs,
                 "passive": passive_diffs,
                 "spells": spell_diffs,
-            })
+            }
+            if extra_bin_changes:
+                entry["bin_changes"] = extra_bin_changes
+            changes.append(entry)
 
     return len(common_ids), changes
 
@@ -584,6 +844,15 @@ def diff_all_sr_items(old_cache: dict, new_cache: dict, personal_item_ids: set[s
             buff_pts += bp
             nerf_pts += np_
 
+        bin_item_diffs, b_bp, b_np = diff_item_bin(oi, ni)
+        if bin_item_diffs:
+            item_changes["bin_values"] = bin_item_diffs
+            buff_pts += b_bp
+            nerf_pts += b_np
+
+        if set(item_changes.keys()) == {"passive_text"} and extract_numbers(o_passive) == extract_numbers(n_passive):
+            item_changes = {}
+
         if item_changes:
             changes.append({
                 "item_id": iid,
@@ -646,12 +915,18 @@ def render_markdown(diff_report: dict, guide_champs: list[dict]) -> str:
                 if "effectBurn" in sc:
                     eff_str = ", ".join(f"{e['index']}: `{e['before']}` → `{e['after']}`" for e in sc["effectBurn"])
                     lines.append(f"  - Sayısal Değerler (`effectBurn`): {eff_str}")
+                if "bin_values" in sc:
+                    bv_str = ", ".join(f"{bv['field']}: `{bv['before']}` → `{bv['after']}`" for bv in sc["bin_values"])
+                    lines.append(f"  - Motor Değerleri (`bin`): {bv_str}")
                 if "description" in sc:
                     lines.append(f"  - Açıklama (Eski): {sc['description']['before']}")
                     lines.append(f"  - Açıklama (Yeni): {sc['description']['after']}")
                 if "tooltip" in sc:
                     lines.append(f"  - Ayrıntı (Eski): {sc['tooltip']['before']}")
                     lines.append(f"  - Ayrıntı (Yeni): {sc['tooltip']['after']}")
+            if ch.get("bin_changes"):
+                bc_str = ", ".join(f"{bc['group']}.{bc['field']}: `{bc['before']}` → `{bc['after']}`" for bc in ch["bin_changes"])
+                lines.append(f"- **Alt Karakter / Ek Motor Değerleri:** {bc_str}")
             lines.append("")
 
     lines.append("## 2. Rehber Eşyaları Değişiklikleri")
@@ -684,6 +959,9 @@ def render_markdown(diff_report: dict, guide_champs: list[dict]) -> str:
             if "passive_text" in ic:
                 lines.append(f"- **Pasif/Aktif (Eski):** {ic['passive_text']['before']}")
                 lines.append(f"- **Pasif/Aktif (Yeni):** {ic['passive_text']['after']}")
+            if "bin_values" in ic:
+                bv_str = ", ".join(f"{bv['field']}: `{bv['before']}` → `{bv['after']}`" for bv in ic["bin_values"])
+                lines.append(f"- **Motor Değerleri (`bin`):** {bv_str}")
             lines.append("")
 
     unchanged = [clean_riot_text(ch["name_html"]) for ch in guide_champs if ch["riot_id"] not in changed_rids]

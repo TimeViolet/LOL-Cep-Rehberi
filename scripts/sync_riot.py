@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -21,6 +23,12 @@ ITEM_MAP_JSON = ROOT / "data" / "item_map.json"
 VERSIONS_URL = "https://ddragon.leagueoflegends.com/api/versions.json"
 CHAMP_FULL_URL_TMPL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/tr_TR/championFull.json"
 ITEM_URL_TMPL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/tr_TR/item.json"
+CD_CHAMP_BIN_TMPL = "https://raw.communitydragon.org/{cd_ver}/game/data/characters/{slug}/{slug}.bin.json"
+CD_ITEMS_BIN_TMPL = "https://raw.communitydragon.org/{cd_ver}/game/items.cdtb.bin.json"
+
+IGNORED_MODE_TOKENS = ("cherry", "strawberry", "slime", "ultbook", "tutorial", "doombots", "tft", "aram")
+IGNORED_SUBCHAR_TOKENS = ("minion", "ward", "turret", "dummy", "prop", "clone", "trinket")
+NUMERIC_CALC_FIELDS = ("mCoefficient", "mNumber", "mValue", "mLevel1Value", "mInitialBonusPerLevel")
 
 # Rehberde kullanılan doğal kısaltmalar -> Data Dragon tr_TR resmi eşya adları
 GUIDE_ALIASES: dict[str, str] = {
@@ -95,16 +103,34 @@ GUIDE_ALIASES: dict[str, str] = {
 }
 
 
-def fetch_json(url: str) -> dict | list:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "LoL-Cep-Rehberi/6.4",
-            "Accept": "application/json",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def fetch_json(url: str, timeout: int = 30) -> dict | list:
+    retry_delays = (1, 2, 4, 8)
+    last_exc: Exception | None = None
+    for attempt in range(len(retry_delays) + 1):
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "LoL-Cep-Rehberi/6.4",
+                "Accept": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 500, 502, 503, 504) and attempt < len(retry_delays):
+                time.sleep(retry_delays[attempt])
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+            if attempt < len(retry_delays):
+                time.sleep(retry_delays[attempt])
+                continue
+            raise
+    assert last_exc is not None
+    raise last_exc
 
 
 def norm_tr(text: str) -> str:
@@ -379,6 +405,158 @@ def slim_item(it: dict) -> dict:
     return out
 
 
+def dd_to_cdragon_ver(dd_ver: str) -> str:
+    parts = dd_ver.split(".")
+    if len(parts) >= 2:
+        return f"{parts[0]}.{parts[1]}"
+    return dd_ver
+
+
+def _is_ignored_bin_key(key_or_name: str) -> bool:
+    low = (key_or_name or "").lower()
+    return any(tok in low for tok in IGNORED_MODE_TOKENS)
+
+
+def _clean_num(val: float | int) -> int | float:
+    r = round(float(val), 4)
+    if abs(r - round(r)) <= 1e-9:
+        return int(round(r))
+    return r
+
+
+def _collect_calc_numbers_recursive(node, out: list[int | float]) -> None:
+    if isinstance(node, dict):
+        for fld in NUMERIC_CALC_FIELDS:
+            v = node.get(fld)
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                out.append(_clean_num(v))
+        for k, v in node.items():
+            if k not in NUMERIC_CALC_FIELDS and isinstance(v, (dict, list)):
+                _collect_calc_numbers_recursive(v, out)
+    elif isinstance(node, list):
+        for item in node:
+            _collect_calc_numbers_recursive(item, out)
+
+
+def extract_calc_numbers(calc_dict: dict) -> dict[str, list[int | float]]:
+    if not isinstance(calc_dict, dict):
+        return {}
+    result: dict[str, list[int | float]] = {}
+    for calc_name in sorted(calc_dict):
+        if _is_ignored_bin_key(calc_name):
+            continue
+        nums: list[int | float] = []
+        _collect_calc_numbers_recursive(calc_dict[calc_name], nums)
+        if nums and any(n != 0 for n in nums):
+            result[calc_name] = nums
+    return result
+
+
+def extract_champion_bin_data(bin_json: dict, riot_id: str) -> dict:
+    sub_chars: dict[str, dict] = {}
+    spells_out: dict[str, dict] = {}
+    sub_fields = ("baseHP", "hpPerLevel", "baseDamage", "baseArmor", "baseSpellBlock", "baseMoveSpeed", "attackSpeed")
+
+    for key in sorted(bin_json):
+        if _is_ignored_bin_key(key):
+            continue
+        obj = bin_json[key]
+        if not isinstance(obj, dict):
+            continue
+
+        obj_type = obj.get("__type")
+        if obj_type == "CharacterRecord" and not key.endswith("/CharacterRecords/Root"):
+            low_k = key.lower()
+            if any(tok in low_k for tok in IGNORED_SUBCHAR_TOKENS):
+                continue
+            sub_name = obj.get("mCharacterName") or key.split("/")[-2] if "/" in key else key
+            stats = {fld: _clean_num(obj[fld]) for fld in sub_fields if isinstance(obj.get(fld), (int, float)) and not isinstance(obj.get(fld), bool)}
+            if stats:
+                sub_chars[str(sub_name)] = stats
+            continue
+
+        if obj_type == "SpellObject" or "mSpell" in obj:
+            sp_short = key.split("/")[-1]
+            if "basicattack" in sp_short.lower() or "critattack" in sp_short.lower():
+                continue
+            ms = obj.get("mSpell")
+            if not isinstance(ms, dict):
+                continue
+
+            dv_map: dict[str, list[int | float]] = {}
+            for dv in ms.get("DataValues") or ms.get("mDataValues") or []:
+                if not isinstance(dv, dict):
+                    continue
+                dv_name = dv.get("name") or dv.get("mName") or ""
+                if not dv_name or dv_name.startswith("Unnamed") or _is_ignored_bin_key(dv_name):
+                    continue
+                vals = dv.get("values") or dv.get("mValues") or []
+                if isinstance(vals, list) and len(vals) >= 2:
+                    ranks = [_clean_num(v) for v in vals[1:6] if isinstance(v, (int, float)) and not isinstance(v, bool)]
+                    if ranks and any(v != 0 for v in ranks):
+                        dv_map[dv_name] = ranks
+
+            eff_map: dict[str, list[int | float]] = {}
+            for idx, eff in enumerate(ms.get("mEffectAmount") or [], 1):
+                if not isinstance(eff, dict):
+                    continue
+                vals = eff.get("value") or []
+                if isinstance(vals, list) and len(vals) >= 2:
+                    ranks = [_clean_num(v) for v in vals[1:6] if isinstance(v, (int, float)) and not isinstance(v, bool)]
+                    if ranks and any(v != 0 for v in ranks):
+                        eff_map[f"e{idx}"] = ranks
+
+            calc_map = extract_calc_numbers(ms.get("mSpellCalculations") or {})
+
+            if dv_map or eff_map or calc_map:
+                entry: dict = {}
+                if dv_map:
+                    entry["data_values"] = dv_map
+                if eff_map:
+                    entry["effect_amounts"] = eff_map
+                if calc_map:
+                    entry["calc_coeffs"] = calc_map
+                spells_out[sp_short] = entry
+
+    out: dict = {}
+    if sub_chars:
+        out["sub_characters"] = sub_chars
+    if spells_out:
+        out["spells"] = spells_out
+    return out
+
+
+def extract_items_bin_data(items_bin_json: dict) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for key, obj in items_bin_json.items():
+        if not isinstance(obj, dict):
+            continue
+        if not (key.startswith("Items/") and key.count("/") == 1):
+            continue
+        iid = key.split("/", 1)[1]
+        if not iid.isdigit():
+            continue
+
+        dv_map: dict[str, int | float] = {}
+        for dv in obj.get("mDataValues") or []:
+            if not isinstance(dv, dict):
+                continue
+            name = dv.get("mName") or dv.get("name") or ""
+            val = dv.get("mValue")
+            if name and not _is_ignored_bin_key(name) and isinstance(val, (int, float)) and not isinstance(val, bool):
+                dv_map[name] = _clean_num(val)
+
+        calc_map = extract_calc_numbers(obj.get("mSpellCalculations") or {})
+        if dv_map or calc_map:
+            item_bin: dict = {}
+            if dv_map:
+                item_bin["data_values"] = dv_map
+            if calc_map:
+                item_bin["calc_coeffs"] = calc_map
+            out[iid] = item_bin
+    return out
+
+
 def version_sort_key(ver: str) -> list[tuple[int, int | str]]:
     parts = re.split(r"[._-]", ver)
     return [(0, int(p)) if p.isdigit() else (1, p) for p in parts]
@@ -388,28 +566,52 @@ def sync_version(version: str, force: bool) -> dict:
     cache_path = CACHE_DIR / f"{version}.json"
     if cache_path.exists() and not force:
         existing = json.loads(cache_path.read_text(encoding="utf-8"))
-        if len(existing.get("champions", {})) >= 100:
+        if len(existing.get("champions", {})) >= 100 and existing.get("cdragon_bin") is True:
             print(f"Önbellekten okundu: {cache_path.relative_to(ROOT)}")
             return existing
-        print(f"Önbellek eski (yalnızca {len(existing.get('champions', {}))} şampiyon); tam kadroya yükseltiliyor: {version}")
+        print(f"Önbellek eksik/eski; CommunityDragon .bin.json ile yükseltiliyor: {version}")
 
-    print(f"İndiriliyor (tr_TR, championFull + item): yama {version} ...")
+    cd_ver = dd_to_cdragon_ver(version)
+    print(f"İndiriliyor (tr_TR, Data Dragon + CDragon {cd_ver} .bin): yama {version} ...")
     full_champs = fetch_json(CHAMP_FULL_URL_TMPL.format(version=version))["data"]
     champions_payload = {rid: slim_champion(ch) for rid, ch in sorted(full_champs.items())}
 
     raw_items = fetch_json(ITEM_URL_TMPL.format(version=version))["data"]
     items_payload = {iid: slim_item(it) for iid, it in raw_items.items()}
 
+    # CommunityDragon şampiyon .bin.json dosyalarını paralel indir
+    def _fetch_champ_bin(rid: str) -> tuple[str, dict]:
+        slug = rid.lower()
+        url = CD_CHAMP_BIN_TMPL.format(cd_ver=cd_ver, slug=slug)
+        raw_bin = fetch_json(url, timeout=30)
+        return rid, extract_champion_bin_data(raw_bin, rid)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+        for rid, bin_data in executor.map(_fetch_champ_bin, sorted(champions_payload)):
+            if bin_data:
+                champions_payload[rid]["bin_data"] = bin_data
+
+    # CommunityDragon eşya .bin.json dosyasını indir ve eşyalara göm
+    items_bin_raw = fetch_json(CD_ITEMS_BIN_TMPL.format(cd_ver=cd_ver), timeout=45)
+    items_bin_map = extract_items_bin_data(items_bin_raw)
+    for iid, bin_data in items_bin_map.items():
+        if iid in items_payload:
+            items_payload[iid]["bin_data"] = bin_data
+
     cache_obj = {
         "version": version,
         "locale": "tr_TR",
+        "cdragon_bin": True,
         "fetched_at": datetime.now(timezone.utc).isoformat(),
         "champions": champions_payload,
         "items": items_payload,
     }
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(cache_obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Kaydedildi: {cache_path.relative_to(ROOT)} ({len(champions_payload)} şampiyon, {len(items_payload)} eşya)")
+    print(
+        f"Kaydedildi: {cache_path.relative_to(ROOT)} "
+        f"({len(champions_payload)} şampiyon, {len(items_payload)} eşya, {len(items_bin_map)} eşya .bin)"
+    )
     return cache_obj
 
 

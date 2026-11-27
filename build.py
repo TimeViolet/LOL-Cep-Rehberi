@@ -351,6 +351,12 @@ def render_patch_notes_panel(global_diff: dict) -> str:
                     for e in sc["effectBurn"]
                 )
                 parts.append(eff_txt)
+            if "bin_values" in sc:
+                bv_txt = ", ".join(
+                    f'{escape(str(bv["field"]))}: <span class="pec-val-old">{escape(str(bv["before"]))}</span> &rarr; <span class="pec-val-new">{escape(str(bv["after"]))}</span>'
+                    for bv in sc["bin_values"]
+                )
+                parts.append(bv_txt)
             if not parts and "tooltip" in sc:
                 parts.append(
                     f'<span class="pec-val-old">{escape(str(sc["tooltip"]["before"])[:140])}</span> &rarr; '
@@ -359,6 +365,12 @@ def render_patch_notes_panel(global_diff: dict) -> str:
             elif not parts and "description" in sc:
                 parts.append("Yetenek açıklaması güncellendi.")
             lines.append(f'<div><strong>{escape(str(sp.get("slot", "")))} — {escape(str(sp.get("name", "")))}:</strong> {" | ".join(parts)}</div>')
+        for bc in ch.get("bin_changes", []):
+            lines.append(
+                f'<div><strong>{escape(str(bc.get("group", "")))} ({escape(str(bc.get("field", "")))}):</strong> '
+                f'<span class="pec-val-old">{escape(str(bc.get("before")))}</span> &rarr; '
+                f'<span class="pec-val-new">{escape(str(bc.get("after")))}</span></div>'
+            )
 
         pool_badge = '<span class="pool-badge">⭐ Havuzda</span>' if ch.get("in_personal_pool") else ""
         tags_txt = " ".join(ch.get("tags", []))
@@ -411,6 +423,12 @@ def render_patch_notes_panel(global_diff: dict) -> str:
                 f'<span class="pec-val-old">{escape(str(ic["passive_text"]["before"])[:180])}</span> &rarr; '
                 f'<span class="pec-val-new">{escape(str(ic["passive_text"]["after"])[:180])}</span></div>'
             )
+        if "bin_values" in ic:
+            bv_parts = [
+                f'{escape(str(bv["field"]))}: <span class="pec-val-old">{escape(str(bv["before"]))}</span> &rarr; <span class="pec-val-new">{escape(str(bv["after"]))}</span>'
+                for bv in ic["bin_values"]
+            ]
+            lines.append(f'<div><strong>Motor Değerleri:</strong> {", ".join(bv_parts)}</div>')
 
         pool_badge = '<span class="pool-badge">⭐ Havuzda</span>' if it.get("in_personal_pool") else ""
         search_key = _norm_search(f"{it.get('name', '')} {it.get('item_id', '')} esya item")

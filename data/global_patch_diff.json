@@ -3,20 +3,59 @@
     "old_version": "16.22.1",
     "new_version": "16.23.1",
     "guide_patch": "26.23",
-    "generated_at": "2026-11-27T16:06:27.198132+00:00",
+    "generated_at": "2026-11-27T18:07:02.599493+00:00",
     "checked_champions": 173,
-    "changed_champions": 5,
-    "buff_champions": 2,
-    "nerf_champions": 1,
-    "adjustment_champions": 2,
+    "changed_champions": 13,
+    "buff_champions": 9,
+    "nerf_champions": 3,
+    "adjustment_champions": 1,
     "checked_items": 225,
-    "changed_items": 0,
+    "changed_items": 1,
     "buff_items": 0,
-    "nerf_items": 0,
+    "nerf_items": 1,
     "adjustment_items": 0,
     "has_global_changes": true
   },
   "champions": [
+    {
+      "riot_id": "Annie",
+      "name": "Annie",
+      "title": "Şeytan Çekici",
+      "tags": [
+        "Mage",
+        "Support"
+      ],
+      "direction": "buff",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "R",
+          "name": "Çağır: Tibbers",
+          "direction": "buff",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "AuraDamage",
+                "before": "8/12/16",
+                "after": "10/15/20"
+              },
+              {
+                "field": "TibbersAttackDamage",
+                "before": "30/45/60",
+                "after": "30/50/70"
+              },
+              {
+                "field": "TibbersTotalHP",
+                "before": "1150/0.5",
+                "after": "1275/0.5/1.5"
+              }
+            ]
+          }
+        }
+      ]
+    },
     {
       "riot_id": "Azir",
       "name": "Azir",
@@ -36,7 +75,177 @@
         }
       ],
       "passive": null,
-      "spells": []
+      "spells": [
+        {
+          "slot": "W",
+          "name": "İleri!",
+          "direction": "buff",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "OnHitMultiplier",
+                "before": "0.5",
+                "after": "0.67"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Bard",
+      "name": "Bard",
+      "title": "Kozmik Koruyucu",
+      "tags": [
+        "Support",
+        "Mage"
+      ],
+      "direction": "buff",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "Q",
+          "name": "Kozmik Bağ",
+          "direction": "buff",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "APRatio",
+                "before": "0.8",
+                "after": "1"
+              },
+              {
+                "field": "BaseDamage",
+                "before": "80/120/160/200/240",
+                "after": "80/125/170/215/260"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Ezreal",
+      "name": "Ezreal",
+      "title": "Dahi Kâşif",
+      "tags": [
+        "Marksman",
+        "Mage"
+      ],
+      "direction": "buff",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "W",
+          "name": "Özüt Akışı",
+          "direction": "buff",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "APRatio",
+                "before": "0.9",
+                "after": "1"
+              },
+              {
+                "field": "Damage",
+                "before": "1",
+                "after": "1.15"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "R",
+          "name": "İsabet Dalgası",
+          "direction": "buff",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "BaseDamage",
+                "before": "350/550/750",
+                "after": "350/600/850"
+              },
+              {
+                "field": "RAPRatio",
+                "before": "1.1",
+                "after": "1.2"
+              },
+              {
+                "field": "Damage",
+                "before": "1",
+                "after": "1.1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Galio",
+      "name": "Galio",
+      "title": "Heybetli Muhafız",
+      "tags": [
+        "Tank",
+        "Mage"
+      ],
+      "direction": "buff",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "W",
+          "name": "Durand Kalkanı",
+          "direction": "buff",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "PassiveShieldHealthRatio",
+                "before": "0.075/0.09/0.105/0.12/0.135",
+                "after": "0.08/0.11/0.14/0.17/0.2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Gnar",
+      "name": "Gnar",
+      "title": "Kayıp Halka",
+      "tags": [
+        "Fighter",
+        "Tank"
+      ],
+      "direction": "buff",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "Q",
+          "name": "Bumerang At / Kaya Fırlat",
+          "direction": "buff",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "MegaTotalDamage",
+                "before": "1.4",
+                "after": "1.5"
+              },
+              {
+                "field": "MiniTotalDamage",
+                "before": "1.25",
+                "after": "1.35"
+              }
+            ]
+          }
+        }
+      ]
     },
     {
       "riot_id": "KSante",
@@ -59,44 +268,130 @@
             "costBurn": {
               "before": "45/50/55/60/65",
               "after": "45"
-            }
+            },
+            "bin_values": [
+              {
+                "field": "BaseDamage",
+                "before": "45/75/105/135/165",
+                "after": "45/85/125/165/205"
+              },
+              {
+                "field": "RDamageIncreaseMax",
+                "before": "0.8",
+                "after": "0.75"
+              }
+            ]
           }
         }
       ]
     },
     {
-      "riot_id": "Quinn",
-      "name": "Quinn",
-      "title": "Demacia'nın Kanatları ",
+      "riot_id": "Leblanc",
+      "name": "LeBlanc",
+      "title": "Hilekâr",
       "tags": [
-        "Marksman",
-        "Assassin"
+        "Assassin",
+        "Mage"
       ],
-      "direction": "adjustment",
+      "direction": "nerf",
       "in_personal_pool": false,
       "stats": [],
       "passive": null,
       "spells": [
         {
           "slot": "Q",
-          "name": "Kör Eden Saldırı",
-          "direction": "adjustment",
+          "name": "Şer Mührü",
+          "direction": "nerf",
           "changes": {
-            "description": {
-              "before": "Quinn, Valor'u çağırarak bir rakibi işaretlemesini ve önce görüşünü engellemesini, sonra da yakınındaki bütün rakiplere hasar vermesini sağlar.",
-              "after": "Quinn, Valor'ı çağırarak bir rakibi işaretleyip onun görüşünü engellemesini ve sonra yakınındaki bütün rakiplere hasar vermesini sağlar."
-            }
+            "bin_values": [
+              {
+                "field": "APRatio",
+                "before": "0.4",
+                "after": "0.35"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "MasterYi",
+      "name": "Master Yi",
+      "title": "Wuju Üstadı",
+      "tags": [
+        "Fighter",
+        "Assassin"
+      ],
+      "direction": "nerf",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "Q",
+          "name": "Alfa Vuruşu",
+          "direction": "nerf",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "AttackDamageRatio",
+                "before": "0.7",
+                "after": "0.6"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Mel",
+      "name": "Mel",
+      "title": "Ruhun Yansıması",
+      "tags": [
+        "Mage",
+        "Support"
+      ],
+      "direction": "buff",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "Q",
+          "name": "Pırıltılı Salvo",
+          "direction": "buff",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "APRatioSubsuquent",
+                "before": "0.08",
+                "after": "0.09"
+              },
+              {
+                "field": "BaseDamageSubsequent",
+                "before": "5/10/15/20/25",
+                "after": "6/11/16/21/26"
+              }
+            ]
           }
         },
         {
           "slot": "W",
-          "name": "Keskin Duyular",
-          "direction": "adjustment",
+          "name": "Ret",
+          "direction": "buff",
           "changes": {
-            "description": {
-              "before": "Quinn, Alıcı Kuş ile işaretlenmiş bir hedefe saldırdıktan sonra pasif olarak saldırı hızı ve hareket hızı elde eder. Valor'un yakındaki geniş bir alanı açığa çıkarması için etkinleştir.",
-              "after": "Quinn, Alıcı Kuş ile işaretlenmiş bir hedefe saldırdıktan sonra pasif olarak saldırı hızı ve hareket hızı elde eder. Valor'ın yakındaki geniş bir alanı açığa çıkarması için etkinleştir."
-            }
+            "bin_values": [
+              {
+                "field": "BaseDamageInitial",
+                "before": "35/40/45/50/55",
+                "after": "35/45/55/65/75"
+              },
+              {
+                "field": "BaseShield",
+                "before": "50/80/110/140/170",
+                "after": "50/90/130/170/210"
+              }
+            ]
           }
         }
       ]
@@ -158,7 +453,58 @@
           }
         }
       ]
+    },
+    {
+      "riot_id": "Vi",
+      "name": "Vi",
+      "title": "Piltover Fedaisi",
+      "tags": [
+        "Fighter",
+        "Assassin"
+      ],
+      "direction": "buff",
+      "in_personal_pool": true,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "E",
+          "name": "Yılmaz Güç",
+          "direction": "buff",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "BaseDamage",
+                "before": "10/30/50/70/90",
+                "after": "10/35/60/85/110"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
-  "items": []
+  "items": [
+    {
+      "item_id": "6699",
+      "name": "Elektrikli Devirkılıcı",
+      "status": "modified",
+      "direction": "nerf",
+      "in_personal_pool": true,
+      "changes": {
+        "bin_values": [
+          {
+            "field": "PercentCurrentHPMelee",
+            "before": "9",
+            "after": "8"
+          },
+          {
+            "field": "PercentCurrentHPRanged",
+            "before": "7",
+            "after": "6"
+          }
+        ]
+      }
+    }
+  ]
 }
