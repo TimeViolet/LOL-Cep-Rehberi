@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "old_version": "16.22.1",
+    "new_version": "16.23.1",
+    "guide_patch": "26.23",
+    "generated_at": "2026-11-27T16:06:27.198132+00:00",
+    "checked_champions": 173,
+    "changed_champions": 5,
+    "buff_champions": 2,
+    "nerf_champions": 1,
+    "adjustment_champions": 2,
+    "checked_items": 225,
+    "changed_items": 0,
+    "buff_items": 0,
+    "nerf_items": 0,
+    "adjustment_items": 0,
+    "has_global_changes": true
+  },
+  "champions": [
+    {
+      "riot_id": "Azir",
+      "name": "Azir",
+      "title": "Kumların İmparatoru",
+      "tags": [
+        "Mage",
+        "Marksman"
+      ],
+      "direction": "buff",
+      "in_personal_pool": false,
+      "stats": [
+        {
+          "field": "attackrange",
+          "label": "Saldırı Menzili",
+          "before": 525,
+          "after": 550
+        }
+      ],
+      "passive": null,
+      "spells": []
+    },
+    {
+      "riot_id": "KSante",
+      "name": "K'Sante",
+      "title": "Nazumah'nın Gururu",
+      "tags": [
+        "Tank",
+        "Fighter"
+      ],
+      "direction": "adjustment",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "W",
+          "name": "Yolaçan",
+          "direction": "adjustment",
+          "changes": {
+            "costBurn": {
+              "before": "45/50/55/60/65",
+              "after": "45"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Quinn",
+      "name": "Quinn",
+      "title": "Demacia'nın Kanatları ",
+      "tags": [
+        "Marksman",
+        "Assassin"
+      ],
+      "direction": "adjustment",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "Q",
+          "name": "Kör Eden Saldırı",
+          "direction": "adjustment",
+          "changes": {
+            "description": {
+              "before": "Quinn, Valor'u çağırarak bir rakibi işaretlemesini ve önce görüşünü engellemesini, sonra da yakınındaki bütün rakiplere hasar vermesini sağlar.",
+              "after": "Quinn, Valor'ı çağırarak bir rakibi işaretleyip onun görüşünü engellemesini ve sonra yakınındaki bütün rakiplere hasar vermesini sağlar."
+            }
+          }
+        },
+        {
+          "slot": "W",
+          "name": "Keskin Duyular",
+          "direction": "adjustment",
+          "changes": {
+            "description": {
+              "before": "Quinn, Alıcı Kuş ile işaretlenmiş bir hedefe saldırdıktan sonra pasif olarak saldırı hızı ve hareket hızı elde eder. Valor'un yakındaki geniş bir alanı açığa çıkarması için etkinleştir.",
+              "after": "Quinn, Alıcı Kuş ile işaretlenmiş bir hedefe saldırdıktan sonra pasif olarak saldırı hızı ve hareket hızı elde eder. Valor'ın yakındaki geniş bir alanı açığa çıkarması için etkinleştir."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Syndra",
+      "name": "Syndra",
+      "title": "Gücün Karanlık Yüzü",
+      "tags": [
+        "Mage"
+      ],
+      "direction": "nerf",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "E",
+          "name": "Zayıflara Acıma",
+          "direction": "nerf",
+          "changes": {
+            "cooldownBurn": {
+              "before": "15",
+              "after": "17/16.5/16/15.5/15"
+            },
+            "costBurn": {
+              "before": "50",
+              "after": "60"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Velkoz",
+      "name": "Vel'Koz",
+      "title": "Hiçlik'in Gözü",
+      "tags": [
+        "Mage",
+        "Support"
+      ],
+      "direction": "buff",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "R",
+          "name": "Yaşam Formu Parçalama Şuası",
+          "direction": "buff",
+          "changes": {
+            "effectBurn": [
+              {
+                "index": "e1",
+                "before": "450/700/925",
+                "after": "450/700/950"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "items": []
+}

@@ -20,6 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DIFF_PATH = ROOT / "data" / "patch_diff.json"
+DEFAULT_GLOBAL_DIFF_PATH = ROOT / "data" / "global_patch_diff.json"
+DEFAULT_META_HISTORY_PATH = ROOT / "data" / "meta_history.json"
+MAX_META_HISTORY = 10
 DEFAULT_MODEL = "gemini-4-hydrogen"
 DEPRECATED_MODEL_PREFIXES = ("gemini-2.5-", "gemini-2.0-", "gemini-1.5-")
 
@@ -82,6 +85,85 @@ UPDATE_JSON_SCHEMA = {
     },
     "required": ["updates"],
 }
+
+_ROLE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "role_label": {"type": "string"},
+        "rising_archetypes": {"type": "array", "items": {"type": "string"}},
+        "falling_archetypes": {"type": "array", "items": {"type": "string"}},
+        "summary": {"type": "string"},
+    },
+    "required": ["role_label", "rising_archetypes", "falling_archetypes", "summary"],
+}
+
+META_ENTRY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "headline": {"type": "string", "description": "Yamanın tek cümlelik Türkçe meta başlığı."},
+        "overview": {"type": "string", "description": "Yamanın genel meta etkisini özetleyen 2-3 cümlelik Türkçe paragraf."},
+        "consecutive_trend": {"type": "string", "description": "Önceki yamalarla birlikte ardışık meta eğilimi özeti."},
+        "roles": {
+            "type": "object",
+            "properties": {
+                "top": _ROLE_SCHEMA,
+                "jungle": _ROLE_SCHEMA,
+                "mid": _ROLE_SCHEMA,
+                "bot": _ROLE_SCHEMA,
+                "support": _ROLE_SCHEMA,
+            },
+            "required": ["top", "jungle", "mid", "bot", "support"],
+        },
+        "winners": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "category": {"type": "string"},
+                    "reason": {"type": "string"},
+                },
+                "required": ["name", "category", "reason"],
+            },
+        },
+        "losers": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "category": {"type": "string"},
+                    "reason": {"type": "string"},
+                },
+                "required": ["name", "category", "reason"],
+            },
+        },
+        "item_class_shifts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "class_name": {"type": "string"},
+                    "direction": {"type": "string", "enum": ["buff", "nerf", "adjustment"]},
+                    "summary": {"type": "string"},
+                },
+                "required": ["class_name", "direction", "summary"],
+            },
+        },
+    },
+    "required": ["headline", "overview", "consecutive_trend", "roles", "winners", "losers", "item_class_shifts"],
+}
+
+META_SYSTEM_PROMPT = """Sen League of Legends meta analisti ve Türkçe yama editörüsün.
+Sana yalnızca Riot Data Dragon yama sayısal farkları (global_patch_diff) ve varsa önceki yamaların kısa meta özetleri verilecektir.
+Harici istatistik sitelerine dayanmadan, YALNIZCA verilen şampiyon ve eşya değişikliklerinden mantıksal meta çıkarımları üret.
+
+KESİN KURALLAR:
+1. Çıktı %100 doğal ve anlaşılır Türkçe olmalıdır (roller: Üst, Orman, Orta, Alt, Destek).
+2. Asla HTML etiketi (<script>, <div> vb.) veya http:// / https:// bağlantısı ekleme; düz metin yaz.
+3. winners ve losers listelerinde 3 ile 6 arasında öne çıkan şampiyon/eşya belirt; reason alanında yalnızca verilen yamadaki somut değişikliğe atıf yap.
+4. item_class_shifts listesinde eşya sınıflarındaki (Tank, Büyücü, Dövüşçü, Suikastçı, Nişancı, Destek vb.) genel yönelimi özetle (2-5 kayıt).
+5. consecutive_trend alanında önceki yamaların özetleriyle birlikte bu yamanın metayı hangi yöne ittiğini açıkla."""
 
 SYSTEM_PROMPT = """Sen League of Legends Türkçe Cep Rehberi için uzman bir yama güncelleyicisisin.
 Sana verilen yama farkı (patch_diff) ve rehberdeki ilgili HTML metin yaprakları (leaves) üzerinden YALNIZCA gerekli sayısal ve taktiksel güncellemeleri yapacaksın.
@@ -515,6 +597,9 @@ def call_gemini_api(
     thinking_level: str,
     api_surface: str,
     user_payload: dict,
+    system_prompt: str = SYSTEM_PROMPT,
+    response_schema: dict = UPDATE_JSON_SCHEMA,
+    expected_key: str = "updates",
 ) -> dict:
     user_text = json.dumps(user_payload, ensure_ascii=False, indent=2)
 
@@ -528,14 +613,14 @@ def call_gemini_api(
         }
         body = {
             "model": model,
-            "system_instruction": SYSTEM_PROMPT,
+            "system_instruction": system_prompt,
             "input": user_text,
             "store": False,
             "generation_config": {"thinking_level": thinking_level},
             "response_format": {
                 "type": "text",
                 "mime_type": "application/json",
-                "schema": UPDATE_JSON_SCHEMA,
+                "schema": response_schema,
             },
         }
     else:
@@ -546,11 +631,11 @@ def call_gemini_api(
             "User-Agent": "LoL-Cep-Rehberi-Updater/6.4",
         }
         body = {
-            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+            "systemInstruction": {"parts": [{"text": system_prompt}]},
             "contents": [{"parts": [{"text": user_text}]}],
             "generationConfig": {
                 "responseMimeType": "application/json",
-                "responseJsonSchema": UPDATE_JSON_SCHEMA,
+                "responseJsonSchema": response_schema,
             },
         }
 
@@ -564,7 +649,7 @@ def call_gemini_api(
             with urllib.request.urlopen(req, timeout=120) as resp:
                 raw = resp.read().decode("utf-8")
                 parsed = json.loads(raw)
-                return extract_structured_json(parsed, api_surface)
+                return extract_structured_json(parsed, api_surface, expected_key=expected_key)
         except urllib.error.HTTPError as exc:
             err_body = exc.read().decode("utf-8", errors="replace")
             last_error = RuntimeError(f"Gemini API HTTP {exc.code}: {err_body}")
@@ -583,7 +668,7 @@ def call_gemini_api(
     raise last_error
 
 
-def extract_structured_json(api_response: dict, api_surface: str) -> dict:
+def extract_structured_json(api_response: dict, api_surface: str, expected_key: str = "updates") -> dict:
     text_out = ""
     if api_surface == "interactions":
         steps = api_response.get("steps", [])
@@ -607,8 +692,8 @@ def extract_structured_json(api_response: dict, api_surface: str) -> dict:
         raise ValueError(f"Gemini API yanıtında metin çıktısı bulunamadı: {json.dumps(api_response, ensure_ascii=False)[:400]}")
 
     result = json.loads(text_out)
-    if not isinstance(result, dict) or not isinstance(result.get("updates"), list):
-        raise ValueError(f"Beklenen 'updates' dizisi bulunamadı: {text_out[:300]}")
+    if not isinstance(result, dict) or expected_key not in result:
+        raise ValueError(f"Beklenen '{expected_key}' alanı bulunamadı: {text_out[:300]}")
     return result
 
 
@@ -698,6 +783,10 @@ def prepare_workspace(dry_run: bool) -> tuple[Path, Path | None]:
         shutil.copy2(ROOT / "data" / "champions.json", staging / "data" / "champions.json")
         shutil.copy2(ROOT / "data" / "glossary.json", staging / "data" / "glossary.json")
         shutil.copy2(ROOT / "data" / "item_map.json", staging / "data" / "item_map.json")
+        for opt_name in ("global_patch_diff.json", "meta_history.json"):
+            opt_path = ROOT / "data" / opt_name
+            if opt_path.exists():
+                shutil.copy2(opt_path, staging / "data" / opt_name)
         return staging, None
 
     ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
@@ -709,6 +798,10 @@ def prepare_workspace(dry_run: bool) -> tuple[Path, Path | None]:
     shutil.copy2(ROOT / "templates" / "base.html", backup_dir / "templates" / "base.html")
     shutil.copy2(ROOT / "data" / "champions.json", backup_dir / "data" / "champions.json")
     shutil.copy2(ROOT / "data" / "glossary.json", backup_dir / "data" / "glossary.json")
+    for opt_name in ("global_patch_diff.json", "meta_history.json"):
+        opt_path = ROOT / "data" / opt_name
+        if opt_path.exists():
+            shutil.copy2(opt_path, backup_dir / "data" / opt_name)
     dist_file = ROOT / "dist" / "index.html"
     if dist_file.exists():
         shutil.copy2(dist_file, backup_dir / "dist" / "index.html")
@@ -719,31 +812,130 @@ def restore_backup(backup_dir: Path) -> None:
     shutil.copy2(backup_dir / "templates" / "base.html", ROOT / "templates" / "base.html")
     shutil.copy2(backup_dir / "data" / "champions.json", ROOT / "data" / "champions.json")
     shutil.copy2(backup_dir / "data" / "glossary.json", ROOT / "data" / "glossary.json")
+    for opt_name in ("global_patch_diff.json", "meta_history.json"):
+        opt_bak = backup_dir / "data" / opt_name
+        if opt_bak.exists():
+            shutil.copy2(opt_bak, ROOT / "data" / opt_name)
     backed_dist = backup_dir / "dist" / "index.html"
     if backed_dist.exists():
         shutil.copy2(backed_dist, ROOT / "dist" / "index.html")
+
+
+def summarize_global_diff_for_prompt(global_diff: dict) -> dict:
+    """Genel yama farkını tek Gemini çağrısı için özlü ve sayısal olarak özetler."""
+    champs_summary = []
+    for ch in global_diff.get("champions", []):
+        st_parts = [f"{s['label']}: {s['before']} -> {s['after']}" for s in ch.get("stats", [])]
+        sp_parts = []
+        for sp in ch.get("spells", []):
+            sc = sp.get("changes", {})
+            bits = []
+            if "cooldownBurn" in sc:
+                bits.append(f"BS {sc['cooldownBurn']['before']}->{sc['cooldownBurn']['after']}")
+            if "costBurn" in sc:
+                bits.append(f"Bedel {sc['costBurn']['before']}->{sc['costBurn']['after']}")
+            if "rangeBurn" in sc:
+                bits.append(f"Menzil {sc['rangeBurn']['before']}->{sc['rangeBurn']['after']}")
+            if "effectBurn" in sc:
+                bits.append(", ".join(f"{e['index']} {e['before']}->{e['after']}" for e in sc["effectBurn"]))
+            if not bits and "tooltip" in sc:
+                bits.append(f"Ayrıntı güncellendi")
+            sp_parts.append(f"{sp['slot']}({sp['direction']}): " + ("; ".join(bits) if bits else "açıklama değişti"))
+        pas = "Pasif değişti" if ch.get("passive") else ""
+        champs_summary.append({
+            "name": ch["name"],
+            "tags": ch.get("tags", []),
+            "direction": ch["direction"],
+            "stats": st_parts,
+            "passive": pas,
+            "spells": sp_parts,
+        })
+
+    items_summary = []
+    for it in global_diff.get("items", []):
+        ic = it.get("changes", {})
+        parts = []
+        if "gold" in ic and "total" in ic["gold"]:
+            parts.append(f"Toplam Altın: {ic['gold']['total']['before']} -> {ic['gold']['total']['after']}")
+        if "stat_lines" in ic:
+            parts.append(f"Nitelik: {' / '.join(ic['stat_lines']['before'])} -> {' / '.join(ic['stat_lines']['after'])}")
+        if "passive_text" in ic:
+            parts.append(f"Pasif: {ic['passive_text']['after'][:180]}")
+        items_summary.append({
+            "name": it["name"],
+            "status": it["status"],
+            "direction": it["direction"],
+            "summary": parts,
+        })
+
+    return {
+        "meta": global_diff.get("meta", {}),
+        "champions": champs_summary,
+        "items": items_summary,
+    }
+
+
+def _check_safe_text_recursive(obj) -> None:
+    if isinstance(obj, str):
+        low = obj.lower()
+        if "<script" in low or "http://" in low or "https://" in low:
+            raise ValueError(f"Meta çıktısında yasaklı etiket/URL tespit edildi: {obj[:120]}")
+    elif isinstance(obj, list):
+        for item in obj:
+            _check_safe_text_recursive(item)
+    elif isinstance(obj, dict):
+        for val in obj.values():
+            _check_safe_text_recursive(val)
+
+
+def validate_meta_entry(entry: dict) -> dict:
+    _check_safe_text_recursive(entry)
+    roles = entry.get("roles", {})
+    for rk in ("top", "jungle", "mid", "bot", "support"):
+        if rk not in roles:
+            raise ValueError(f"Meta analizinde '{rk}' rolü eksik.")
+    for key in ("winners", "losers", "item_class_shifts"):
+        if not isinstance(entry.get(key), list) or not entry[key]:
+            raise ValueError(f"Meta analizinde '{key}' listesi boş veya geçersiz.")
+    return entry
+
+
+def upsert_meta_history(history_data: dict, new_entry: dict, max_entries: int = MAX_META_HISTORY) -> dict:
+    patches = [p for p in history_data.get("patches", []) if p.get("riot_version") != new_entry.get("riot_version")]
+    patches.insert(0, new_entry)
+    patches = patches[:max_entries]
+    return {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "max_patches": max_entries,
+        "patches": patches,
+    }
 
 
 def render_update_report(
     *,
     dry_run: bool,
     diff_meta: dict,
+    global_meta: dict,
     new_patch: str,
     model_name: str,
     api_surface: str,
     api_calls: int,
+    has_personal: bool,
     targets: dict,
     applied_changes: list[dict],
     version_changes: list[dict],
+    meta_entry: dict | None,
     build_stdout: str,
     dist_bytes: int,
 ) -> str:
     mode_label = "DRY-RUN (Yalıtılmış Test Kopyası)" if dry_run else "CANLI GÜNCELLEME"
     targeted_champs = [f"{t['display_name']} (`{t['riot_id']}`, {t['mode']})" for t in targets["champions"]]
     targeted_glossary = [f"Bölüm {t['sec_id']}: {t['title']}" for t in targets["glossary"]]
+    old_ver = global_meta.get("old_version") or diff_meta.get("old_version")
+    new_ver = global_meta.get("new_version") or diff_meta.get("new_version")
 
     lines: list[str] = [
-        f"# Rehber Güncelleme Raporu ({diff_meta.get('old_version')} → {diff_meta.get('new_version')} / {new_patch} Yaması)",
+        f"# Rehber Güncelleme Raporu ({old_ver} → {new_ver} / {new_patch} Yaması)",
         "",
         f"- **Çalışma Zamanı (UTC):** `{datetime.now(timezone.utc).isoformat()}`",
         f"- **Çalışma Modu:** `{mode_label}`",
@@ -751,65 +943,87 @@ def render_update_report(
         f"- **Toplam API Çağrısı:** `{api_calls}`",
         f"- **Derlenen Çıktı:** `dist/index.html` (`{dist_bytes}` bayt)",
         "",
-        "## 1. Hedefleme Özeti (Parça Parça İşleme)",
-        "",
-        f"- **Hedeflenen Şampiyonlar ({len(targeted_champs)}/13):** {', '.join(targeted_champs) if targeted_champs else 'Yok'}",
-        f"- **Atlanan Şampiyonlar:** {13 - len(targeted_champs)}/13",
-        f"- **Hedeflenen Sözlük Bölümleri ({len(targeted_glossary)}/17):** {', '.join(targeted_glossary) if targeted_glossary else 'Yok'}",
-        f"- **Ortak Ban Havuzu Yaprakları:** {len(targets['ban_pool'])}",
-        "",
-        "## 2. İçerik Değişiklikleri (Eski / Yeni Karşılaştırmalı)",
+        "## 1. Kişisel Havuz Değişiklikleri",
         "",
     ]
 
-    if not applied_changes:
-        lines.append("> Mevcut rehber metinleri yeni yama değerleriyle zaten uyumlu olduğu için metin değişikliği gerekmedi (idempotent kontrol başarılı).")
+    if not has_personal:
+        lines.append("> Bu yamada kişisel 13 şampiyon ve eşya havuzunda değişiklik bulunmadı; kişisel rehber kartlarına ve sözlüğe dokunulmadı.")
         lines.append("")
     else:
-        for idx, chg in enumerate(applied_changes, 1):
-            lines.append(f"### {idx}. {chg['scope']} — `{chg['path']}`")
+        lines.extend([
+            f"- **Hedeflenen Şampiyonlar ({len(targeted_champs)}/13):** {', '.join(targeted_champs) if targeted_champs else 'Yok'}",
+            f"- **Atlanan Şampiyonlar:** {13 - len(targeted_champs)}/13",
+            f"- **Hedeflenen Sözlük Bölümleri ({len(targeted_glossary)}/17):** {', '.join(targeted_glossary) if targeted_glossary else 'Yok'}",
+            f"- **Ortak Ban Havuzu Yaprakları:** {len(targets['ban_pool'])}",
+            "",
+        ])
+        if not applied_changes:
+            lines.append("> Mevcut kişisel rehber metinleri yeni yama değerleriyle zaten uyumlu olduğu için metin değişikliği gerekmedi (idempotent kontrol başarılı).")
             lines.append("")
-            lines.append(f"- **Gerekçe:** {chg['reason']}")
-            lines.append("")
-            lines.append("**Eski HTML:**")
-            lines.append("```html")
-            lines.append(chg["before"])
-            lines.append("```")
-            lines.append("**Yeni HTML:**")
-            lines.append("```html")
-            lines.append(chg["after"])
-            lines.append("```")
-            diff_lines = list(
-                difflib.unified_diff(
-                    chg["before"].splitlines(),
-                    chg["after"].splitlines(),
-                    fromfile="eski",
-                    tofile="yeni",
-                    lineterm="",
-                )
-            )
-            if diff_lines:
-                lines.append("**Satır Farkı:**")
-                lines.append("```diff")
-                lines.extend(diff_lines)
+        else:
+            for idx, chg in enumerate(applied_changes, 1):
+                lines.append(f"### {idx}. {chg['scope']} — `{chg['path']}`")
+                lines.append("")
+                lines.append(f"- **Gerekçe:** {chg['reason']}")
+                lines.append("")
+                lines.append("**Eski HTML:**")
+                lines.append("```html")
+                lines.append(chg["before"])
                 lines.append("```")
+                lines.append("**Yeni HTML:**")
+                lines.append("```html")
+                lines.append(chg["after"])
+                lines.append("```")
+                diff_lines = list(
+                    difflib.unified_diff(
+                        chg["before"].splitlines(),
+                        chg["after"].splitlines(),
+                        fromfile="eski",
+                        tofile="yeni",
+                        lineterm="",
+                    )
+                )
+                if diff_lines:
+                    lines.append("**Satır Farkı:**")
+                    lines.append("```diff")
+                    lines.extend(diff_lines)
+                    lines.append("```")
+                lines.append("")
+
+        if version_changes:
+            lines.append("### Başlık / Alt Bilgi ve Yama Sürüm Etiketi Değişiklikleri")
+            lines.append("")
+            lines.append("| Hedef | Eski | Yeni |")
+            lines.append("| --- | --- | --- |")
+            for vc in version_changes:
+                b = " ".join(vc["before"].split()).replace("|", "\\|")
+                a = " ".join(vc["after"].split()).replace("|", "\\|")
+                lines.append(f"| `{vc['target']}` | {b} | {a} |")
             lines.append("")
 
-    lines.append("## 3. Başlık / Alt Bilgi ve Yama Sürüm Etiketi Değişiklikleri")
+    lines.append("## 2. Genel Yama & Meta Özeti")
     lines.append("")
-    if not version_changes:
-        lines.append(f"> Sürüm etiketleri zaten `{new_patch}` ile günceldi.")
+    if global_meta:
+        lines.append(
+            f"- **Genel Kapsam:** {global_meta.get('changed_champions', 0)}/{global_meta.get('checked_champions', 0)} şampiyon "
+            f"(Buff: {global_meta.get('buff_champions', 0)}, Nerf: {global_meta.get('nerf_champions', 0)}, Düzenleme: {global_meta.get('adjustment_champions', 0)}) | "
+            f"{global_meta.get('changed_items', 0)}/{global_meta.get('checked_items', 0)} eşya"
+        )
+    if meta_entry:
+        lines.append(f"- **Meta Başlığı:** {meta_entry.get('headline', '')}")
+        lines.append(f"- **Genel Değerlendirme:** {meta_entry.get('overview', '')}")
+        lines.append(f"- **Ardışık Yama Eğilimi:** {meta_entry.get('consecutive_trend', '')}")
+        lines.append("")
+        lines.append("**Öne Çıkan Kazananlar:** " + ", ".join(f"{w['name']} ({w['reason']})" for w in meta_entry.get("winners", [])))
+        lines.append("")
+        lines.append("**Öne Çıkan Kaybedenler:** " + ", ".join(f"{l['name']} ({l['reason']})" for l in meta_entry.get("losers", [])))
         lines.append("")
     else:
-        lines.append("| Hedef | Eski | Yeni |")
-        lines.append("| --- | --- | --- |")
-        for vc in version_changes:
-            b = " ".join(vc["before"].split()).replace("|", "\\|")
-            a = " ".join(vc["after"].split()).replace("|", "\\|")
-            lines.append(f"| `{vc['target']}` | {b} | {a} |")
+        lines.append("> Bu çalıştırmada `meta_history.json` zaten güncel olduğu için yeni meta analizi üretilmedi.")
         lines.append("")
 
-    lines.append("## 4. Derleme (`build.py`) Çıktısı")
+    lines.append("## 3. Derleme (`build.py`) Çıktısı")
     lines.append("")
     lines.append("```text")
     lines.append(build_stdout.strip())
@@ -819,9 +1033,12 @@ def render_update_report(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="patch_diff.json ile LoL Cep Rehberini Gemini API üzerinden günceller.")
+    parser = argparse.ArgumentParser(description="patch_diff.json ve global_patch_diff.json ile LoL Cep Rehberini günceller.")
     parser.add_argument("--dry-run", action="store_true", help="Canlı dosyalara dokunmadan data/_dry_run üzerinde test et")
-    parser.add_argument("--diff", type=Path, default=DEFAULT_DIFF_PATH, help="Yama fark JSON dosyası yolu")
+    parser.add_argument("--diff", type=Path, default=DEFAULT_DIFF_PATH, help="Kişisel yama fark JSON dosyası yolu")
+    parser.add_argument("--global-diff", type=Path, default=DEFAULT_GLOBAL_DIFF_PATH, help="Genel yama fark JSON dosyası yolu")
+    parser.add_argument("--meta-only", action="store_true", help="Yalnızca meta_history.json üretir/günceller; kişisel kartlara dokunmaz")
+    parser.add_argument("--force-meta", action="store_true", help="Aynı yama meta_history.json içinde olsa bile yeniden üretir")
     parser.add_argument("--model", default=os.environ.get("GEMINI_MODEL", DEFAULT_MODEL), help="Gemini model kimliği")
     parser.add_argument(
         "--thinking-level",
@@ -846,9 +1063,26 @@ def main() -> None:
     diff_data = json.loads(args.diff.read_text(encoding="utf-8"))
     diff_champs = diff_data.get("champions", [])
     diff_items = diff_data.get("items", [])
+    has_personal = (not args.meta_only) and bool(diff_champs or diff_items)
 
-    if not diff_champs and not diff_items:
-        print("Güncelleme gerekmiyor: 13 şampiyonda ve rehber eşyalarında değişiklik bulunmadı.")
+    global_diff: dict = {}
+    if args.global_diff.exists():
+        global_diff = json.loads(args.global_diff.read_text(encoding="utf-8"))
+    global_meta = global_diff.get("meta", {})
+    has_global = bool(global_diff.get("champions") or global_diff.get("items"))
+
+    existing_meta: dict = {"patches": []}
+    if DEFAULT_META_HISTORY_PATH.exists():
+        existing_meta = json.loads(DEFAULT_META_HISTORY_PATH.read_text(encoding="utf-8"))
+
+    global_new_ver = str(global_meta.get("new_version", ""))
+    already_in_meta = bool(global_new_ver) and any(
+        p.get("riot_version") == global_new_ver for p in existing_meta.get("patches", [])
+    )
+    meta_needs_update = has_global and (args.force_meta or not already_in_meta)
+
+    if not has_personal and not meta_needs_update:
+        print("Güncelleme gerekmiyor: Kişisel havuzda değişiklik yok ve genel meta arşivi güncel.")
         sys.exit(0)
 
     mock_map: dict | None = None
@@ -858,22 +1092,33 @@ def main() -> None:
     else:
         api_key = load_api_key()
 
-    champions_raw = json.loads((ROOT / "data" / "champions.json").read_text(encoding="utf-8"))
-    glossary_raw = json.loads((ROOT / "data" / "glossary.json").read_text(encoding="utf-8"))
-    item_map_raw = json.loads((ROOT / "data" / "item_map.json").read_text(encoding="utf-8"))
+    targets: dict = {"champions": [], "glossary": [], "ban_pool": []}
+    enriched_items: list[dict] = []
+    if has_personal:
+        champions_raw = json.loads((ROOT / "data" / "champions.json").read_text(encoding="utf-8"))
+        glossary_raw = json.loads((ROOT / "data" / "glossary.json").read_text(encoding="utf-8"))
+        item_map_raw = json.loads((ROOT / "data" / "item_map.json").read_text(encoding="utf-8"))
 
-    enriched_items = enrich_diff_items(diff_items, item_map_raw)
-    targets = select_affected_targets(champions_raw, glossary_raw, diff_champs, enriched_items)
+        enriched_items = enrich_diff_items(diff_items, item_map_raw)
+        targets = select_affected_targets(champions_raw, glossary_raw, diff_champs, enriched_items)
 
-    print(
-        f"Hedef Analizi: {len(targets['champions'])}/13 şampiyon, "
-        f"{len(targets['glossary'])}/17 sözlük bölümü, "
-        f"{len(targets['ban_pool'])} ban havuzu maddesi etkilendi."
-    )
-    for ct in targets["champions"]:
-        print(f"  - Şampiyon: {ct['riot_id']} ({ct['mode']}, {len(ct['leaves'])} yaprak)")
-    for gt in targets["glossary"]:
-        print(f"  - Sözlük: Bölüm {gt['sec_id']} ({len(gt['leaves'])} yaprak)")
+        print(
+            f"Kişisel Hedef Analizi: {len(targets['champions'])}/13 şampiyon, "
+            f"{len(targets['glossary'])}/17 sözlük bölümü, "
+            f"{len(targets['ban_pool'])} ban havuzu maddesi etkilendi."
+        )
+        for ct in targets["champions"]:
+            print(f"  - Şampiyon: {ct['riot_id']} ({ct['mode']}, {len(ct['leaves'])} yaprak)")
+        for gt in targets["glossary"]:
+            print(f"  - Sözlük: Bölüm {gt['sec_id']} ({len(gt['leaves'])} yaprak)")
+    else:
+        print("Kişisel Havuz: Değişiklik yok; kişisel kartlara ve sözlüğe dokunulmayacak.")
+
+    if meta_needs_update:
+        print(
+            f"Genel Meta Analizi: {global_meta.get('old_version')} -> {global_new_ver} "
+            f"({global_meta.get('changed_champions', 0)} şampiyon, {global_meta.get('changed_items', 0)} eşya)"
+        )
 
     if mock_map is None and not api_key:
         print(
@@ -885,170 +1130,240 @@ def main() -> None:
 
     model_name = resolve_model_name(args.model)
     diff_meta = diff_data.get("meta", {})
-    new_patch = args.patch_label or dd_version_to_guide_patch(str(diff_meta.get("new_version", "")))
+    ver_source = global_new_ver or str(diff_meta.get("new_version", ""))
+    new_patch = args.patch_label or dd_version_to_guide_patch(ver_source)
 
     work_root, backup_dir = prepare_workspace(args.dry_run)
     try:
         champions_json_path = work_root / "data" / "champions.json"
         glossary_json_path = work_root / "data" / "glossary.json"
         base_html_path = work_root / "templates" / "base.html"
+        meta_history_path = work_root / "data" / "meta_history.json"
 
-        champions_data = json.loads(champions_json_path.read_text(encoding="utf-8"))
-        glossary_data = json.loads(glossary_json_path.read_text(encoding="utf-8"))
-        base_html = base_html_path.read_text(encoding="utf-8")
-
-        champ_by_rid = {ch["riot_id"]: ch for ch in champions_data["champions"]}
         applied_changes: list[dict] = []
+        version_changes: list[dict] = []
+        generated_meta_entry: dict | None = None
         api_calls = 0
 
-        def invoke_chunk(chunk_key: str, payload: dict) -> dict:
-            nonlocal api_calls
-            api_calls += 1
-            if mock_map is not None:
-                return mock_map.get(chunk_key, {"updates": []})
-            assert api_key is not None
-            return call_gemini_api(
-                api_key=api_key,
-                model=model_name,
-                thinking_level=args.thinking_level,
-                api_surface=args.api_surface,
-                user_payload=payload,
+        # A) Kişisel bölüm (yalnızca has_personal=True iken çalışır)
+        if has_personal:
+            champions_data = json.loads(champions_json_path.read_text(encoding="utf-8"))
+            glossary_data = json.loads(glossary_json_path.read_text(encoding="utf-8"))
+            base_html = base_html_path.read_text(encoding="utf-8")
+            champ_by_rid = {ch["riot_id"]: ch for ch in champions_data["champions"]}
+
+            def invoke_chunk(chunk_key: str, payload: dict) -> dict:
+                nonlocal api_calls
+                api_calls += 1
+                if mock_map is not None:
+                    return mock_map.get(chunk_key, {"updates": []})
+                assert api_key is not None
+                return call_gemini_api(
+                    api_key=api_key,
+                    model=model_name,
+                    thinking_level=args.thinking_level,
+                    api_surface=args.api_surface,
+                    user_payload=payload,
+                )
+
+            for ct in targets["champions"]:
+                rid = ct["riot_id"]
+                leaves_dict = dict(ct["leaves"])
+                payload = {
+                    "scope": "champion",
+                    "riot_id": rid,
+                    "display_name": ct["display_name"],
+                    "old_version": diff_meta.get("old_version"),
+                    "new_version": diff_meta.get("new_version"),
+                    "target_guide_patch": new_patch,
+                    "champion_diff": ct["champion_diff"],
+                    "item_diffs": ct["item_diffs"],
+                    "leaves": [{"path": p, "html": h} for p, h in ct["leaves"]],
+                }
+                resp = invoke_chunk(rid, payload)
+                champ_obj = champ_by_rid[rid]
+                for upd in resp.get("updates", []):
+                    path = upd["path"]
+                    orig = leaves_dict.get(path, "")
+                    changed, clean_html = validate_html_update(orig, upd["updated_html"], path, set(leaves_dict))
+                    if changed:
+                        apply_champion_leaf(champ_obj, path, clean_html)
+                        applied_changes.append({
+                            "scope": f"Şampiyon: {ct['display_name']} ({rid})",
+                            "path": path,
+                            "reason": upd.get("reason", ""),
+                            "before": orig,
+                            "after": clean_html,
+                        })
+
+            for gt in targets["glossary"]:
+                leaves_dict = dict(gt["leaves"])
+                payload = {
+                    "scope": "glossary_section",
+                    "section_id": gt["sec_id"],
+                    "section_title": gt["title"],
+                    "old_version": diff_meta.get("old_version"),
+                    "new_version": diff_meta.get("new_version"),
+                    "target_guide_patch": new_patch,
+                    "champion_diffs": diff_champs,
+                    "item_diffs": enriched_items,
+                    "leaves": [{"path": p, "html": h} for p, h in gt["leaves"]],
+                }
+                resp = invoke_chunk(f"glossary_{gt['sec_id']}", payload)
+                for upd in resp.get("updates", []):
+                    path = upd["path"]
+                    orig = leaves_dict.get(path, "")
+                    changed, clean_html = validate_html_update(orig, upd["updated_html"], path, set(leaves_dict))
+                    if changed:
+                        m = re.fullmatch(r"sections\[(\d+)\]\.items\[(\d+)\]\.html", path)
+                        if not m:
+                            raise ValueError(f"Beklenmeyen sözlük yolu: {path}")
+                        glossary_data["sections"][int(m.group(1))]["items"][int(m.group(2))]["html"] = clean_html
+                        applied_changes.append({
+                            "scope": f"Genel Sözlük (Bölüm {gt['sec_id']})",
+                            "path": path,
+                            "reason": upd.get("reason", ""),
+                            "before": orig,
+                            "after": clean_html,
+                        })
+
+            if targets["ban_pool"]:
+                leaves_dict = dict(targets["ban_pool"])
+                payload = {
+                    "scope": "master_ban_pool",
+                    "old_version": diff_meta.get("old_version"),
+                    "new_version": diff_meta.get("new_version"),
+                    "target_guide_patch": new_patch,
+                    "champion_diffs": diff_champs,
+                    "leaves": [{"path": p, "html": h} for p, h in targets["ban_pool"]],
+                }
+                resp = invoke_chunk("master_ban_pool", payload)
+                for upd in resp.get("updates", []):
+                    path = upd["path"]
+                    orig = leaves_dict.get(path, "")
+                    changed, clean_html = validate_html_update(orig, upd["updated_html"], path, set(leaves_dict))
+                    if changed:
+                        m = re.fullmatch(r"master_ban_pool\.items\[(\d+)\]\.html", path)
+                        if not m:
+                            raise ValueError(f"Beklenmeyen ban havuzu yolu: {path}")
+                        champions_data["master_ban_pool"]["items"][int(m.group(1))]["html"] = clean_html
+                        applied_changes.append({
+                            "scope": "Ortak Ban Havuzu",
+                            "path": path,
+                            "reason": upd.get("reason", ""),
+                            "before": orig,
+                            "after": clean_html,
+                        })
+
+            updated_base_html, version_changes = update_version_metadata(
+                base_html=base_html,
+                champions_data=champions_data,
+                glossary_data=glossary_data,
+                new_patch=new_patch,
             )
 
-        # 1) Şampiyon parçalarını güncelle
-        for ct in targets["champions"]:
-            rid = ct["riot_id"]
-            leaves_dict = dict(ct["leaves"])
-            payload = {
-                "scope": "champion",
-                "riot_id": rid,
-                "display_name": ct["display_name"],
-                "old_version": diff_meta.get("old_version"),
-                "new_version": diff_meta.get("new_version"),
-                "target_guide_patch": new_patch,
-                "champion_diff": ct["champion_diff"],
-                "item_diffs": ct["item_diffs"],
-                "leaves": [{"path": p, "html": h} for p, h in ct["leaves"]],
+            champions_json_path.write_text(json.dumps(champions_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            glossary_json_path.write_text(json.dumps(glossary_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            base_html_path.write_text(updated_base_html, encoding="utf-8")
+
+        # B) Genel meta arşivi (tek Gemini çağrısı)
+        if meta_needs_update:
+            work_meta = json.loads(meta_history_path.read_text(encoding="utf-8")) if meta_history_path.exists() else {"patches": []}
+            prev_context = [
+                {
+                    "patch": p.get("patch"),
+                    "headline": p.get("headline"),
+                    "consecutive_trend": p.get("consecutive_trend"),
+                }
+                for p in work_meta.get("patches", [])[:3]
+                if p.get("riot_version") != global_new_ver
+            ]
+            meta_payload = {
+                "patch": new_patch,
+                "riot_version": global_new_ver,
+                "previous_patches_context": prev_context,
+                "global_patch_diff": summarize_global_diff_for_prompt(global_diff),
             }
-            resp = invoke_chunk(rid, payload)
-            champ_obj = champ_by_rid[rid]
-            for upd in resp.get("updates", []):
-                path = upd["path"]
-                orig = leaves_dict.get(path, "")
-                changed, clean_html = validate_html_update(orig, upd["updated_html"], path, set(leaves_dict))
-                if changed:
-                    apply_champion_leaf(champ_obj, path, clean_html)
-                    applied_changes.append({
-                        "scope": f"Şampiyon: {ct['display_name']} ({rid})",
-                        "path": path,
-                        "reason": upd.get("reason", ""),
-                        "before": orig,
-                        "after": clean_html,
-                    })
-
-        # 2) Sözlük bölümlerini güncelle
-        for gt in targets["glossary"]:
-            sec_idx = gt["sec_idx"]
-            leaves_dict = dict(gt["leaves"])
-            payload = {
-                "scope": "glossary_section",
-                "section_id": gt["sec_id"],
-                "section_title": gt["title"],
-                "old_version": diff_meta.get("old_version"),
-                "new_version": diff_meta.get("new_version"),
-                "target_guide_patch": new_patch,
-                "champion_diffs": diff_champs,
-                "item_diffs": enriched_items,
-                "leaves": [{"path": p, "html": h} for p, h in gt["leaves"]],
+            api_calls += 1
+            if mock_map is not None:
+                raw_meta = mock_map["__meta__"]
+            else:
+                assert api_key is not None
+                raw_meta = call_gemini_api(
+                    api_key=api_key,
+                    model=model_name,
+                    thinking_level=args.thinking_level,
+                    api_surface=args.api_surface,
+                    user_payload=meta_payload,
+                    system_prompt=META_SYSTEM_PROMPT,
+                    response_schema=META_ENTRY_SCHEMA,
+                    expected_key="headline",
+                )
+            validate_meta_entry(raw_meta)
+            generated_meta_entry = {
+                "patch": new_patch,
+                "riot_version": global_new_ver,
+                "prev_riot_version": str(global_meta.get("old_version", "")),
+                "date": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                "counts": {
+                    "changed_champions": global_meta.get("changed_champions", 0),
+                    "buff_champions": global_meta.get("buff_champions", 0),
+                    "nerf_champions": global_meta.get("nerf_champions", 0),
+                    "adjustment_champions": global_meta.get("adjustment_champions", 0),
+                    "changed_items": global_meta.get("changed_items", 0),
+                },
+                "headline": raw_meta["headline"],
+                "overview": raw_meta["overview"],
+                "roles": raw_meta["roles"],
+                "winners": raw_meta["winners"],
+                "losers": raw_meta["losers"],
+                "item_class_shifts": raw_meta["item_class_shifts"],
+                "consecutive_trend": raw_meta["consecutive_trend"],
             }
-            resp = invoke_chunk(f"glossary_{gt['sec_id']}", payload)
-            for upd in resp.get("updates", []):
-                path = upd["path"]
-                orig = leaves_dict.get(path, "")
-                changed, clean_html = validate_html_update(orig, upd["updated_html"], path, set(leaves_dict))
-                if changed:
-                    m = re.fullmatch(r"sections\[(\d+)\]\.items\[(\d+)\]\.html", path)
-                    if not m:
-                        raise ValueError(f"Beklenmeyen sözlük yolu: {path}")
-                    glossary_data["sections"][int(m.group(1))]["items"][int(m.group(2))]["html"] = clean_html
-                    applied_changes.append({
-                        "scope": f"Genel Sözlük (Bölüm {gt['sec_id']})",
-                        "path": path,
-                        "reason": upd.get("reason", ""),
-                        "before": orig,
-                        "after": clean_html,
-                    })
+            updated_history = upsert_meta_history(work_meta, generated_meta_entry, MAX_META_HISTORY)
+            meta_history_path.write_text(json.dumps(updated_history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-        # 3) Ortak ban havuzu (yalnızca ilgili şampiyon değiştiyse)
-        if targets["ban_pool"]:
-            leaves_dict = dict(targets["ban_pool"])
-            payload = {
-                "scope": "master_ban_pool",
-                "old_version": diff_meta.get("old_version"),
-                "new_version": diff_meta.get("new_version"),
-                "target_guide_patch": new_patch,
-                "champion_diffs": diff_champs,
-                "leaves": [{"path": p, "html": h} for p, h in targets["ban_pool"]],
-            }
-            resp = invoke_chunk("master_ban_pool", payload)
-            for upd in resp.get("updates", []):
-                path = upd["path"]
-                orig = leaves_dict.get(path, "")
-                changed, clean_html = validate_html_update(orig, upd["updated_html"], path, set(leaves_dict))
-                if changed:
-                    m = re.fullmatch(r"master_ban_pool\.items\[(\d+)\]\.html", path)
-                    if not m:
-                        raise ValueError(f"Beklenmeyen ban havuzu yolu: {path}")
-                    champions_data["master_ban_pool"]["items"][int(m.group(1))]["html"] = clean_html
-                    applied_changes.append({
-                        "scope": "Ortak Ban Havuzu",
-                        "path": path,
-                        "reason": upd.get("reason", ""),
-                        "before": orig,
-                        "after": clean_html,
-                    })
-
-        # 4) Başlık / alt bilgi yama sürüm numarasını güncelle
-        updated_base_html, version_changes = update_version_metadata(
-            base_html=base_html,
-            champions_data=champions_data,
-            glossary_data=glossary_data,
-            new_patch=new_patch,
-        )
-
-        # 5) Dosyaları yaz ve build.py ile derle
-        champions_json_path.write_text(json.dumps(champions_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        glossary_json_path.write_text(json.dumps(glossary_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        base_html_path.write_text(updated_base_html, encoding="utf-8")
-
-        build_proc = subprocess.run(
-            [sys.executable, str(work_root / "build.py")],
-            check=True,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-        )
+        # C) Derleme ve Rapor
+        build_stdout = "Derleme atlandı (--meta-only)."
+        dist_bytes = 0
         dist_html_path = work_root / "dist" / "index.html"
-        dist_bytes = dist_html_path.stat().st_size
+        if not args.meta_only or (work_root / "data" / "meta_history.json").exists():
+            if (work_root / "data" / "global_patch_diff.json").exists() and (work_root / "data" / "meta_history.json").exists():
+                build_proc = subprocess.run(
+                    [sys.executable, str(work_root / "build.py")],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                )
+                build_stdout = build_proc.stdout
+                dist_bytes = dist_html_path.stat().st_size
 
         report_text = render_update_report(
             dry_run=args.dry_run,
             diff_meta=diff_meta,
+            global_meta=global_meta,
             new_patch=new_patch,
             model_name=model_name,
             api_surface=args.api_surface,
             api_calls=api_calls,
+            has_personal=has_personal,
             targets=targets,
             applied_changes=applied_changes,
             version_changes=version_changes,
-            build_stdout=build_proc.stdout,
+            meta_entry=generated_meta_entry,
+            build_stdout=build_stdout,
             dist_bytes=dist_bytes,
         )
         report_path = work_root / "data" / "update_report.md"
         report_path.write_text(report_text, encoding="utf-8")
 
-        print(f"Tamamlandı ({'DRY-RUN' if args.dry_run else 'CANLI'}): {len(applied_changes)} içerik, {len(version_changes)} sürüm değişikliği.")
-        print(f"Derleme: {build_proc.stdout.strip()}")
+        print(
+            f"Tamamlandı ({'DRY-RUN' if args.dry_run else 'CANLI'}): "
+            f"{len(applied_changes)} kişisel içerik, {len(version_changes)} sürüm, "
+            f"{1 if generated_meta_entry else 0} meta kaydı."
+        )
+        print(f"Derleme: {build_stdout.strip()}")
         print(f"Rapor yazıldı: {report_path.relative_to(ROOT)}")
 
     except Exception:

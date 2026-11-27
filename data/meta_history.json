@@ -1,0 +1,233 @@
+{
+  "updated_at": "2026-11-27T16:07:06.223567+00:00",
+  "max_patches": 10,
+  "patches": [
+    {
+      "patch": "26.23",
+      "riot_version": "16.23.1",
+      "prev_riot_version": "16.22.1",
+      "date": "2026-11-27",
+      "counts": {
+        "changed_champions": 5,
+        "buff_champions": 2,
+        "nerf_champions": 1,
+        "adjustment_champions": 2,
+        "changed_items": 0
+      },
+      "headline": "26.23 Yaması Orta Koridorda Azir ve Vel'Koz'u Güçlendirirken Syndra'nın Erken Kontrolünü Kısıtlıyor",
+      "overview": "26.23 yaması yalnızca beş şampiyonda yapılan hedefli düzenlemelerle küçük ölçekli bir dengeleme adımı sunuyor. Eşya havuzunda hiçbir değişikliğin olmadığı bu yamada Azir'in saldırı menzili ve Vel'Koz'un geç oyun ulti hasarı artırılırken Syndra'nın E yeteneği zayıflatıldı. K'Sante'nin W mana bedelinin sabitlenmesi ise üst koridordaki kaynak yönetimini rahatlattı.",
+      "roles": {
+        "top": {
+          "role_label": "Üst",
+          "rising_archetypes": [
+            "Dayanıklı Tank ve Dövüşçüler (K'Sante)"
+          ],
+          "falling_archetypes": [],
+          "summary": "K'Sante'nin W yeteneğinin mana bedelinin 45/50/55/60/65 yerine tüm seviyelerde 45'e düşürülmesi uzun takaslarda ve yetenek seviyesi arttıkça mana yönetimini kolaylaştırıyor. Quinn'in Q ve W yeteneklerindeki değişiklikler ise yalnızca açıklama güncellemesiyle sınırlı kalıyor."
+        },
+        "jungle": {
+          "role_label": "Orman",
+          "rising_archetypes": [],
+          "falling_archetypes": [],
+          "summary": "26.23 yamasında doğrudan orman rolüne yönelik herhangi bir şampiyon veya eşya değişikliği yapılmadığı için orman metası 26.22 yamasındaki dengesini koruyor."
+        },
+        "mid": {
+          "role_label": "Orta",
+          "rising_archetypes": [
+            "Menzilli ve Ölçeklenen Büyücüler (Azir, Vel'Koz)"
+          ],
+          "falling_archetypes": [
+            "Erken E Kontrolüne Dayalı Büyücüler (Syndra)"
+          ],
+          "summary": "Yamanın ana odağı olan orta koridorda Azir'in saldırı menzili 525'ten 550'ye çıkarken Vel'Koz'un R yeteneğinin son seviye hasarı 925'ten 950'ye yükseltildi. Buna karşılık Syndra'nın E bekleme süresinin erken seviyelerde 15'ten 17 saniyeye uzaması ve mana bedelinin 50'den 60'a çıkması erken koridor güvenliğini düşürüyor."
+        },
+        "bot": {
+          "role_label": "Alt",
+          "rising_archetypes": [],
+          "falling_archetypes": [],
+          "summary": "Alt koridor nişancıları veya eşyaları için doğrudan bir değişiklik bulunmadığından alt koridordaki mevcut güç dengesi değişmeden devam ediyor."
+        },
+        "support": {
+          "role_label": "Destek",
+          "rising_archetypes": [
+            "Hasar Odaklı Büyücü Destekler (Vel'Koz)"
+          ],
+          "falling_archetypes": [],
+          "summary": "Destek rolünde öne çıkan tek değişiklik Vel'Koz'un 3. seviye ulti hasarının 925'ten 950'ye çıkarılması oldu; bu durum geç oyun takım savaşlarında Vel'Koz destek tercihine küçük bir katkı sağlıyor."
+        }
+      },
+      "winners": [
+        {
+          "name": "Azir",
+          "category": "Şampiyon",
+          "reason": "Saldırı menzilinin 525'ten 550'ye çıkarılması koridor dürtme gücünü ve takım savaşlarındaki konumlanma güvenliğini doğrudan artırdı."
+        },
+        {
+          "name": "K'Sante",
+          "category": "Şampiyon",
+          "reason": "W yeteneğinin mana bedelinin 45/50/55/60/65 yerine 45 olarak sabitlenmesi koridor ve orta oyun kaynak yönetimini rahatlattı."
+        },
+        {
+          "name": "Vel'Koz",
+          "category": "Şampiyon",
+          "reason": "R yeteneğinin 3. seviyedeki hasarının 925'ten 950'ye yükseltilmesi geç oyun takım savaşlarındaki bitiriciliğini artırdı."
+        }
+      ],
+      "losers": [
+        {
+          "name": "Syndra",
+          "category": "Şampiyon",
+          "reason": "E yeteneğinin bekleme süresinin 15 saniyeden 17/16.5/16/15.5/15 saniyeye çıkarılması ve mana bedelinin 50'den 60'a yükselmesi erken oyun baskısını azalttı."
+        },
+        {
+          "name": "Quinn",
+          "category": "Şampiyon",
+          "reason": "Q ve W yeteneklerinde yalnızca açıklama güncellemeleri alması nedeniyle rakiplerinin güçlendiği bu yamada doğrudan sayısal bir kazanım elde edemedi."
+        },
+        {
+          "name": "Kısa Menzilli Orta Koridor Eşleşmeleri",
+          "category": "Arketip",
+          "reason": "Azir'in saldırı menzilinin 525'ten 550'ye yükseltilmesi nedeniyle erken koridor aşamasında daha yüksek menzil dezavantajıyla karşılaşıyorlar."
+        }
+      ],
+      "item_class_shifts": [
+        {
+          "class_name": "Büyücü",
+          "direction": "adjustment",
+          "summary": "26.23 yamasında hiçbir eşya değiştirilmediği için büyücü eşya dizilimleri 26.22 yamasındaki mevcut dengesini koruyor."
+        },
+        {
+          "class_name": "Tank ve Dövüşçü",
+          "direction": "adjustment",
+          "summary": "Eşya havuzuna dokunulmaması nedeniyle tank ve dövüşçü eşya sınıflarında doğrudan bir güç kayması yaşanmadı."
+        },
+        {
+          "class_name": "Nişancı ve Destek",
+          "direction": "adjustment",
+          "summary": "Bu yamada eşya istatistiklerinde değişiklik yapılmadığından nişancı ve destek eşyaları önceki yamadaki yapısını sürdürüyor."
+        }
+      ],
+      "consecutive_trend": "26.22 yamasında erken oyun taban değerlerinin törpülenip orta ve geç oyun ölçeklenmesinin öne çıkarılmasının ardından 26.23 yaması da benzer bir çizgiyi sürdürüyor. Syndra'nın erken seviyelerdeki E bekleme süresi ve mana bedeli artırılırken Vel'Koz'un son seviye ulti hasarının ve Azir'in saldırı menzilinin yükseltilmesi geç oyun odaklı büyücüleri desteklemeye devam ediyor."
+    },
+    {
+      "patch": "26.22",
+      "riot_version": "16.22.1",
+      "prev_riot_version": "16.21.1",
+      "date": "2026-11-27",
+      "counts": {
+        "changed_champions": 6,
+        "buff_champions": 3,
+        "nerf_champions": 1,
+        "adjustment_champions": 2,
+        "changed_items": 2
+      },
+      "headline": "26.22 Yamasında Büyücü ve Dövüşçü Ölçeklenmeleri Öne Çıkarken Erken Oyun Başlangıçları Hafifçe Törpülendi",
+      "overview": "26.22 yaması sınırlı sayıda şampiyon ve eşya değişikliğiyle metayı keskin biçimde değiştirmek yerine ince ayarlara odaklanıyor. Kayle, Viktor ve Zaahen gibi şampiyonlar yetenek bekleme süresi veya seviye başı dayanıklılık artışlarıyla güçlenirken, Mel erken safhadan orta ve geç oyuna kaydırıldı. Eşya tarafında ise Doran'ın Yayı erken nişancı baskısını hafifçe azaltırken Savaş Beyinin Kanzırhı yüksek can odaklı dövüşçüler için yeniden düzenlendi.",
+      "roles": {
+        "top": {
+          "role_label": "Üst",
+          "rising_archetypes": [
+            "Ölçeklenen Taşıyıcılar",
+            "Can Odaklı Dövüşçüler"
+          ],
+          "falling_archetypes": [
+            "Düşük Hareketli Rakipler"
+          ],
+          "summary": "Kayle'ın Q ve R bekleme sürelerindeki düşüş erken koridor güvenliğini ve ulti erişilebilirliğini artırıyor. Zaahen'in Q bekleme süresinin kısalması ve Savaş Beyinin Kanzırhı'nın taban saldırı gücünün 30'dan 40'a çıkması dövüşçülerin uzun takas gücünü destekliyor."
+        },
+        "jungle": {
+          "role_label": "Orman",
+          "rising_archetypes": [
+            "Erken Tempo Dövüşçüleri"
+          ],
+          "falling_archetypes": [
+            "Değişiklik Almayan Ormancılar"
+          ],
+          "summary": "Orman havuzunu doğrudan hedefleyen büyük bir eşya değişikliği bulunmasa da Zaahen'in Q bekleme süresinin 10/9/8/7/6 saniyeden 8/7.5/7/6.5/6 saniyeye inmesi temizleme hızını ve erken çatışma temposunu yükseltiyor."
+        },
+        "mid": {
+          "role_label": "Orta",
+          "rising_archetypes": [
+            "Ölçeklenen Büyücüler"
+          ],
+          "falling_archetypes": [
+            "Erken Koridor Baskısı Kuran Büyücüler"
+          ],
+          "summary": "Viktor seviye başı can artışıyla orta ve geç oyunda daha dayanıklı hale gelirken, Kayle'ın bekleme süresi indirimleri orta koridorda da esneklik sağlıyor. Mel ise taban can, mana ve saldırı gücü düşüşlerine karşılık seviye başı değerler ve Q ile E mana bedeli indirimleriyle geç oyuna yöneliyor."
+        },
+        "bot": {
+          "role_label": "Alt",
+          "rising_archetypes": [
+            "Yetenek Odaklı Nişancılar"
+          ],
+          "falling_archetypes": [
+            "Saldırı Hızı Başlangıçlı Nişancılar"
+          ],
+          "summary": "Alt koridorda doğrudan şampiyon değişikliği yer almasa da Doran'ın Yayı'nın saldırı gücünün 8'den 7'ye düşürülmesi saldırı hızı odaklı başlangıç yapan nişancıların erken koridor takas gücünü bir miktar azaltıyor."
+        },
+        "support": {
+          "role_label": "Destek",
+          "rising_archetypes": [
+            "Büyücü Destekler"
+          ],
+          "falling_archetypes": [
+            "Tank ve Yakalama Odaklı Destekler"
+          ],
+          "summary": "Thresh'in taban saldırı gücünün 56'dan 54'e düşmesi ve R yeteneğindeki e1 değerinin 250/400/550'den 0'a çekilmesi erken dürtme ve ulti etkisini zayıflatıyor. Buna karşılık Mel'in W menzilinin 250'den 400'e çıkması ve Q ile E mana bedellerinin düşmesi destek rolündeki büyücü tercihlerini destekleyebilir."
+        }
+      },
+      "winners": [
+        {
+          "name": "Kayle",
+          "category": "Şampiyon",
+          "reason": "Q bekleme süresinin erken seviyelerde 12/11/10/9/8'den 10/9.5/9/8.5/8'e ve R bekleme süresinin 160/120/80'den 140/110/80'e düşürülmesi koridor güvenliğini artırıyor."
+        },
+        {
+          "name": "Zaahen",
+          "category": "Şampiyon",
+          "reason": "Q bekleme süresinin 10/9/8/7/6 saniyeden 8/7.5/7/6.5/6 saniyeye indirilmesi erken ve orta oyun takas sıklığını yükseltiyor."
+        },
+        {
+          "name": "Viktor",
+          "category": "Şampiyon",
+          "reason": "Seviye başı can değerinin 100'den 105'e çıkarılması orta ve geç oyun takım savaşlarında hayatta kalma süresini uzatıyor."
+        },
+        {
+          "name": "Savaş Beyinin Kanzırhı",
+          "category": "Eşya",
+          "reason": "Taban saldırı gücünün 30'dan 40'a yükselmesi ve Tiranlık ile Öç pasiflerinin düzenlenmesi yüksek can kasan dövüşçüler için daha güçlü bir profil sunuyor."
+        }
+      ],
+      "losers": [
+        {
+          "name": "Thresh",
+          "category": "Şampiyon",
+          "reason": "Taban saldırı gücünün 56'dan 54'e düşürülmesi ve R yeteneğindeki e1 değerinin 250/400/550'den 0'a indirilmesi koridor ve çatışma gücünü geriletiyor."
+        },
+        {
+          "name": "Doran'ın Yayı",
+          "category": "Eşya",
+          "reason": "Saldırı gücünün 8'den 7'ye düşürülmesi bu başlangıç eşyasını tercih eden nişancıların ilk seviyelerdeki hasarını azaltıyor."
+        },
+        {
+          "name": "Mel (Erken Oyun Kurulumu vb. Safha Gücü Yerine Taban Nitelikleri): Mel",
+          "category": "Şampiyon",
+          "reason": "Taban canın 630'dan 590'a, taban mananın 480'den 455'e, taban saldırı gücünün 54'ten 52'ye düşmesi ve W erken mana bedelinin 80'den 100'e çıkması erken koridor dayanıklılığını azaltıyor."
+        }
+      ],
+      "item_class_shifts": [
+        {
+          "class_name": "Nişancı",
+          "direction": "nerf",
+          "summary": "Doran'ın Yayı'nın saldırı gücünün 8'den 7'ye çekilmesiyle saldırı hızı ve mutlak sömürü odaklı başlangıçlarda erken oyun hasarı hafifçe kısıtlandı."
+        },
+        {
+          "class_name": "Dövüşçü",
+          "direction": "adjustment",
+          "summary": "Savaş Beyinin Kanzırhı taban saldırı gücü 30'dan 40'a çıkarılırken ilave cana ve eksik can yüzdesine bağlı saldırı gücü sağlayan Tiranlık ve Öç pasifleriyle yeniden dengelendi."
+        }
+      ],
+      "consecutive_trend": "Önceki yamalara dair veri bulunmadığından bu yama mevcut dengenin üzerine tekil bir ayarlama adımı olarak öne çıkıyor. Genel yönelim, erken koridor aşamasındaki ham taban değerleri hafifçe kısıp orta ve geç oyun ölçeklenmesini ödüllendirmeye doğru ilerliyor."
+    }
+  ]
+}

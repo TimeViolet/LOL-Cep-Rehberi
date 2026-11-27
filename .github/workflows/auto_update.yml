@@ -107,12 +107,17 @@ jobs:
           import json, os
           from pathlib import Path
 
-          meta = json.loads(Path("data/patch_diff.json").read_text(encoding="utf-8")).get("meta", {})
-          total_changes = int(meta.get("changed_champions", 0)) + int(meta.get("changed_items", 0))
-          has_changes = total_changes > 0
+          p_meta = json.loads(Path("data/patch_diff.json").read_text(encoding="utf-8")).get("meta", {})
+          g_meta = json.loads(Path("data/global_patch_diff.json").read_text(encoding="utf-8")).get("meta", {})
+          has_personal = bool(p_meta.get("has_personal_changes"))
+          has_global = bool(g_meta.get("has_global_changes"))
+          has_changes = has_personal or has_global
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"has_relevant_changes={'true' if has_changes else 'false'}\n")
-          print(f"Etkilenen şampiyon/eşya toplamı: {total_changes}")
+          print(
+              f"Kişisel değişiklik: {has_personal} ({p_meta.get('changed_champions', 0)} şamp, {p_meta.get('changed_items', 0)} eşya) | "
+              f"Genel değişiklik: {has_global} ({g_meta.get('changed_champions', 0)} şamp, {g_meta.get('changed_items', 0)} eşya)"
+          )
           EOF
 
       - name: Gemini API ile rehberi güncelle (update_guide.py)
@@ -151,12 +156,12 @@ jobs:
                   cf.unlink()
                   print(f"Eski önbellek silindi: {cf}")
 
-          guide_patch = json.loads(Path("data/champions.json").read_text(encoding="utf-8")).get("meta", {}).get("patch", new_ver)
+          guide_patch = json.loads(Path("data/global_patch_diff.json").read_text(encoding="utf-8")).get("meta", {}).get("guide_patch", new_ver)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
               fh.write(f"guide_patch={guide_patch}\n")
           EOF
 
-          CHANGED=$(git status --porcelain data/champions.json data/glossary.json templates/base.html dist/index.html)
+          CHANGED=$(git status --porcelain data/ templates/ dist/index.html)
           if [ -n "$CHANGED" ]; then
             echo "should_open_pr=true" >> "$GITHUB_OUTPUT"
           else

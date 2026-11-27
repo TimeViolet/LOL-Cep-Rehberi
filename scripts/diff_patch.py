@@ -15,6 +15,7 @@ ITEM_MAP_JSON = ROOT / "data" / "item_map.json"
 CACHE_DIR = ROOT / "data" / "riot_cache"
 DIFF_JSON = ROOT / "data" / "patch_diff.json"
 DIFF_MD = ROOT / "data" / "patch_diff.md"
+GLOBAL_DIFF_JSON = ROOT / "data" / "global_patch_diff.json"
 
 STAT_LABELS: dict[str, str] = {
     "hp": "Taban Can",
@@ -54,10 +55,68 @@ def clean_riot_text(raw: str) -> str:
     s = re.sub(r"</li>", " | ", s, flags=re.I)
     s = re.sub(r"<li>", "• ", s, flags=re.I)
     s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r"\{\{[^}]+\}\}", "", s)
     s = unescape(s)
     s = " ".join(s.split())
     s = re.sub(r"(\s*\|\s*)+", " | ", s).strip(" |")
     return s
+
+
+def dd_version_to_guide_patch(dd_ver: str) -> str:
+    parts = dd_ver.split(".")
+    if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+        major = int(parts[0])
+        minor = int(parts[1])
+        display_major = major + 10 if major >= 15 else major
+        return f"{display_major}.{minor}"
+    return dd_ver
+
+
+def norm_tr_name(text: str) -> str:
+    clean = re.sub(r"<[^>]+>", " ", text or "")
+    clean = unescape(clean).replace("’", "'").replace("‘", "'").replace("`", "'")
+    clean = clean.replace("İ", "i").replace("I", "ı").lower()
+    return " ".join(clean.split())
+
+
+def extract_numbers(val) -> list[float]:
+    if isinstance(val, (int, float)):
+        return [float(val)]
+    if isinstance(val, str):
+        return [float(m) for m in re.findall(r"-?\d+(?:\.\d+)?", val)]
+    return []
+
+
+def compare_num_series(before_val, after_val, lower_is_better: bool = False) -> tuple[int, int]:
+    b_nums = extract_numbers(before_val)
+    a_nums = extract_numbers(after_val)
+    if not b_nums or not a_nums or len(b_nums) != len(a_nums):
+        return (0, 0)
+    buff_pts = 0
+    nerf_pts = 0
+    for bv, av in zip(b_nums, a_nums):
+        if abs(av - bv) <= 1e-9:
+            continue
+        increased = av > bv
+        if lower_is_better:
+            if not increased:
+                buff_pts += 1
+            else:
+                nerf_pts += 1
+        else:
+            if increased:
+                buff_pts += 1
+            else:
+                nerf_pts += 1
+    return (buff_pts, nerf_pts)
+
+
+def classify_direction(buff_pts: int, nerf_pts: int) -> str:
+    if buff_pts > 0 and nerf_pts == 0:
+        return "buff"
+    if nerf_pts > 0 and buff_pts == 0:
+        return "nerf"
+    return "adjustment"
 
 
 def extract_item_stats_lines(item_obj: dict) -> list[str]:
@@ -267,6 +326,278 @@ def diff_items(old_cache: dict, new_cache: dict, item_map: dict) -> list[dict]:
     return changes
 
 
+def diff_all_champions(old_cache: dict, new_cache: dict, personal_riot_ids: set[str]) -> tuple[int, list[dict]]:
+    old_champs = old_cache.get("champions", {})
+    new_champs = new_cache.get("champions", {})
+    common_ids = sorted(set(old_champs) & set(new_champs), key=lambda r: norm_tr_name(new_champs[r].get("name", r)))
+
+    changes: list[dict] = []
+    for rid in common_ids:
+        oc = old_champs[rid]
+        nc = new_champs[rid]
+        total_buff = 0
+        total_nerf = 0
+
+        stat_diffs: list[dict] = []
+        o_stats = oc.get("stats", {})
+        n_stats = nc.get("stats", {})
+        for key in sorted(set(o_stats) | set(n_stats)):
+            ov = o_stats.get(key)
+            nv = n_stats.get(key)
+            if isinstance(ov, (int, float)) and isinstance(nv, (int, float)):
+                if abs(ov - nv) <= 1e-9:
+                    continue
+            elif ov == nv:
+                continue
+            bp, np_ = compare_num_series(ov, nv, lower_is_better=False)
+            total_buff += bp
+            total_nerf += np_
+            stat_diffs.append({
+                "field": key,
+                "label": STAT_LABELS.get(key, key),
+                "before": ov,
+                "after": nv,
+            })
+
+        passive_diffs: dict | None = None
+        o_pas = oc.get("passive", {})
+        n_pas = nc.get("passive", {})
+        o_p_name = o_pas.get("name", "")
+        n_p_name = n_pas.get("name", "")
+        o_p_desc = clean_riot_text(o_pas.get("description", ""))
+        n_p_desc = clean_riot_text(n_pas.get("description", ""))
+        if o_p_name != n_p_name or o_p_desc != n_p_desc:
+            bp, np_ = compare_num_series(o_p_desc, n_p_desc, lower_is_better=False)
+            total_buff += bp
+            total_nerf += np_
+            passive_diffs = {
+                "name": {"before": o_p_name, "after": n_p_name},
+                "description": {"before": o_p_desc, "after": n_p_desc},
+            }
+
+        spell_diffs: list[dict] = []
+        o_spells = oc.get("spells", [])
+        n_spells = nc.get("spells", [])
+        for idx, slot in enumerate(SPELL_KEYS):
+            if idx >= len(o_spells) or idx >= len(n_spells):
+                continue
+            os_ = o_spells[idx]
+            ns_ = n_spells[idx]
+            s_changes: dict = {}
+            sp_buff = 0
+            sp_nerf = 0
+
+            for field in ("name", "cooldownBurn", "costBurn", "rangeBurn"):
+                if os_.get(field) != ns_.get(field):
+                    s_changes[field] = {"before": os_.get(field), "after": ns_.get(field)}
+                    if field in ("cooldownBurn", "costBurn"):
+                        bp, np_ = compare_num_series(os_.get(field), ns_.get(field), lower_is_better=True)
+                    elif field == "rangeBurn":
+                        bp, np_ = compare_num_series(os_.get(field), ns_.get(field), lower_is_better=False)
+                    else:
+                        bp, np_ = (0, 0)
+                    sp_buff += bp
+                    sp_nerf += np_
+
+            o_eff = os_.get("effectBurn", [])
+            n_eff = ns_.get("effectBurn", [])
+            if o_eff != n_eff:
+                eff_diffs = []
+                max_len = max(len(o_eff), len(n_eff))
+                for ei in range(1, max_len):
+                    ov = o_eff[ei] if ei < len(o_eff) else None
+                    nv = n_eff[ei] if ei < len(n_eff) else None
+                    if ov != nv:
+                        eff_diffs.append({"index": f"e{ei}", "before": ov, "after": nv})
+                        bp, np_ = compare_num_series(ov, nv, lower_is_better=False)
+                        sp_buff += bp
+                        sp_nerf += np_
+                if eff_diffs:
+                    s_changes["effectBurn"] = eff_diffs
+
+            if os_.get("datavalues") != ns_.get("datavalues"):
+                s_changes["datavalues"] = {"before": os_.get("datavalues"), "after": ns_.get("datavalues")}
+
+            if os_.get("vars") != ns_.get("vars"):
+                s_changes["vars"] = {"before": os_.get("vars"), "after": ns_.get("vars")}
+
+            o_desc = clean_riot_text(os_.get("description", ""))
+            n_desc = clean_riot_text(ns_.get("description", ""))
+            if o_desc != n_desc:
+                s_changes["description"] = {"before": o_desc, "after": n_desc}
+
+            o_tip = clean_riot_text(os_.get("tooltip", ""))
+            n_tip = clean_riot_text(ns_.get("tooltip", ""))
+            if o_tip != n_tip:
+                s_changes["tooltip"] = {"before": o_tip, "after": n_tip}
+                if "effectBurn" not in s_changes:
+                    bp, np_ = compare_num_series(o_tip, n_tip, lower_is_better=False)
+                    sp_buff += bp
+                    sp_nerf += np_
+
+            if s_changes:
+                total_buff += sp_buff
+                total_nerf += sp_nerf
+                spell_diffs.append({
+                    "slot": slot,
+                    "name": ns_.get("name", os_.get("name", slot)),
+                    "direction": classify_direction(sp_buff, sp_nerf),
+                    "changes": s_changes,
+                })
+
+        if stat_diffs or passive_diffs or spell_diffs:
+            changes.append({
+                "riot_id": rid,
+                "name": nc.get("name", oc.get("name", rid)),
+                "title": nc.get("title", ""),
+                "tags": nc.get("tags", []),
+                "direction": classify_direction(total_buff, total_nerf),
+                "in_personal_pool": rid in personal_riot_ids,
+                "stats": stat_diffs,
+                "passive": passive_diffs,
+                "spells": spell_diffs,
+            })
+
+    return len(common_ids), changes
+
+
+def _score_sr_item(item_id: str, item_obj: dict) -> tuple[int, int]:
+    score = 0
+    if item_obj.get("maps", {}).get("11") is True:
+        score += 10000
+    if not item_obj.get("requiredAlly") and not item_obj.get("requiredChampion"):
+        score += 5000
+    if item_id.isdigit() and 1000 <= int(item_id) <= 9999:
+        score += 2000
+    if item_obj.get("inStore", True) is not False:
+        score += 500
+    if item_obj.get("gold", {}).get("purchasable", False) is True:
+        score += 250
+    num_id = int(item_id) if item_id.isdigit() else 9999999
+    return (score, -num_id)
+
+
+def _select_sr_items(items_dict: dict[str, dict]) -> dict[str, tuple[str, dict]]:
+    best_by_name: dict[str, tuple[str, dict, tuple[int, int]]] = {}
+    for iid, obj in items_dict.items():
+        if obj.get("maps", {}).get("11") is not True:
+            continue
+        if obj.get("requiredAlly") or obj.get("requiredChampion"):
+            continue
+        if obj.get("inStore", True) is False:
+            continue
+        if obj.get("gold", {}).get("purchasable", False) is not True:
+            continue
+        name = obj.get("name", "").strip()
+        if not name:
+            continue
+        nk = norm_tr_name(name)
+        sc = _score_sr_item(iid, obj)
+        if nk not in best_by_name or sc > best_by_name[nk][2]:
+            best_by_name[nk] = (iid, obj, sc)
+    return {iid: (nk, obj) for nk, (iid, obj, _) in best_by_name.items()}
+
+
+def diff_all_sr_items(old_cache: dict, new_cache: dict, personal_item_ids: set[str]) -> tuple[int, list[dict]]:
+    old_items = old_cache.get("items", {})
+    new_items = new_cache.get("items", {})
+
+    old_sr = _select_sr_items(old_items)
+    new_sr = _select_sr_items(new_items)
+    all_ids = sorted(set(old_sr) | set(new_sr), key=lambda iid: int(iid) if iid.isdigit() else 9999999)
+
+    changes: list[dict] = []
+    for iid in all_ids:
+        oi = old_sr.get(iid, (None, None))[1]
+        ni = new_sr.get(iid, (None, None))[1]
+        if oi is None and ni is None:
+            continue
+        if oi is None and ni is not None:
+            changes.append({
+                "item_id": iid,
+                "name": ni.get("name", iid),
+                "status": "added",
+                "direction": "adjustment",
+                "in_personal_pool": iid in personal_item_ids,
+                "changes": {"gold_total": {"before": None, "after": ni.get("gold", {}).get("total")}},
+            })
+            continue
+        if oi is not None and ni is None:
+            changes.append({
+                "item_id": iid,
+                "name": oi.get("name", iid),
+                "status": "removed",
+                "direction": "adjustment",
+                "in_personal_pool": iid in personal_item_ids,
+                "changes": {"gold_total": {"before": oi.get("gold", {}).get("total"), "after": None}},
+            })
+            continue
+
+        assert oi is not None and ni is not None
+        item_changes: dict = {}
+        buff_pts = 0
+        nerf_pts = 0
+
+        if oi.get("name") != ni.get("name"):
+            item_changes["name"] = {"before": oi.get("name"), "after": ni.get("name")}
+
+        o_gold = oi.get("gold", {})
+        n_gold = ni.get("gold", {})
+        gold_diffs = {}
+        for gk in ("total", "base", "sell"):
+            if o_gold.get(gk) != n_gold.get(gk):
+                gold_diffs[gk] = {"before": o_gold.get(gk), "after": n_gold.get(gk)}
+                if gk == "total":
+                    bp, np_ = compare_num_series(o_gold.get(gk), n_gold.get(gk), lower_is_better=True)
+                    buff_pts += bp
+                    nerf_pts += np_
+        if gold_diffs:
+            item_changes["gold"] = gold_diffs
+
+        o_from = oi.get("from", [])
+        n_from = ni.get("from", [])
+        if o_from != n_from:
+            item_changes["recipe_from"] = {
+                "before": format_from_ids(o_from, old_items),
+                "after": format_from_ids(n_from, new_items),
+            }
+
+        o_stats = oi.get("stats", {})
+        n_stats = ni.get("stats", {})
+        if o_stats != n_stats:
+            item_changes["raw_stats"] = {"before": o_stats, "after": n_stats}
+            for sk in set(o_stats) | set(n_stats):
+                bp, np_ = compare_num_series(o_stats.get(sk, 0), n_stats.get(sk, 0), lower_is_better=False)
+                buff_pts += bp
+                nerf_pts += np_
+
+        o_stat_lines = extract_item_stats_lines(oi)
+        n_stat_lines = extract_item_stats_lines(ni)
+        if o_stat_lines != n_stat_lines:
+            item_changes["stat_lines"] = {"before": o_stat_lines, "after": n_stat_lines}
+
+        o_passive = extract_item_passive_text(oi)
+        n_passive = extract_item_passive_text(ni)
+        if o_passive != n_passive:
+            item_changes["passive_text"] = {"before": o_passive, "after": n_passive}
+            bp, np_ = compare_num_series(o_passive, n_passive, lower_is_better=False)
+            buff_pts += bp
+            nerf_pts += np_
+
+        if item_changes:
+            changes.append({
+                "item_id": iid,
+                "name": ni.get("name", iid),
+                "status": "modified",
+                "direction": classify_direction(buff_pts, nerf_pts),
+                "in_personal_pool": iid in personal_item_ids,
+                "changes": item_changes,
+            })
+
+    changes.sort(key=lambda c: norm_tr_name(c["name"]))
+    return len(new_sr), changes
+
+
 def render_markdown(diff_report: dict, guide_champs: list[dict]) -> str:
     meta = diff_report["meta"]
     champ_changes = diff_report["champions"]
@@ -388,32 +719,64 @@ def main() -> None:
 
     champ_changes = diff_champions(old_cache, new_cache, champions_data["champions"])
     item_changes = diff_items(old_cache, new_cache, item_map)
+    has_personal = bool(champ_changes or item_changes)
 
+    personal_rids = {ch["riot_id"] for ch in champions_data["champions"]}
+    personal_iids = set(item_map.get("items", {}).keys())
+    checked_all_champs, global_champs = diff_all_champions(old_cache, new_cache, personal_rids)
+    checked_all_items, global_items = diff_all_sr_items(old_cache, new_cache, personal_iids)
+    has_global = bool(global_champs or global_items)
+
+    now_iso = datetime.now(timezone.utc).isoformat()
     diff_report = {
         "meta": {
             "old_version": old_ver,
             "new_version": new_ver,
-            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "generated_at": now_iso,
             "checked_champions": len(champions_data["champions"]),
             "changed_champions": len(champ_changes),
             "checked_items": len(item_map.get("items", {})),
             "changed_items": len(item_changes),
+            "has_personal_changes": has_personal,
         },
         "champions": champ_changes,
         "items": item_changes,
+    }
+
+    global_report = {
+        "meta": {
+            "old_version": old_ver,
+            "new_version": new_ver,
+            "guide_patch": dd_version_to_guide_patch(new_ver),
+            "generated_at": now_iso,
+            "checked_champions": checked_all_champs,
+            "changed_champions": len(global_champs),
+            "buff_champions": sum(1 for c in global_champs if c["direction"] == "buff"),
+            "nerf_champions": sum(1 for c in global_champs if c["direction"] == "nerf"),
+            "adjustment_champions": sum(1 for c in global_champs if c["direction"] == "adjustment"),
+            "checked_items": checked_all_items,
+            "changed_items": len(global_items),
+            "buff_items": sum(1 for i in global_items if i["direction"] == "buff"),
+            "nerf_items": sum(1 for i in global_items if i["direction"] == "nerf"),
+            "adjustment_items": sum(1 for i in global_items if i["direction"] == "adjustment"),
+            "has_global_changes": has_global,
+        },
+        "champions": global_champs,
+        "items": global_items,
     }
 
     md_text = render_markdown(diff_report, champions_data["champions"])
 
     DIFF_JSON.write_text(json.dumps(diff_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     DIFF_MD.write_text(md_text, encoding="utf-8")
+    GLOBAL_DIFF_JSON.write_text(json.dumps(global_report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print(
         f"Karşılaştırma tamamlandı: {old_ver} -> {new_ver} | "
-        f"Değişen şampiyon: {len(champ_changes)}/13 | "
-        f"Değişen eşya: {len(item_changes)}/{len(item_map.get('items', {}))}"
+        f"Kişisel: {len(champ_changes)}/13 şampiyon, {len(item_changes)}/{len(item_map.get('items', {}))} eşya | "
+        f"Genel: {len(global_champs)}/{checked_all_champs} şampiyon, {len(global_items)}/{checked_all_items} eşya"
     )
-    print(f"Yazıldı: {DIFF_JSON.relative_to(ROOT)} ve {DIFF_MD.relative_to(ROOT)}")
+    print(f"Yazıldı: {DIFF_JSON.relative_to(ROOT)}, {DIFF_MD.relative_to(ROOT)} ve {GLOBAL_DIFF_JSON.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

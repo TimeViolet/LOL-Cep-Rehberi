@@ -46,7 +46,7 @@
       min-height: 100vh;
       padding-bottom: 36px;
     }
-    .state-ctrl, .ct-ctrl { display: none; }
+    .state-ctrl, .ct-ctrl, .global-ctrl { display: none; }
     header {
       position: sticky; top: 0; z-index: 100;
       background: rgba(9, 20, 40, 0.98);
@@ -393,7 +393,116 @@
     @media (min-width: 640px) {
       .early-grid { grid-template-columns: 1fr 1fr; }
       .master-ban-grid { grid-template-columns: 1fr 1fr; }
+      .meta-role-grid { grid-template-columns: 1fr 1fr; }
+      .meta-wl-grid { grid-template-columns: 1fr 1fr; }
     }
+
+    /* Genel Yama Notları & Meta Değişimi Sekmeleri */
+    .global-tab-chip { border-color: rgba(10, 200, 185, 0.45); color: #AED6F1; }
+    #v-patch:checked ~ header label[for="v-patch"],
+    #v-meta:checked ~ header label[for="v-meta"] {
+      background: linear-gradient(135deg, #0AC8B9, #057A70);
+      color: #041014; border-color: #72F7ED;
+    }
+    #v-patch:checked ~ header .personal-filter-only,
+    #v-meta:checked ~ header .personal-filter-only { display: none; }
+
+    .patch-notes-panel, .meta-shift-panel { display: none; }
+    #v-patch:checked ~ main .master-ban-banner,
+    #v-patch:checked ~ main .champ-card,
+    #v-patch:checked ~ main .dict-card,
+    #v-patch:checked ~ main .meta-shift-panel { display: none; }
+    #v-meta:checked ~ main .master-ban-banner,
+    #v-meta:checked ~ main .champ-card,
+    #v-meta:checked ~ main .dict-card,
+    #v-meta:checked ~ main .patch-notes-panel { display: none; }
+    #v-patch:checked ~ main .patch-notes-panel,
+    #v-meta:checked ~ main .meta-shift-panel { display: flex; flex-direction: column; gap: 10px; }
+
+    .global-panel-card {
+      background: var(--bg-panel); border: 1px solid var(--border-gold); border-radius: 11px;
+      padding: 11px 12px; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.48);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .global-panel-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      border-bottom: 1px solid rgba(200, 170, 110, 0.2); padding-bottom: 8px;
+    }
+    .global-panel-title { font-size: 1rem; font-weight: 800; color: var(--gold-bright); }
+    .patch-search-box {
+      width: 100%; background: #0B1528; color: var(--text-main);
+      border: 1px solid rgba(200, 170, 110, 0.35); border-radius: 7px;
+      padding: 8px 10px; font-size: 0.84rem; outline: none;
+    }
+    .patch-search-box:focus { border-color: var(--blue-hex); }
+    .patch-filter-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .pf-chip {
+      display: inline-block; background: #152238; color: var(--text-muted);
+      border: 1px solid rgba(200, 170, 110, 0.24); padding: 4px 9px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; user-select: none;
+    }
+    #pf-cat-all:checked ~ .patch-filter-bar label[for="pf-cat-all"],
+    #pf-cat-champ:checked ~ .patch-filter-bar label[for="pf-cat-champ"],
+    #pf-cat-item:checked ~ .patch-filter-bar label[for="pf-cat-item"] {
+      background: linear-gradient(135deg, #C8AA6E, #937341); color: #091428; border-color: var(--gold-bright);
+    }
+    #pf-dir-all:checked ~ .patch-filter-bar label[for="pf-dir-all"],
+    #pf-dir-buff:checked ~ .patch-filter-bar label[for="pf-dir-buff"],
+    #pf-dir-nerf:checked ~ .patch-filter-bar label[for="pf-dir-nerf"],
+    #pf-dir-adj:checked ~ .patch-filter-bar label[for="pf-dir-adj"] {
+      background: linear-gradient(135deg, #0AC8B9, #057A70); color: #041014; border-color: #72F7ED;
+    }
+    #pf-cat-champ:checked ~ .patch-list .patch-entry-card:not(.pec-champ) { display: none; }
+    #pf-cat-item:checked ~ .patch-list .patch-entry-card:not(.pec-item) { display: none; }
+    #pf-dir-buff:checked ~ .patch-list .patch-entry-card:not(.dir-buff) { display: none; }
+    #pf-dir-nerf:checked ~ .patch-list .patch-entry-card:not(.dir-nerf) { display: none; }
+    #pf-dir-adj:checked ~ .patch-list .patch-entry-card:not(.dir-adjustment) { display: none; }
+    .patch-entry-card.search-hidden { display: none !important; }
+
+    .patch-list { display: flex; flex-direction: column; gap: 8px; }
+    .patch-entry-card {
+      background: rgba(9, 20, 40, 0.72); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--gold); border-radius: 8px; padding: 8px 10px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .patch-entry-card.dir-buff { border-left-color: var(--green-good); }
+    .patch-entry-card.dir-nerf { border-left-color: var(--red-nuke); }
+    .patch-entry-card.dir-adjustment { border-left-color: var(--orange-warn); }
+    .pec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .pec-title { font-size: 0.9rem; font-weight: 800; color: var(--gold-bright); }
+    .pec-badges { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .dir-badge { font-size: 0.67rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+    .dir-badge-buff { background: rgba(46, 204, 113, 0.18); color: #58D68D; border: 1px solid rgba(46, 204, 113, 0.45); }
+    .dir-badge-nerf { background: rgba(255, 78, 80, 0.18); color: #FF7678; border: 1px solid rgba(255, 78, 80, 0.45); }
+    .dir-badge-adjustment { background: rgba(243, 156, 18, 0.18); color: #F5B041; border: 1px solid rgba(243, 156, 18, 0.45); }
+    .pool-badge { background: rgba(200, 170, 110, 0.2); color: var(--gold-bright); border: 1px solid var(--border-gold); font-size: 0.66rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+    .pec-lines { display: flex; flex-direction: column; gap: 3px; font-size: 0.79rem; line-height: 1.38; color: var(--text-main); }
+    .pec-lines strong { color: var(--gold-bright); }
+    .pec-val-old { color: #FF9495; }
+    .pec-val-new { color: #58D68D; font-weight: 700; }
+
+    .meta-select {
+      background: #0B1528; color: var(--gold-bright); border: 1px solid var(--border-gold);
+      border-radius: 7px; padding: 6px 10px; font-size: 0.82rem; font-weight: 700; outline: none;
+    }
+    .meta-trend-box {
+      background: rgba(10, 200, 185, 0.1); border-left: 3px solid var(--blue-hex);
+      border-radius: 6px; padding: 8px 10px; font-size: 0.81rem; line-height: 1.42;
+    }
+    .meta-role-grid, .meta-wl-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .meta-role-card {
+      background: rgba(9, 20, 40, 0.72); border: 1px solid rgba(200, 170, 110, 0.22);
+      border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.38;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .meta-role-name { font-size: 0.83rem; font-weight: 800; color: var(--blue-hex); }
+    .meta-wl-box {
+      background: rgba(9, 20, 40, 0.72); border-left: 3px solid var(--green-good);
+      border-radius: 7px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.4;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .meta-wl-box.is-loser { border-left-color: var(--red-nuke); }
+    .meta-patch-view[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -442,6 +551,10 @@
   <input type="radio" name="scen" id="s-crisis" class="state-ctrl" />
   <input type="radio" name="scen" id="s-flex" class="state-ctrl" />
 
+  <!-- Genel Yama & Meta Sekme Seçicileri -->
+  <input type="radio" name="view" id="v-patch" class="global-ctrl" />
+  <input type="radio" name="view" id="v-meta" class="global-ctrl" />
+
   <header>
     <div class="top-bar">
       <div class="app-title">
@@ -450,7 +563,7 @@
       </div>
     </div>
 
-    <div class="filter-row">
+    <div class="filter-row personal-filter-only">
       <label for="f-all" class="chip">Tümü (13)</label>
       <label for="f-top" class="chip">Üst</label>
       <label for="f-jg" class="chip">Orman</label>
@@ -462,7 +575,7 @@
       <label for="f-counter" class="chip">🔴 Son Sıra (4)</label>
     </div>
 
-    <div class="filter-row">
+    <div class="filter-row personal-filter-only">
       <label for="f-c1" class="chip">Mundo</label>
       <label for="f-c2" class="chip">Morde</label>
       <label for="f-c3" class="chip">Nasus</label>
@@ -480,6 +593,8 @@
 
     <div class="filter-row">
       <label for="v-compact" class="chip">📱 Kompakt Sekmeli</label>
+      <label for="v-patch" class="chip global-tab-chip">📜 Genel Yama Notları</label>
+      <label for="v-meta" class="chip global-tab-chip">📊 Meta Değişimi</label>
       <label for="v-select" class="chip">🛡️ Seçim &amp; 6 Eşya</label>
       <label for="v-runes" class="chip">🔮 Rün, Büyü &amp; Küçük Parçalar</label>
       <label for="v-vamp" class="chip">🩸 Anti-Vampir (Vlad/WW/Aatrox)</label>
@@ -491,7 +606,7 @@
       <label for="v-win" class="chip">🏆 Win &amp; Kelle Ödülü</label>
     </div>
 
-    <div class="filter-row">
+    <div class="filter-row personal-filter-only">
       <label for="s-all" class="chip">Tüm Senaryolar (Rün + 6 Eşya)</label>
       <label for="s-std" class="chip">⚖️ Standart</label>
       <label for="s-nuke" class="chip">💥 Nükleer</label>
@@ -2246,7 +2361,250 @@
         </div>
       </div>
     </article>
+
+    <section class="patch-notes-panel" aria-label="Genel Yama Notları">
+      <input type="radio" name="pf-cat" id="pf-cat-all" class="global-ctrl" checked />
+      <input type="radio" name="pf-cat" id="pf-cat-champ" class="global-ctrl" />
+      <input type="radio" name="pf-cat" id="pf-cat-item" class="global-ctrl" />
+      <input type="radio" name="pf-dir" id="pf-dir-all" class="global-ctrl" checked />
+      <input type="radio" name="pf-dir" id="pf-dir-buff" class="global-ctrl" />
+      <input type="radio" name="pf-dir" id="pf-dir-nerf" class="global-ctrl" />
+      <input type="radio" name="pf-dir" id="pf-dir-adj" class="global-ctrl" />
+      <div class="global-panel-card">
+        <div class="global-panel-head">
+          <h2 class="global-panel-title">📜 Genel Yama Notları (26.23 • 16.22.1 &rarr; 16.23.1)</h2>
+          <span id="patch-match-count" class="pool-badge">5 kayıt gösteriliyor</span>
+        </div>
+        <input type="search" id="patch-search-input" class="patch-search-box" placeholder="Şampiyon, eşya veya yetenek ara (ör. Mundo, Kanzırhı, Q)..." aria-label="Yama notlarında ara" />
+        <div class="patch-filter-bar">
+          <label for="pf-cat-all" class="pf-chip">Tümü</label>
+          <label for="pf-cat-champ" class="pf-chip">Şampiyonlar (5)</label>
+          <label for="pf-cat-item" class="pf-chip">Eşyalar (0)</label>
+          <label for="pf-dir-all" class="pf-chip">Tüm Yönler</label>
+          <label for="pf-dir-buff" class="pf-chip">🟢 Buff (2)</label>
+          <label for="pf-dir-nerf" class="pf-chip">🔴 Nerf (1)</label>
+          <label for="pf-dir-adj" class="pf-chip">🟡 Düzenleme (2)</label>
+        </div>
+      </div>
+      <div class="patch-list">
+        <div class="patch-entry-card pec-champ dir-buff" data-search="azir azir mage marksman">
+          <div class="pec-head">
+            <span class="pec-title">⚔️ Azir</span>
+            <div class="pec-badges"><span class="pool-badge">Şampiyon</span><span class="dir-badge dir-badge-buff">🟢 Buff</span></div>
+          </div>
+          <div class="pec-lines">
+            <div><strong>Saldırı Menzili:</strong> <span class="pec-val-old">525</span> &rarr; <span class="pec-val-new">550</span></div>
+          </div>
+        </div>
+        <div class="patch-entry-card pec-champ dir-adjustment" data-search="k&#x27;sante ksante tank fighter yolaçan">
+          <div class="pec-head">
+            <span class="pec-title">⚔️ K&#x27;Sante</span>
+            <div class="pec-badges"><span class="pool-badge">Şampiyon</span><span class="dir-badge dir-badge-adjustment">🟡 Düzenleme</span></div>
+          </div>
+          <div class="pec-lines">
+            <div><strong>W — Yolaçan:</strong> Bedel: <span class="pec-val-old">45/50/55/60/65</span> &rarr; <span class="pec-val-new">45</span></div>
+          </div>
+        </div>
+        <div class="patch-entry-card pec-champ dir-adjustment" data-search="quinn quinn marksman assassin kör eden saldırı keskin duyular">
+          <div class="pec-head">
+            <span class="pec-title">⚔️ Quinn</span>
+            <div class="pec-badges"><span class="pool-badge">Şampiyon</span><span class="dir-badge dir-badge-adjustment">🟡 Düzenleme</span></div>
+          </div>
+          <div class="pec-lines">
+            <div><strong>Q — Kör Eden Saldırı:</strong> Yetenek açıklaması güncellendi.</div>
+            <div><strong>W — Keskin Duyular:</strong> Yetenek açıklaması güncellendi.</div>
+          </div>
+        </div>
+        <div class="patch-entry-card pec-champ dir-nerf" data-search="syndra syndra mage zayıflara acıma">
+          <div class="pec-head">
+            <span class="pec-title">⚔️ Syndra</span>
+            <div class="pec-badges"><span class="pool-badge">Şampiyon</span><span class="dir-badge dir-badge-nerf">🔴 Nerf</span></div>
+          </div>
+          <div class="pec-lines">
+            <div><strong>E — Zayıflara Acıma:</strong> BS: <span class="pec-val-old">15</span> &rarr; <span class="pec-val-new">17/16.5/16/15.5/15</span> | Bedel: <span class="pec-val-old">50</span> &rarr; <span class="pec-val-new">60</span></div>
+          </div>
+        </div>
+        <div class="patch-entry-card pec-champ dir-buff" data-search="vel&#x27;koz velkoz mage support yaşam formu parçalama şuası">
+          <div class="pec-head">
+            <span class="pec-title">⚔️ Vel&#x27;Koz</span>
+            <div class="pec-badges"><span class="pool-badge">Şampiyon</span><span class="dir-badge dir-badge-buff">🟢 Buff</span></div>
+          </div>
+          <div class="pec-lines">
+            <div><strong>R — Yaşam Formu Parçalama Şuası:</strong> e1: <span class="pec-val-old">450/700/925</span> &rarr; <span class="pec-val-new">450/700/950</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="meta-shift-panel" aria-label="Meta Değişimi">
+      <div class="global-panel-card">
+        <div class="global-panel-head">
+          <h2 class="global-panel-title">📊 Meta Değişimi ve Yama Arşivi (Son 10 Yama)</h2>
+          <select id="meta-patch-select" class="meta-select" aria-label="Yama seçin">
+          <option value="26.23" selected>26.23 Yaması (16.23.1)</option>
+          <option value="26.22">26.22 Yaması (16.22.1)</option>
+          </select>
+        </div>
+      </div>
+      <div class="meta-patch-view global-panel-card" data-patch="26.23">
+        <div class="global-panel-head">
+          <div class="global-panel-title">🔥 26.23 Yaması Orta Koridorda Azir ve Vel&#x27;Koz&#x27;u Güçlendirirken Syndra&#x27;nın Erken Kontrolünü Kısıtlıyor</div>
+          <div class="pec-badges"><span class="pool-badge">2026-11-27</span><span class="dir-badge dir-badge-buff">Buff: 2</span><span class="dir-badge dir-badge-nerf">Nerf: 1</span><span class="pool-badge">Eşya: 0</span></div>
+        </div>
+        <div class="pec-lines">26.23 yaması yalnızca beş şampiyonda yapılan hedefli düzenlemelerle küçük ölçekli bir dengeleme adımı sunuyor. Eşya havuzunda hiçbir değişikliğin olmadığı bu yamada Azir&#x27;in saldırı menzili ve Vel&#x27;Koz&#x27;un geç oyun ulti hasarı artırılırken Syndra&#x27;nın E yeteneği zayıflatıldı. K&#x27;Sante&#x27;nin W mana bedelinin sabitlenmesi ise üst koridordaki kaynak yönetimini rahatlattı.</div>
+        <div class="meta-trend-box"><strong>🔄 Ardışık Yama Eğilimi:</strong> 26.22 yamasında erken oyun taban değerlerinin törpülenip orta ve geç oyun ölçeklenmesinin öne çıkarılmasının ardından 26.23 yaması da benzer bir çizgiyi sürdürüyor. Syndra&#x27;nın erken seviyelerdeki E bekleme süresi ve mana bedeli artırılırken Vel&#x27;Koz&#x27;un son seviye ulti hasarının ve Azir&#x27;in saldırı menzilinin yükseltilmesi geç oyun odaklı büyücüleri desteklemeye devam ediyor.</div>
+        <div class="meta-role-grid">
+          <div class="meta-role-card">
+            <div class="meta-role-name">Üst</div>
+            <div><strong>📈 Güçlenen:</strong> Dayanıklı Tank ve Dövüşçüler (K&#x27;Sante)</div>
+            <div><strong>📉 Zayıflayan:</strong> Belirgin düşüş yok</div>
+            <div>K&#x27;Sante&#x27;nin W yeteneğinin mana bedelinin 45/50/55/60/65 yerine tüm seviyelerde 45&#x27;e düşürülmesi uzun takaslarda ve yetenek seviyesi arttıkça mana yönetimini kolaylaştırıyor. Quinn&#x27;in Q ve W yeteneklerindeki değişiklikler ise yalnızca açıklama güncellemesiyle sınırlı kalıyor.</div>
+          </div>
+          <div class="meta-role-card">
+            <div class="meta-role-name">Orman</div>
+            <div><strong>📈 Güçlenen:</strong> Belirgin artış yok</div>
+            <div><strong>📉 Zayıflayan:</strong> Belirgin düşüş yok</div>
+            <div>26.23 yamasında doğrudan orman rolüne yönelik herhangi bir şampiyon veya eşya değişikliği yapılmadığı için orman metası 26.22 yamasındaki dengesini koruyor.</div>
+          </div>
+          <div class="meta-role-card">
+            <div class="meta-role-name">Orta</div>
+            <div><strong>📈 Güçlenen:</strong> Menzilli ve Ölçeklenen Büyücüler (Azir, Vel&#x27;Koz)</div>
+            <div><strong>📉 Zayıflayan:</strong> Erken E Kontrolüne Dayalı Büyücüler (Syndra)</div>
+            <div>Yamanın ana odağı olan orta koridorda Azir&#x27;in saldırı menzili 525&#x27;ten 550&#x27;ye çıkarken Vel&#x27;Koz&#x27;un R yeteneğinin son seviye hasarı 925&#x27;ten 950&#x27;ye yükseltildi. Buna karşılık Syndra&#x27;nın E bekleme süresinin erken seviyelerde 15&#x27;ten 17 saniyeye uzaması ve mana bedelinin 50&#x27;den 60&#x27;a çıkması erken koridor güvenliğini düşürüyor.</div>
+          </div>
+          <div class="meta-role-card">
+            <div class="meta-role-name">Alt</div>
+            <div><strong>📈 Güçlenen:</strong> Belirgin artış yok</div>
+            <div><strong>📉 Zayıflayan:</strong> Belirgin düşüş yok</div>
+            <div>Alt koridor nişancıları veya eşyaları için doğrudan bir değişiklik bulunmadığından alt koridordaki mevcut güç dengesi değişmeden devam ediyor.</div>
+          </div>
+          <div class="meta-role-card">
+            <div class="meta-role-name">Destek</div>
+            <div><strong>📈 Güçlenen:</strong> Hasar Odaklı Büyücü Destekler (Vel&#x27;Koz)</div>
+            <div><strong>📉 Zayıflayan:</strong> Belirgin düşüş yok</div>
+            <div>Destek rolünde öne çıkan tek değişiklik Vel&#x27;Koz&#x27;un 3. seviye ulti hasarının 925&#x27;ten 950&#x27;ye çıkarılması oldu; bu durum geç oyun takım savaşlarında Vel&#x27;Koz destek tercihine küçük bir katkı sağlıyor.</div>
+          </div>
+        </div>
+        <div class="meta-wl-grid">
+          <div class="meta-wl-box">
+            <div class="section-title title-gold">🏆 Öne Çıkan Kazananlar</div>
+            <div><strong>• Azir</strong> (Şampiyon): Saldırı menzilinin 525&#x27;ten 550&#x27;ye çıkarılması koridor dürtme gücünü ve takım savaşlarındaki konumlanma güvenliğini doğrudan artırdı.</div>
+            <div><strong>• K&#x27;Sante</strong> (Şampiyon): W yeteneğinin mana bedelinin 45/50/55/60/65 yerine 45 olarak sabitlenmesi koridor ve orta oyun kaynak yönetimini rahatlattı.</div>
+            <div><strong>• Vel&#x27;Koz</strong> (Şampiyon): R yeteneğinin 3. seviyedeki hasarının 925&#x27;ten 950&#x27;ye yükseltilmesi geç oyun takım savaşlarındaki bitiriciliğini artırdı.</div>
+          </div>
+          <div class="meta-wl-box is-loser">
+            <div class="section-title title-vamp">📉 Öne Çıkan Kaybedenler</div>
+            <div><strong>• Syndra</strong> (Şampiyon): E yeteneğinin bekleme süresinin 15 saniyeden 17/16.5/16/15.5/15 saniyeye çıkarılması ve mana bedelinin 50&#x27;den 60&#x27;a yükselmesi erken oyun baskısını azalttı.</div>
+            <div><strong>• Quinn</strong> (Şampiyon): Q ve W yeteneklerinde yalnızca açıklama güncellemeleri alması nedeniyle rakiplerinin güçlendiği bu yamada doğrudan sayısal bir kazanım elde edemedi.</div>
+            <div><strong>• Kısa Menzilli Orta Koridor Eşleşmeleri</strong> (Arketip): Azir&#x27;in saldırı menzilinin 525&#x27;ten 550&#x27;ye yükseltilmesi nedeniyle erken koridor aşamasında daha yüksek menzil dezavantajıyla karşılaşıyorlar.</div>
+          </div>
+        </div>
+        <div class="section-title title-purple">🎒 Sistem &amp; Eşya Sınıfı Özeti</div>
+        <div class="patch-list">
+          <div class="patch-entry-card dir-adjustment"><div class="pec-head"><span class="pec-title">Büyücü</span><span class="dir-badge dir-badge-adjustment">🟡 Düzenleme</span></div><div class="pec-lines">26.23 yamasında hiçbir eşya değiştirilmediği için büyücü eşya dizilimleri 26.22 yamasındaki mevcut dengesini koruyor.</div></div>
+          <div class="patch-entry-card dir-adjustment"><div class="pec-head"><span class="pec-title">Tank ve Dövüşçü</span><span class="dir-badge dir-badge-adjustment">🟡 Düzenleme</span></div><div class="pec-lines">Eşya havuzuna dokunulmaması nedeniyle tank ve dövüşçü eşya sınıflarında doğrudan bir güç kayması yaşanmadı.</div></div>
+          <div class="patch-entry-card dir-adjustment"><div class="pec-head"><span class="pec-title">Nişancı ve Destek</span><span class="dir-badge dir-badge-adjustment">🟡 Düzenleme</span></div><div class="pec-lines">Bu yamada eşya istatistiklerinde değişiklik yapılmadığından nişancı ve destek eşyaları önceki yamadaki yapısını sürdürüyor.</div></div>
+        </div>
+      </div>
+      <div class="meta-patch-view global-panel-card" data-patch="26.22" hidden>
+        <div class="global-panel-head">
+          <div class="global-panel-title">🔥 26.22 Yamasında Büyücü ve Dövüşçü Ölçeklenmeleri Öne Çıkarken Erken Oyun Başlangıçları Hafifçe Törpülendi</div>
+          <div class="pec-badges"><span class="pool-badge">2026-11-27</span><span class="dir-badge dir-badge-buff">Buff: 3</span><span class="dir-badge dir-badge-nerf">Nerf: 1</span><span class="pool-badge">Eşya: 2</span></div>
+        </div>
+        <div class="pec-lines">26.22 yaması sınırlı sayıda şampiyon ve eşya değişikliğiyle metayı keskin biçimde değiştirmek yerine ince ayarlara odaklanıyor. Kayle, Viktor ve Zaahen gibi şampiyonlar yetenek bekleme süresi veya seviye başı dayanıklılık artışlarıyla güçlenirken, Mel erken safhadan orta ve geç oyuna kaydırıldı. Eşya tarafında ise Doran&#x27;ın Yayı erken nişancı baskısını hafifçe azaltırken Savaş Beyinin Kanzırhı yüksek can odaklı dövüşçüler için yeniden düzenlendi.</div>
+        <div class="meta-trend-box"><strong>🔄 Ardışık Yama Eğilimi:</strong> Önceki yamalara dair veri bulunmadığından bu yama mevcut dengenin üzerine tekil bir ayarlama adımı olarak öne çıkıyor. Genel yönelim, erken koridor aşamasındaki ham taban değerleri hafifçe kısıp orta ve geç oyun ölçeklenmesini ödüllendirmeye doğru ilerliyor.</div>
+        <div class="meta-role-grid">
+          <div class="meta-role-card">
+            <div class="meta-role-name">Üst</div>
+            <div><strong>📈 Güçlenen:</strong> Ölçeklenen Taşıyıcılar, Can Odaklı Dövüşçüler</div>
+            <div><strong>📉 Zayıflayan:</strong> Düşük Hareketli Rakipler</div>
+            <div>Kayle&#x27;ın Q ve R bekleme sürelerindeki düşüş erken koridor güvenliğini ve ulti erişilebilirliğini artırıyor. Zaahen&#x27;in Q bekleme süresinin kısalması ve Savaş Beyinin Kanzırhı&#x27;nın taban saldırı gücünün 30&#x27;dan 40&#x27;a çıkması dövüşçülerin uzun takas gücünü destekliyor.</div>
+          </div>
+          <div class="meta-role-card">
+            <div class="meta-role-name">Orman</div>
+            <div><strong>📈 Güçlenen:</strong> Erken Tempo Dövüşçüleri</div>
+            <div><strong>📉 Zayıflayan:</strong> Değişiklik Almayan Ormancılar</div>
+            <div>Orman havuzunu doğrudan hedefleyen büyük bir eşya değişikliği bulunmasa da Zaahen&#x27;in Q bekleme süresinin 10/9/8/7/6 saniyeden 8/7.5/7/6.5/6 saniyeye inmesi temizleme hızını ve erken çatışma temposunu yükseltiyor.</div>
+          </div>
+          <div class="meta-role-card">
+            <div class="meta-role-name">Orta</div>
+            <div><strong>📈 Güçlenen:</strong> Ölçeklenen Büyücüler</div>
+            <div><strong>📉 Zayıflayan:</strong> Erken Koridor Baskısı Kuran Büyücüler</div>
+            <div>Viktor seviye başı can artışıyla orta ve geç oyunda daha dayanıklı hale gelirken, Kayle&#x27;ın bekleme süresi indirimleri orta koridorda da esneklik sağlıyor. Mel ise taban can, mana ve saldırı gücü düşüşlerine karşılık seviye başı değerler ve Q ile E mana bedeli indirimleriyle geç oyuna yöneliyor.</div>
+          </div>
+          <div class="meta-role-card">
+            <div class="meta-role-name">Alt</div>
+            <div><strong>📈 Güçlenen:</strong> Yetenek Odaklı Nişancılar</div>
+            <div><strong>📉 Zayıflayan:</strong> Saldırı Hızı Başlangıçlı Nişancılar</div>
+            <div>Alt koridorda doğrudan şampiyon değişikliği yer almasa da Doran&#x27;ın Yayı&#x27;nın saldırı gücünün 8&#x27;den 7&#x27;ye düşürülmesi saldırı hızı odaklı başlangıç yapan nişancıların erken koridor takas gücünü bir miktar azaltıyor.</div>
+          </div>
+          <div class="meta-role-card">
+            <div class="meta-role-name">Destek</div>
+            <div><strong>📈 Güçlenen:</strong> Büyücü Destekler</div>
+            <div><strong>📉 Zayıflayan:</strong> Tank ve Yakalama Odaklı Destekler</div>
+            <div>Thresh&#x27;in taban saldırı gücünün 56&#x27;dan 54&#x27;e düşmesi ve R yeteneğindeki e1 değerinin 250/400/550&#x27;den 0&#x27;a çekilmesi erken dürtme ve ulti etkisini zayıflatıyor. Buna karşılık Mel&#x27;in W menzilinin 250&#x27;den 400&#x27;e çıkması ve Q ile E mana bedellerinin düşmesi destek rolündeki büyücü tercihlerini destekleyebilir.</div>
+          </div>
+        </div>
+        <div class="meta-wl-grid">
+          <div class="meta-wl-box">
+            <div class="section-title title-gold">🏆 Öne Çıkan Kazananlar</div>
+            <div><strong>• Kayle</strong> (Şampiyon): Q bekleme süresinin erken seviyelerde 12/11/10/9/8&#x27;den 10/9.5/9/8.5/8&#x27;e ve R bekleme süresinin 160/120/80&#x27;den 140/110/80&#x27;e düşürülmesi koridor güvenliğini artırıyor.</div>
+            <div><strong>• Zaahen</strong> (Şampiyon): Q bekleme süresinin 10/9/8/7/6 saniyeden 8/7.5/7/6.5/6 saniyeye indirilmesi erken ve orta oyun takas sıklığını yükseltiyor.</div>
+            <div><strong>• Viktor</strong> (Şampiyon): Seviye başı can değerinin 100&#x27;den 105&#x27;e çıkarılması orta ve geç oyun takım savaşlarında hayatta kalma süresini uzatıyor.</div>
+            <div><strong>• Savaş Beyinin Kanzırhı</strong> (Eşya): Taban saldırı gücünün 30&#x27;dan 40&#x27;a yükselmesi ve Tiranlık ile Öç pasiflerinin düzenlenmesi yüksek can kasan dövüşçüler için daha güçlü bir profil sunuyor.</div>
+          </div>
+          <div class="meta-wl-box is-loser">
+            <div class="section-title title-vamp">📉 Öne Çıkan Kaybedenler</div>
+            <div><strong>• Thresh</strong> (Şampiyon): Taban saldırı gücünün 56&#x27;dan 54&#x27;e düşürülmesi ve R yeteneğindeki e1 değerinin 250/400/550&#x27;den 0&#x27;a indirilmesi koridor ve çatışma gücünü geriletiyor.</div>
+            <div><strong>• Doran&#x27;ın Yayı</strong> (Eşya): Saldırı gücünün 8&#x27;den 7&#x27;ye düşürülmesi bu başlangıç eşyasını tercih eden nişancıların ilk seviyelerdeki hasarını azaltıyor.</div>
+            <div><strong>• Mel (Erken Oyun Kurulumu vb. Safha Gücü Yerine Taban Nitelikleri): Mel</strong> (Şampiyon): Taban canın 630&#x27;dan 590&#x27;a, taban mananın 480&#x27;den 455&#x27;e, taban saldırı gücünün 54&#x27;ten 52&#x27;ye düşmesi ve W erken mana bedelinin 80&#x27;den 100&#x27;e çıkması erken koridor dayanıklılığını azaltıyor.</div>
+          </div>
+        </div>
+        <div class="section-title title-purple">🎒 Sistem &amp; Eşya Sınıfı Özeti</div>
+        <div class="patch-list">
+          <div class="patch-entry-card dir-nerf"><div class="pec-head"><span class="pec-title">Nişancı</span><span class="dir-badge dir-badge-nerf">🔴 Nerf</span></div><div class="pec-lines">Doran&#x27;ın Yayı&#x27;nın saldırı gücünün 8&#x27;den 7&#x27;ye çekilmesiyle saldırı hızı ve mutlak sömürü odaklı başlangıçlarda erken oyun hasarı hafifçe kısıtlandı.</div></div>
+          <div class="patch-entry-card dir-adjustment"><div class="pec-head"><span class="pec-title">Dövüşçü</span><span class="dir-badge dir-badge-adjustment">🟡 Düzenleme</span></div><div class="pec-lines">Savaş Beyinin Kanzırhı taban saldırı gücü 30&#x27;dan 40&#x27;a çıkarılırken ilave cana ve eksik can yüzdesine bağlı saldırı gücü sağlayan Tiranlık ve Öç pasifleriyle yeniden dengelendi.</div></div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer style="max-width:900px; margin:12px auto 0; padding:10px 12px 4px; border-top:1px solid rgba(200,170,110,0.18); text-align:center; font-size:0.74rem; color:var(--text-muted);">⚔️ LoL Cep Rehberi v6.4 • 26.23 Yaması • 13 Şampiyonluk Saf HTML/CSS Çevrimdışı Cep Sürümü</footer>
+  <script id="local-ui-helper">
+    (function () {
+      function normTr(s) {
+        return (s || "").replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase();
+      }
+      var searchInput = document.getElementById("patch-search-input");
+      var matchCount = document.getElementById("patch-match-count");
+      var cards = document.querySelectorAll(".patch-entry-card");
+      function updatePatchFilter() {
+        var q = normTr(searchInput ? searchInput.value.trim() : "");
+        var visible = 0;
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var hay = card.getAttribute("data-search") || "";
+          var match = !q || hay.indexOf(q) !== -1;
+          card.classList.toggle("search-hidden", !match);
+          if (match && window.getComputedStyle(card).display !== "none") visible++;
+        }
+        if (matchCount) matchCount.textContent = visible + " kayıt gösteriliyor";
+      }
+      if (searchInput) searchInput.addEventListener("input", updatePatchFilter);
+      var pfInputs = document.querySelectorAll('input[name="pf-cat"], input[name="pf-dir"]');
+      for (var j = 0; j < pfInputs.length; j++) {
+        pfInputs[j].addEventListener("change", function () { setTimeout(updatePatchFilter, 0); });
+      }
+      var metaSelect = document.getElementById("meta-patch-select");
+      var metaViews = document.querySelectorAll(".meta-patch-view");
+      if (metaSelect) {
+        metaSelect.addEventListener("change", function () {
+          var target = metaSelect.value;
+          for (var k = 0; k < metaViews.length; k++) {
+            metaViews[k].hidden = metaViews[k].getAttribute("data-patch") !== target;
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

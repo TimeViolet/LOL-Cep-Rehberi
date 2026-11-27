@@ -46,7 +46,7 @@
       min-height: 100vh;
       padding-bottom: 36px;
     }
-    .state-ctrl, .ct-ctrl { display: none; }
+    .state-ctrl, .ct-ctrl, .global-ctrl { display: none; }
     header {
       position: sticky; top: 0; z-index: 100;
       background: rgba(9, 20, 40, 0.98);
@@ -393,7 +393,116 @@
     @media (min-width: 640px) {
       .early-grid { grid-template-columns: 1fr 1fr; }
       .master-ban-grid { grid-template-columns: 1fr 1fr; }
+      .meta-role-grid { grid-template-columns: 1fr 1fr; }
+      .meta-wl-grid { grid-template-columns: 1fr 1fr; }
     }
+
+    /* Genel Yama Notları & Meta Değişimi Sekmeleri */
+    .global-tab-chip { border-color: rgba(10, 200, 185, 0.45); color: #AED6F1; }
+    #v-patch:checked ~ header label[for="v-patch"],
+    #v-meta:checked ~ header label[for="v-meta"] {
+      background: linear-gradient(135deg, #0AC8B9, #057A70);
+      color: #041014; border-color: #72F7ED;
+    }
+    #v-patch:checked ~ header .personal-filter-only,
+    #v-meta:checked ~ header .personal-filter-only { display: none; }
+
+    .patch-notes-panel, .meta-shift-panel { display: none; }
+    #v-patch:checked ~ main .master-ban-banner,
+    #v-patch:checked ~ main .champ-card,
+    #v-patch:checked ~ main .dict-card,
+    #v-patch:checked ~ main .meta-shift-panel { display: none; }
+    #v-meta:checked ~ main .master-ban-banner,
+    #v-meta:checked ~ main .champ-card,
+    #v-meta:checked ~ main .dict-card,
+    #v-meta:checked ~ main .patch-notes-panel { display: none; }
+    #v-patch:checked ~ main .patch-notes-panel,
+    #v-meta:checked ~ main .meta-shift-panel { display: flex; flex-direction: column; gap: 10px; }
+
+    .global-panel-card {
+      background: var(--bg-panel); border: 1px solid var(--border-gold); border-radius: 11px;
+      padding: 11px 12px; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.48);
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .global-panel-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      border-bottom: 1px solid rgba(200, 170, 110, 0.2); padding-bottom: 8px;
+    }
+    .global-panel-title { font-size: 1rem; font-weight: 800; color: var(--gold-bright); }
+    .patch-search-box {
+      width: 100%; background: #0B1528; color: var(--text-main);
+      border: 1px solid rgba(200, 170, 110, 0.35); border-radius: 7px;
+      padding: 8px 10px; font-size: 0.84rem; outline: none;
+    }
+    .patch-search-box:focus { border-color: var(--blue-hex); }
+    .patch-filter-bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .pf-chip {
+      display: inline-block; background: #152238; color: var(--text-muted);
+      border: 1px solid rgba(200, 170, 110, 0.24); padding: 4px 9px; border-radius: 6px;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; user-select: none;
+    }
+    #pf-cat-all:checked ~ .patch-filter-bar label[for="pf-cat-all"],
+    #pf-cat-champ:checked ~ .patch-filter-bar label[for="pf-cat-champ"],
+    #pf-cat-item:checked ~ .patch-filter-bar label[for="pf-cat-item"] {
+      background: linear-gradient(135deg, #C8AA6E, #937341); color: #091428; border-color: var(--gold-bright);
+    }
+    #pf-dir-all:checked ~ .patch-filter-bar label[for="pf-dir-all"],
+    #pf-dir-buff:checked ~ .patch-filter-bar label[for="pf-dir-buff"],
+    #pf-dir-nerf:checked ~ .patch-filter-bar label[for="pf-dir-nerf"],
+    #pf-dir-adj:checked ~ .patch-filter-bar label[for="pf-dir-adj"] {
+      background: linear-gradient(135deg, #0AC8B9, #057A70); color: #041014; border-color: #72F7ED;
+    }
+    #pf-cat-champ:checked ~ .patch-list .patch-entry-card:not(.pec-champ) { display: none; }
+    #pf-cat-item:checked ~ .patch-list .patch-entry-card:not(.pec-item) { display: none; }
+    #pf-dir-buff:checked ~ .patch-list .patch-entry-card:not(.dir-buff) { display: none; }
+    #pf-dir-nerf:checked ~ .patch-list .patch-entry-card:not(.dir-nerf) { display: none; }
+    #pf-dir-adj:checked ~ .patch-list .patch-entry-card:not(.dir-adjustment) { display: none; }
+    .patch-entry-card.search-hidden { display: none !important; }
+
+    .patch-list { display: flex; flex-direction: column; gap: 8px; }
+    .patch-entry-card {
+      background: rgba(9, 20, 40, 0.72); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--gold); border-radius: 8px; padding: 8px 10px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .patch-entry-card.dir-buff { border-left-color: var(--green-good); }
+    .patch-entry-card.dir-nerf { border-left-color: var(--red-nuke); }
+    .patch-entry-card.dir-adjustment { border-left-color: var(--orange-warn); }
+    .pec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .pec-title { font-size: 0.9rem; font-weight: 800; color: var(--gold-bright); }
+    .pec-badges { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .dir-badge { font-size: 0.67rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+    .dir-badge-buff { background: rgba(46, 204, 113, 0.18); color: #58D68D; border: 1px solid rgba(46, 204, 113, 0.45); }
+    .dir-badge-nerf { background: rgba(255, 78, 80, 0.18); color: #FF7678; border: 1px solid rgba(255, 78, 80, 0.45); }
+    .dir-badge-adjustment { background: rgba(243, 156, 18, 0.18); color: #F5B041; border: 1px solid rgba(243, 156, 18, 0.45); }
+    .pool-badge { background: rgba(200, 170, 110, 0.2); color: var(--gold-bright); border: 1px solid var(--border-gold); font-size: 0.66rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+    .pec-lines { display: flex; flex-direction: column; gap: 3px; font-size: 0.79rem; line-height: 1.38; color: var(--text-main); }
+    .pec-lines strong { color: var(--gold-bright); }
+    .pec-val-old { color: #FF9495; }
+    .pec-val-new { color: #58D68D; font-weight: 700; }
+
+    .meta-select {
+      background: #0B1528; color: var(--gold-bright); border: 1px solid var(--border-gold);
+      border-radius: 7px; padding: 6px 10px; font-size: 0.82rem; font-weight: 700; outline: none;
+    }
+    .meta-trend-box {
+      background: rgba(10, 200, 185, 0.1); border-left: 3px solid var(--blue-hex);
+      border-radius: 6px; padding: 8px 10px; font-size: 0.81rem; line-height: 1.42;
+    }
+    .meta-role-grid, .meta-wl-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .meta-role-card {
+      background: rgba(9, 20, 40, 0.72); border: 1px solid rgba(200, 170, 110, 0.22);
+      border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.38;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .meta-role-name { font-size: 0.83rem; font-weight: 800; color: var(--blue-hex); }
+    .meta-wl-box {
+      background: rgba(9, 20, 40, 0.72); border-left: 3px solid var(--green-good);
+      border-radius: 7px; padding: 8px 10px; font-size: 0.8rem; line-height: 1.4;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .meta-wl-box.is-loser { border-left-color: var(--red-nuke); }
+    .meta-patch-view[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -442,6 +551,10 @@
   <input type="radio" name="scen" id="s-crisis" class="state-ctrl" />
   <input type="radio" name="scen" id="s-flex" class="state-ctrl" />
 
+  <!-- Genel Yama & Meta Sekme Seçicileri -->
+  <input type="radio" name="view" id="v-patch" class="global-ctrl" />
+  <input type="radio" name="view" id="v-meta" class="global-ctrl" />
+
   <header>
     <div class="top-bar">
       <div class="app-title">
@@ -450,7 +563,7 @@
       </div>
     </div>
 
-    <div class="filter-row">
+    <div class="filter-row personal-filter-only">
       <label for="f-all" class="chip">Tümü (13)</label>
       <label for="f-top" class="chip">Üst</label>
       <label for="f-jg" class="chip">Orman</label>
@@ -462,7 +575,7 @@
       <label for="f-counter" class="chip">🔴 Son Sıra (4)</label>
     </div>
 
-    <div class="filter-row">
+    <div class="filter-row personal-filter-only">
       <label for="f-c1" class="chip">Mundo</label>
       <label for="f-c2" class="chip">Morde</label>
       <label for="f-c3" class="chip">Nasus</label>
@@ -480,6 +593,8 @@
 
     <div class="filter-row">
       <label for="v-compact" class="chip">📱 Kompakt Sekmeli</label>
+      <label for="v-patch" class="chip global-tab-chip">📜 Genel Yama Notları</label>
+      <label for="v-meta" class="chip global-tab-chip">📊 Meta Değişimi</label>
       <label for="v-select" class="chip">🛡️ Seçim &amp; 6 Eşya</label>
       <label for="v-runes" class="chip">🔮 Rün, Büyü &amp; Küçük Parçalar</label>
       <label for="v-vamp" class="chip">🩸 Anti-Vampir (Vlad/WW/Aatrox)</label>
@@ -491,7 +606,7 @@
       <label for="v-win" class="chip">🏆 Win &amp; Kelle Ödülü</label>
     </div>
 
-    <div class="filter-row">
+    <div class="filter-row personal-filter-only">
       <label for="s-all" class="chip">Tüm Senaryolar (Rün + 6 Eşya)</label>
       <label for="s-std" class="chip">⚖️ Standart</label>
       <label for="s-nuke" class="chip">💥 Nükleer</label>
@@ -508,7 +623,48 @@
 {{CHAMPION_CARDS}}
 
 {{GLOSSARY_CARD}}
+
+{{GLOBAL_PATCH_NOTES_PANEL}}
+
+{{META_SHIFT_PANEL}}
   </main>
   <footer style="max-width:900px; margin:12px auto 0; padding:10px 12px 4px; border-top:1px solid rgba(200,170,110,0.18); text-align:center; font-size:0.74rem; color:var(--text-muted);">⚔️ LoL Cep Rehberi v6.4 • 26.23 Yaması • 13 Şampiyonluk Saf HTML/CSS Çevrimdışı Cep Sürümü</footer>
+  <script id="local-ui-helper">
+    (function () {
+      function normTr(s) {
+        return (s || "").replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase();
+      }
+      var searchInput = document.getElementById("patch-search-input");
+      var matchCount = document.getElementById("patch-match-count");
+      var cards = document.querySelectorAll(".patch-entry-card");
+      function updatePatchFilter() {
+        var q = normTr(searchInput ? searchInput.value.trim() : "");
+        var visible = 0;
+        for (var i = 0; i < cards.length; i++) {
+          var card = cards[i];
+          var hay = card.getAttribute("data-search") || "";
+          var match = !q || hay.indexOf(q) !== -1;
+          card.classList.toggle("search-hidden", !match);
+          if (match && window.getComputedStyle(card).display !== "none") visible++;
+        }
+        if (matchCount) matchCount.textContent = visible + " kayıt gösteriliyor";
+      }
+      if (searchInput) searchInput.addEventListener("input", updatePatchFilter);
+      var pfInputs = document.querySelectorAll('input[name="pf-cat"], input[name="pf-dir"]');
+      for (var j = 0; j < pfInputs.length; j++) {
+        pfInputs[j].addEventListener("change", function () { setTimeout(updatePatchFilter, 0); });
+      }
+      var metaSelect = document.getElementById("meta-patch-select");
+      var metaViews = document.querySelectorAll(".meta-patch-view");
+      if (metaSelect) {
+        metaSelect.addEventListener("change", function () {
+          var target = metaSelect.value;
+          for (var k = 0; k < metaViews.length; k++) {
+            metaViews[k].hidden = metaViews[k].getAttribute("data-patch") !== target;
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

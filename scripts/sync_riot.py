@@ -19,7 +19,7 @@ CACHE_DIR = ROOT / "data" / "riot_cache"
 ITEM_MAP_JSON = ROOT / "data" / "item_map.json"
 
 VERSIONS_URL = "https://ddragon.leagueoflegends.com/api/versions.json"
-CHAMP_URL_TMPL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/tr_TR/champion/{riot_id}.json"
+CHAMP_FULL_URL_TMPL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/tr_TR/championFull.json"
 ITEM_URL_TMPL = "https://ddragon.leagueoflegends.com/cdn/{version}/data/tr_TR/item.json"
 
 # Rehberde kullanılan doğal kısaltmalar -> Data Dragon tr_TR resmi eşya adları
@@ -324,20 +324,81 @@ def build_item_map(version: str, items_dict: dict[str, dict], champions_data: di
     }
 
 
-def sync_version(version: str, riot_ids: list[str], force: bool) -> dict:
+def slim_champion(ch: dict) -> dict:
+    """Önbellek boyutunu düşük tutmak için yalnızca yama farkında kullanılan alanları saklar."""
+    pas = ch.get("passive", {})
+    slim_spells = []
+    for sp in ch.get("spells", []):
+        slim_spells.append({
+            "id": sp.get("id", ""),
+            "name": sp.get("name", ""),
+            "description": sp.get("description", ""),
+            "tooltip": sp.get("tooltip", ""),
+            "cooldownBurn": sp.get("cooldownBurn", ""),
+            "costBurn": sp.get("costBurn", ""),
+            "rangeBurn": sp.get("rangeBurn", ""),
+            "effectBurn": sp.get("effectBurn", []),
+            "datavalues": sp.get("datavalues", {}),
+            "vars": sp.get("vars", []),
+        })
+    return {
+        "id": ch.get("id", ""),
+        "key": ch.get("key", ""),
+        "name": ch.get("name", ""),
+        "title": ch.get("title", ""),
+        "tags": ch.get("tags", []),
+        "partype": ch.get("partype", ""),
+        "stats": ch.get("stats", {}),
+        "passive": {
+            "name": pas.get("name", ""),
+            "description": pas.get("description", ""),
+        },
+        "spells": slim_spells,
+    }
+
+
+def slim_item(it: dict) -> dict:
+    """Önbellek boyutunu düşük tutmak için yalnızca yama ve eşya haritası alanlarını saklar."""
+    out = {
+        "name": it.get("name", ""),
+        "description": it.get("description", ""),
+        "plaintext": it.get("plaintext", ""),
+        "from": it.get("from", []),
+        "into": it.get("into", []),
+        "gold": it.get("gold", {}),
+        "tags": it.get("tags", []),
+        "maps": it.get("maps", {}),
+        "stats": it.get("stats", {}),
+    }
+    if "inStore" in it:
+        out["inStore"] = it["inStore"]
+    if it.get("requiredAlly"):
+        out["requiredAlly"] = it["requiredAlly"]
+    if it.get("requiredChampion"):
+        out["requiredChampion"] = it["requiredChampion"]
+    return out
+
+
+def version_sort_key(ver: str) -> list[tuple[int, int | str]]:
+    parts = re.split(r"[._-]", ver)
+    return [(0, int(p)) if p.isdigit() else (1, p) for p in parts]
+
+
+def sync_version(version: str, force: bool) -> dict:
     cache_path = CACHE_DIR / f"{version}.json"
     if cache_path.exists() and not force:
-        print(f"Önbellekten okundu: {cache_path.relative_to(ROOT)}")
-        return json.loads(cache_path.read_text(encoding="utf-8"))
+        existing = json.loads(cache_path.read_text(encoding="utf-8"))
+        if len(existing.get("champions", {})) >= 100:
+            print(f"Önbellekten okundu: {cache_path.relative_to(ROOT)}")
+            return existing
+        print(f"Önbellek eski (yalnızca {len(existing.get('champions', {}))} şampiyon); tam kadroya yükseltiliyor: {version}")
 
-    print(f"İndiriliyor (tr_TR): yama {version} ...")
-    champions_payload: dict[str, dict] = {}
-    for riot_id in riot_ids:
-        url = CHAMP_URL_TMPL.format(version=version, riot_id=riot_id)
-        data = fetch_json(url)
-        champions_payload[riot_id] = data["data"][riot_id]
+    print(f"İndiriliyor (tr_TR, championFull + item): yama {version} ...")
+    full_champs = fetch_json(CHAMP_FULL_URL_TMPL.format(version=version))["data"]
+    champions_payload = {rid: slim_champion(ch) for rid, ch in sorted(full_champs.items())}
 
-    items_payload = fetch_json(ITEM_URL_TMPL.format(version=version))["data"]
+    raw_items = fetch_json(ITEM_URL_TMPL.format(version=version))["data"]
+    items_payload = {iid: slim_item(it) for iid, it in raw_items.items()}
 
     cache_obj = {
         "version": version,
@@ -361,7 +422,6 @@ def main() -> None:
 
     champions_data = json.loads(CHAMPIONS_JSON.read_text(encoding="utf-8"))
     glossary_data = json.loads(GLOSSARY_JSON.read_text(encoding="utf-8"))
-    riot_ids = [ch["riot_id"] for ch in champions_data["champions"]]
 
     if args.versions:
         target_versions = args.versions
@@ -372,9 +432,9 @@ def main() -> None:
     print(f"Hedef sürümler: {target_versions}")
 
     latest_cache: dict | None = None
-    for idx, ver in enumerate(target_versions):
-        cache_obj = sync_version(ver, riot_ids, args.force)
-        if idx == 0:
+    for ver in target_versions:
+        cache_obj = sync_version(ver, args.force)
+        if latest_cache is None or version_sort_key(ver) > version_sort_key(latest_cache["version"]):
             latest_cache = cache_obj
 
     assert latest_cache is not None
