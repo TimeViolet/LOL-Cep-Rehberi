@@ -1,138 +1,29 @@
 {
   "meta": {
-    "old_version": "16.22.1",
-    "new_version": "16.23.1",
-    "guide_patch": "26.23",
-    "generated_at": "2026-11-27T18:07:02.599493+00:00",
+    "old_version": "16.23.1",
+    "new_version": "16.24.1",
+    "guide_patch": "26.24",
+    "generated_at": "2026-12-10T20:36:55.905382+00:00",
     "checked_champions": 173,
-    "changed_champions": 13,
-    "buff_champions": 9,
-    "nerf_champions": 3,
-    "adjustment_champions": 1,
+    "changed_champions": 16,
+    "buff_champions": 5,
+    "nerf_champions": 8,
+    "adjustment_champions": 3,
     "checked_items": 225,
     "changed_items": 1,
     "buff_items": 0,
-    "nerf_items": 1,
-    "adjustment_items": 0,
+    "nerf_items": 0,
+    "adjustment_items": 1,
     "has_global_changes": true
   },
   "champions": [
     {
-      "riot_id": "Annie",
-      "name": "Annie",
-      "title": "Şeytan Çekici",
-      "tags": [
-        "Mage",
-        "Support"
-      ],
-      "direction": "buff",
-      "in_personal_pool": false,
-      "stats": [],
-      "passive": null,
-      "spells": [
-        {
-          "slot": "R",
-          "name": "Çağır: Tibbers",
-          "direction": "buff",
-          "changes": {
-            "bin_values": [
-              {
-                "field": "AuraDamage",
-                "before": "8/12/16",
-                "after": "10/15/20"
-              },
-              {
-                "field": "TibbersAttackDamage",
-                "before": "30/45/60",
-                "after": "30/50/70"
-              },
-              {
-                "field": "TibbersTotalHP",
-                "before": "1150/0.5",
-                "after": "1275/0.5/1.5"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "riot_id": "Azir",
-      "name": "Azir",
-      "title": "Kumların İmparatoru",
-      "tags": [
-        "Mage",
-        "Marksman"
-      ],
-      "direction": "buff",
-      "in_personal_pool": false,
-      "stats": [
-        {
-          "field": "attackrange",
-          "label": "Saldırı Menzili",
-          "before": 525,
-          "after": 550
-        }
-      ],
-      "passive": null,
-      "spells": [
-        {
-          "slot": "W",
-          "name": "İleri!",
-          "direction": "buff",
-          "changes": {
-            "bin_values": [
-              {
-                "field": "OnHitMultiplier",
-                "before": "0.5",
-                "after": "0.67"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "riot_id": "Bard",
-      "name": "Bard",
-      "title": "Kozmik Koruyucu",
-      "tags": [
-        "Support",
-        "Mage"
-      ],
-      "direction": "buff",
-      "in_personal_pool": false,
-      "stats": [],
-      "passive": null,
-      "spells": [
-        {
-          "slot": "Q",
-          "name": "Kozmik Bağ",
-          "direction": "buff",
-          "changes": {
-            "bin_values": [
-              {
-                "field": "APRatio",
-                "before": "0.8",
-                "after": "1"
-              },
-              {
-                "field": "BaseDamage",
-                "before": "80/120/160/200/240",
-                "after": "80/125/170/215/260"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "riot_id": "Ezreal",
-      "name": "Ezreal",
-      "title": "Dahi Kâşif",
+      "riot_id": "Akshan",
+      "name": "Akshan",
+      "title": "Efendisiz Muhafız",
       "tags": [
         "Marksman",
-        "Mage"
+        "Assassin"
       ],
       "direction": "buff",
       "in_personal_pool": false,
@@ -140,44 +31,39 @@
       "passive": null,
       "spells": [
         {
-          "slot": "W",
-          "name": "Özüt Akışı",
+          "slot": "E",
+          "name": "Kahraman Sallanışı",
           "direction": "buff",
           "changes": {
             "bin_values": [
               {
-                "field": "APRatio",
-                "before": "0.9",
-                "after": "1"
+                "field": "BaseDamage",
+                "before": "8/16/24/32/40",
+                "after": "12/21/30/39/48"
               },
               {
-                "field": "Damage",
-                "before": "1",
-                "after": "1.15"
+                "field": "OnHitDamageReduction",
+                "before": "0.25",
+                "after": "None"
+              },
+              {
+                "field": "OnHitRatio",
+                "before": "None",
+                "after": "0.3"
               }
             ]
           }
         },
         {
           "slot": "R",
-          "name": "İsabet Dalgası",
-          "direction": "buff",
+          "name": "Kısasa Kısas",
+          "direction": "adjustment",
           "changes": {
             "bin_values": [
               {
-                "field": "BaseDamage",
-                "before": "350/550/750",
-                "after": "350/600/850"
-              },
-              {
-                "field": "RAPRatio",
-                "before": "1.1",
-                "after": "1.2"
-              },
-              {
-                "field": "Damage",
-                "before": "1",
-                "after": "1.1"
+                "field": "OnHitRatio",
+                "before": "None",
+                "after": "0.3"
               }
             ]
           }
@@ -185,28 +71,47 @@
       ]
     },
     {
-      "riot_id": "Galio",
-      "name": "Galio",
-      "title": "Heybetli Muhafız",
+      "riot_id": "Briar",
+      "name": "Briar",
+      "title": "Bastırılmış Açlık",
       "tags": [
-        "Tank",
-        "Mage"
+        "Fighter",
+        "Assassin"
       ],
-      "direction": "buff",
-      "in_personal_pool": false,
+      "direction": "nerf",
+      "in_personal_pool": true,
       "stats": [],
       "passive": null,
       "spells": [
         {
-          "slot": "W",
-          "name": "Durand Kalkanı",
-          "direction": "buff",
+          "slot": "Q",
+          "name": "Kudurtan Açlık",
+          "direction": "adjustment",
           "changes": {
             "bin_values": [
               {
-                "field": "PassiveShieldHealthRatio",
-                "before": "0.075/0.09/0.105/0.12/0.135",
-                "after": "0.08/0.11/0.14/0.17/0.2"
+                "field": "TotalDamage",
+                "before": "0.6/0.8",
+                "after": "0.6"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "E",
+          "name": "Dehşet Çığlığı",
+          "direction": "nerf",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "WallHitBaseDamage",
+                "before": "140/215/290/365/440",
+                "after": "120/185/250/315/380"
+              },
+              {
+                "field": "WallHitDamage",
+                "before": "2.4",
+                "after": "2/2.4"
               }
             ]
           }
@@ -214,33 +119,109 @@
       ]
     },
     {
-      "riot_id": "Gnar",
-      "name": "Gnar",
-      "title": "Kayıp Halka",
+      "riot_id": "Darius",
+      "name": "Darius",
+      "title": "Noxus'un Eli",
       "tags": [
         "Fighter",
         "Tank"
       ],
-      "direction": "buff",
+      "direction": "nerf",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [],
+      "bin_changes": [
+        {
+          "group": "DariusHemoMarker",
+          "field": "BleedDamagePerStack",
+          "before": "0.3",
+          "after": "0.25"
+        }
+      ]
+    },
+    {
+      "riot_id": "Ekko",
+      "name": "Ekko",
+      "title": "Zamanı Kıran Çocuk",
+      "tags": [
+        "Assassin",
+        "Mage"
+      ],
+      "direction": "nerf",
+      "in_personal_pool": false,
+      "stats": [
+        {
+          "field": "hpregen",
+          "label": "Can Yenilenmesi",
+          "before": 9,
+          "after": 8
+        },
+        {
+          "field": "mpperlevel",
+          "label": "Seviye Başı Mana/Kaynak",
+          "before": 70,
+          "after": 60
+        }
+      ],
+      "passive": null,
+      "spells": []
+    },
+    {
+      "riot_id": "Kaisa",
+      "name": "Kai'Sa",
+      "title": "Hiçlik'in Kızı",
+      "tags": [
+        "Marksman",
+        "Mage"
+      ],
+      "direction": "nerf",
       "in_personal_pool": false,
       "stats": [],
       "passive": null,
       "spells": [
         {
           "slot": "Q",
-          "name": "Bumerang At / Kaya Fırlat",
-          "direction": "buff",
+          "name": "Icathia Yaylımı",
+          "direction": "nerf",
           "changes": {
+            "effectBurn": [
+              {
+                "index": "e1",
+                "before": "40/55/70/85/100",
+                "after": "35/40/65/80/95"
+              }
+            ],
             "bin_values": [
               {
-                "field": "MegaTotalDamage",
-                "before": "1.4",
-                "after": "1.5"
+                "field": "APRatio",
+                "before": "0.2",
+                "after": "0.15"
               },
               {
-                "field": "MiniTotalDamage",
-                "before": "1.25",
-                "after": "1.35"
+                "field": "BaseDamage",
+                "before": "40/55/70/85/100",
+                "after": "35/50/65/80/95"
+              },
+              {
+                "field": "MaxDamage",
+                "before": "90/123.75/157.5/191.25/225",
+                "after": "78.75/112.5/146.25/180/213.75"
+              },
+              {
+                "field": "MaxDamageEvolved",
+                "before": "150/206.25/262.5/318.75/375",
+                "after": "131.25/187.5/243.75/300/356.25"
+              },
+              {
+                "field": "MaxDamageEvolvedNL",
+                "before": "206.25/262.5/318.75/375/431.25",
+                "after": "187.5/243.75/300/356.25/412.5"
+              },
+              {
+                "field": "MaxDamageNL",
+                "before": "123.75/157.5/191.25/225/258.75",
+                "after": "112.5/146.25/180/213.75/247.5"
               }
             ]
           }
@@ -248,12 +229,11 @@
       ]
     },
     {
-      "riot_id": "KSante",
-      "name": "K'Sante",
-      "title": "Nazumah'nın Gururu",
+      "riot_id": "Kennen",
+      "name": "Kennen",
+      "title": "Fırtınanın Kalbi",
       "tags": [
-        "Tank",
-        "Fighter"
+        "Mage"
       ],
       "direction": "adjustment",
       "in_personal_pool": false,
@@ -261,24 +241,96 @@
       "passive": null,
       "spells": [
         {
-          "slot": "W",
-          "name": "Yolaçan",
+          "slot": "E",
+          "name": "Şimşek Gibi",
           "direction": "adjustment",
           "changes": {
-            "costBurn": {
-              "before": "45/50/55/60/65",
-              "after": "45"
-            },
+            "effectBurn": [
+              {
+                "index": "e1",
+                "before": "85/125/165/205/245",
+                "after": "0"
+              },
+              {
+                "index": "e2",
+                "before": "40",
+                "after": "0"
+              },
+              {
+                "index": "e3",
+                "before": "10/20/30/40/50",
+                "after": "0"
+              },
+              {
+                "index": "e4",
+                "before": "1",
+                "after": "0"
+              },
+              {
+                "index": "e5",
+                "before": "2",
+                "after": "0"
+              },
+              {
+                "index": "e7",
+                "before": "4",
+                "after": "0"
+              }
+            ],
+            "bin_values": [
+              {
+                "field": "DurationAfterBall",
+                "before": "4",
+                "after": "5"
+              },
+              {
+                "field": "TotalAS",
+                "before": "0.5/0.6/0.7/0.8/0.9",
+                "after": "0.5/0.65/0.8/0.95/1.1"
+              },
+              {
+                "field": "e1",
+                "before": "85/125/165/205/245",
+                "after": "None"
+              },
+              {
+                "field": "e2",
+                "before": "40",
+                "after": "None"
+              },
+              {
+                "field": "e3",
+                "before": "10/20/30/40/50",
+                "after": "None"
+              },
+              {
+                "field": "e4",
+                "before": "1",
+                "after": "None"
+              },
+              {
+                "field": "e5",
+                "before": "2",
+                "after": "None"
+              },
+              {
+                "field": "e7",
+                "before": "4",
+                "after": "None"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "R",
+          "name": "Yıldırım Yağmuru",
+          "direction": "buff",
+          "changes": {
             "bin_values": [
               {
                 "field": "BaseDamage",
-                "before": "45/75/105/135/165",
-                "after": "45/85/125/165/205"
-              },
-              {
-                "field": "RDamageIncreaseMax",
-                "before": "0.8",
-                "after": "0.75"
+                "before": "40/80/120",
+                "after": "50/85/120"
               }
             ]
           }
@@ -286,67 +338,30 @@
       ]
     },
     {
-      "riot_id": "Leblanc",
-      "name": "LeBlanc",
-      "title": "Hilekâr",
+      "riot_id": "Leona",
+      "name": "Leona",
+      "title": "Seher Işığı",
       "tags": [
-        "Assassin",
-        "Mage"
+        "Tank",
+        "Support"
       ],
       "direction": "nerf",
       "in_personal_pool": false,
-      "stats": [],
-      "passive": null,
-      "spells": [
+      "stats": [
         {
-          "slot": "Q",
-          "name": "Şer Mührü",
-          "direction": "nerf",
-          "changes": {
-            "bin_values": [
-              {
-                "field": "APRatio",
-                "before": "0.4",
-                "after": "0.35"
-              }
-            ]
-          }
+          "field": "armor",
+          "label": "Taban Zırh",
+          "before": 43,
+          "after": 38
         }
-      ]
-    },
-    {
-      "riot_id": "MasterYi",
-      "name": "Master Yi",
-      "title": "Wuju Üstadı",
-      "tags": [
-        "Fighter",
-        "Assassin"
       ],
-      "direction": "nerf",
-      "in_personal_pool": false,
-      "stats": [],
       "passive": null,
-      "spells": [
-        {
-          "slot": "Q",
-          "name": "Alfa Vuruşu",
-          "direction": "nerf",
-          "changes": {
-            "bin_values": [
-              {
-                "field": "AttackDamageRatio",
-                "before": "0.7",
-                "after": "0.6"
-              }
-            ]
-          }
-        }
-      ]
+      "spells": []
     },
     {
-      "riot_id": "Mel",
-      "name": "Mel",
-      "title": "Ruhun Yansıması",
+      "riot_id": "Neeko",
+      "name": "Neeko",
+      "title": "Meraklı Bukalemun",
       "tags": [
         "Mage",
         "Support"
@@ -357,39 +372,29 @@
       "passive": null,
       "spells": [
         {
-          "slot": "Q",
-          "name": "Pırıltılı Salvo",
-          "direction": "buff",
+          "slot": "W",
+          "name": "Kandırıkçı",
+          "direction": "adjustment",
           "changes": {
             "bin_values": [
               {
-                "field": "APRatioSubsuquent",
-                "before": "0.08",
-                "after": "0.09"
-              },
-              {
-                "field": "BaseDamageSubsequent",
-                "before": "5/10/15/20/25",
-                "after": "6/11/16/21/26"
+                "field": "PassiveBonusDamageCalc",
+                "before": "None",
+                "after": "0.3"
               }
             ]
           }
         },
         {
-          "slot": "W",
-          "name": "Ret",
+          "slot": "E",
+          "name": "Dolaşık Dikenler",
           "direction": "buff",
           "changes": {
             "bin_values": [
               {
-                "field": "BaseDamageInitial",
-                "before": "35/40/45/50/55",
-                "after": "35/45/55/65/75"
-              },
-              {
-                "field": "BaseShield",
-                "before": "50/80/110/140/170",
-                "after": "50/90/130/170/210"
+                "field": "MinRootDuration",
+                "before": "0.7/0.9/1.1/1.3/1.5",
+                "after": "0.9/1.1/1.3/1.5/1.7"
               }
             ]
           }
@@ -397,41 +402,39 @@
       ]
     },
     {
-      "riot_id": "Syndra",
-      "name": "Syndra",
-      "title": "Gücün Karanlık Yüzü",
+      "riot_id": "Nocturne",
+      "name": "Nocturne",
+      "title": "Ebedi Kâbus",
       "tags": [
-        "Mage"
+        "Fighter",
+        "Assassin"
       ],
-      "direction": "nerf",
+      "direction": "buff",
       "in_personal_pool": false,
-      "stats": [],
-      "passive": null,
-      "spells": [
+      "stats": [
         {
-          "slot": "E",
-          "name": "Zayıflara Acıma",
-          "direction": "nerf",
-          "changes": {
-            "cooldownBurn": {
-              "before": "15",
-              "after": "17/16.5/16/15.5/15"
-            },
-            "costBurn": {
-              "before": "50",
-              "after": "60"
-            }
-          }
+          "field": "armorperlevel",
+          "label": "Seviye Başı Zırh",
+          "before": 4.2,
+          "after": 4.6
+        },
+        {
+          "field": "spellblockperlevel",
+          "label": "Seviye Başı Büyü Direnci",
+          "before": 1.55,
+          "after": 2.05
         }
-      ]
+      ],
+      "passive": null,
+      "spells": []
     },
     {
-      "riot_id": "Velkoz",
-      "name": "Vel'Koz",
-      "title": "Hiçlik'in Gözü",
+      "riot_id": "Rumble",
+      "name": "Rumble",
+      "title": "Mekanize Bela",
       "tags": [
-        "Mage",
-        "Support"
+        "Fighter",
+        "Mage"
       ],
       "direction": "buff",
       "in_personal_pool": false,
@@ -440,14 +443,14 @@
       "spells": [
         {
           "slot": "R",
-          "name": "Yaşam Formu Parçalama Şuası",
+          "name": "Dengeleyici",
           "direction": "buff",
           "changes": {
-            "effectBurn": [
+            "bin_values": [
               {
-                "index": "e1",
-                "before": "450/700/925",
-                "after": "450/700/950"
+                "field": "DamagePerSecond",
+                "before": "0.4",
+                "after": "0.48"
               }
             ]
           }
@@ -455,28 +458,499 @@
       ]
     },
     {
-      "riot_id": "Vi",
-      "name": "Vi",
-      "title": "Piltover Fedaisi",
+      "riot_id": "Ryze",
+      "name": "Ryze",
+      "title": "Rün Büyücüsü",
       "tags": [
-        "Fighter",
-        "Assassin"
+        "Mage"
       ],
-      "direction": "buff",
-      "in_personal_pool": true,
+      "direction": "nerf",
+      "in_personal_pool": false,
       "stats": [],
       "passive": null,
       "spells": [
         {
+          "slot": "Q",
+          "name": "Aşırı Yük",
+          "direction": "nerf",
+          "changes": {
+            "effectBurn": [
+              {
+                "index": "e1",
+                "before": "70/110/150/190/230",
+                "after": "0"
+              },
+              {
+                "index": "e2",
+                "before": "25/40/55/70/85",
+                "after": "0"
+              },
+              {
+                "index": "e3",
+                "before": "50/75/100/125/150",
+                "after": "0"
+              },
+              {
+                "index": "e4",
+                "before": "25/28/31/24/37",
+                "after": "0"
+              },
+              {
+                "index": "e5",
+                "before": "2",
+                "after": "0"
+              },
+              {
+                "index": "e6",
+                "before": "2",
+                "after": "0"
+              },
+              {
+                "index": "e7",
+                "before": "3",
+                "after": "0"
+              },
+              {
+                "index": "e8",
+                "before": "0.01",
+                "after": "0"
+              },
+              {
+                "index": "e9",
+                "before": "2",
+                "after": "0"
+              }
+            ],
+            "bin_values": [
+              {
+                "field": "APRatio",
+                "before": "None",
+                "after": "0.6"
+              },
+              {
+                "field": "e1",
+                "before": "70/110/150/190/230",
+                "after": "None"
+              },
+              {
+                "field": "e2",
+                "before": "25/40/55/70/85",
+                "after": "None"
+              },
+              {
+                "field": "e3",
+                "before": "50/75/100/125/150",
+                "after": "None"
+              },
+              {
+                "field": "e4",
+                "before": "25/28/31/24/37",
+                "after": "None"
+              },
+              {
+                "field": "e5",
+                "before": "2",
+                "after": "None"
+              },
+              {
+                "field": "e6",
+                "before": "2",
+                "after": "None"
+              },
+              {
+                "field": "e7",
+                "before": "3",
+                "after": "None"
+              },
+              {
+                "field": "e8",
+                "before": "0.015",
+                "after": "None"
+              },
+              {
+                "field": "e9",
+                "before": "2",
+                "after": "None"
+              },
+              {
+                "field": "QDamageCalc",
+                "before": "0.55/0.02",
+                "after": "0.02"
+              }
+            ]
+          }
+        },
+        {
           "slot": "E",
-          "name": "Yılmaz Güç",
+          "name": "Büyü Akışı",
+          "direction": "nerf",
+          "changes": {
+            "effectBurn": [
+              {
+                "index": "e1",
+                "before": "80/90/100/110/120",
+                "after": "0"
+              },
+              {
+                "index": "e2",
+                "before": "40/50/60/70/80",
+                "after": "0"
+              },
+              {
+                "index": "e3",
+                "before": "100",
+                "after": "0"
+              },
+              {
+                "index": "e4",
+                "before": "0.1",
+                "after": "0"
+              },
+              {
+                "index": "e5",
+                "before": "1.5",
+                "after": "0"
+              },
+              {
+                "index": "e6",
+                "before": "1.5",
+                "after": "0"
+              },
+              {
+                "index": "e7",
+                "before": "4",
+                "after": "0"
+              },
+              {
+                "index": "e8",
+                "before": "1",
+                "after": "0"
+              }
+            ],
+            "bin_values": [
+              {
+                "field": "APRatio",
+                "before": "None",
+                "after": "0.6"
+              },
+              {
+                "field": "e1",
+                "before": "80/90/100/110/120",
+                "after": "None"
+              },
+              {
+                "field": "e2",
+                "before": "40/50/60/70/80",
+                "after": "None"
+              },
+              {
+                "field": "e3",
+                "before": "100",
+                "after": "None"
+              },
+              {
+                "field": "e4",
+                "before": "0.1",
+                "after": "None"
+              },
+              {
+                "field": "e5",
+                "before": "1.5",
+                "after": "None"
+              },
+              {
+                "field": "e6",
+                "before": "1.5",
+                "after": "None"
+              },
+              {
+                "field": "e7",
+                "before": "4",
+                "after": "None"
+              },
+              {
+                "field": "e8",
+                "before": "1",
+                "after": "None"
+              },
+              {
+                "field": "EDamageCalc",
+                "before": "0.5/0.02",
+                "after": "0.02"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Shaco",
+      "name": "Shaco",
+      "title": "İblis Soytarı",
+      "tags": [
+        "Assassin"
+      ],
+      "direction": "nerf",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "W",
+          "name": "Soytarı Kutusu",
+          "direction": "nerf",
+          "changes": {
+            "effectBurn": [
+              {
+                "index": "e1",
+                "before": "35/50/65/80/95",
+                "after": "0"
+              },
+              {
+                "index": "e2",
+                "before": "200/300/400/500/600",
+                "after": "0"
+              },
+              {
+                "index": "e3",
+                "before": "0.5/0.75/1/1.25/1.5",
+                "after": "0"
+              },
+              {
+                "index": "e4",
+                "before": "40",
+                "after": "0"
+              },
+              {
+                "index": "e5",
+                "before": "2",
+                "after": "0"
+              }
+            ],
+            "bin_values": [
+              {
+                "field": "WAoEAPRatio",
+                "before": "0.12",
+                "after": "0.1"
+              },
+              {
+                "field": "WSingleTargetAPRatio",
+                "before": "0.18",
+                "after": "0.15"
+              },
+              {
+                "field": "e1",
+                "before": "35/50/65/80/95",
+                "after": "None"
+              },
+              {
+                "field": "e2",
+                "before": "200/300/400/500/600",
+                "after": "None"
+              },
+              {
+                "field": "e3",
+                "before": "0.5/0.75/1/1.25/1.5",
+                "after": "None"
+              },
+              {
+                "field": "e4",
+                "before": "40",
+                "after": "None"
+              },
+              {
+                "field": "e5",
+                "before": "2",
+                "after": "None"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Vayne",
+      "name": "Vayne",
+      "title": "Gece Avcısı",
+      "tags": [
+        "Marksman",
+        "Assassin"
+      ],
+      "direction": "buff",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "Q",
+          "name": "Takla",
+          "direction": "buff",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "TotalADRatio",
+                "before": "0.75/0.85/0.95/1.05/1.15",
+                "after": "0.85/0.95/1.05/1.15/1.25"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "MonkeyKing",
+      "name": "Wukong",
+      "title": "Maymun Kral",
+      "tags": [
+        "Fighter",
+        "Tank"
+      ],
+      "direction": "nerf",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "W",
+          "name": "Oyunbaz Savaşçı",
+          "direction": "nerf",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "CloneDamageMod",
+                "before": "0.4/0.45/0.5/0.55/0.6",
+                "after": "0.35/0.4/0.45/0.5/0.55"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "R",
+          "name": "Burgaç",
+          "direction": "nerf",
+          "changes": {
+            "cooldownBurn": {
+              "before": "130/110/90",
+              "after": "130/120/110"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Ziggs",
+      "name": "Ziggs",
+      "title": "Sihirmayın Uzmanı",
+      "tags": [
+        "Mage"
+      ],
+      "direction": "adjustment",
+      "in_personal_pool": false,
+      "stats": [
+        {
+          "field": "mp",
+          "label": "Taban Mana/Kaynak",
+          "before": 480,
+          "after": 420
+        },
+        {
+          "field": "mpperlevel",
+          "label": "Seviye Başı Mana/Kaynak",
+          "before": 23.5,
+          "after": 40
+        }
+      ],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "W",
+          "name": "Patlayıcı Lokumu",
+          "direction": "adjustment",
+          "changes": {
+            "effectBurn": [
+              {
+                "index": "e1",
+                "before": "70/105/140/175/210",
+                "after": "0"
+              }
+            ],
+            "bin_values": [
+              {
+                "field": "BaseDamage",
+                "before": "70/105/140/175/210",
+                "after": "70/115/160/205/250"
+              },
+              {
+                "field": "e1",
+                "before": "70/105/140/175/210",
+                "after": "None"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "riot_id": "Ivern",
+      "name": "Ivern",
+      "title": "Doğasever Baba",
+      "tags": [
+        "Support",
+        "Mage"
+      ],
+      "direction": "adjustment",
+      "in_personal_pool": false,
+      "stats": [],
+      "passive": null,
+      "spells": [
+        {
+          "slot": "Q",
+          "name": "Kök Sal",
+          "direction": "buff",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "APRatio",
+                "before": "0.7",
+                "after": "0.8"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "W",
+          "name": "Yeşert",
           "direction": "buff",
           "changes": {
             "bin_values": [
               {
                 "field": "BaseDamage",
-                "before": "10/30/50/70/90",
-                "after": "10/35/60/85/110"
+                "before": "20/27.5/35/42.5/50",
+                "after": "20/30/40/50/60"
+              },
+              {
+                "field": "TotalDamage",
+                "before": "0.2",
+                "after": "0.3"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "E",
+          "name": "Patlartohum",
+          "direction": "adjustment",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "BaseShield",
+                "before": "75/115/155/195/235",
+                "after": "75/110/145/180/215"
+              },
+              {
+                "field": "ShieldAPRatio",
+                "before": "0.5",
+                "after": "0.6"
               }
             ]
           }
@@ -486,24 +960,24 @@
   ],
   "items": [
     {
-      "item_id": "6699",
-      "name": "Elektrikli Devirkılıcı",
+      "item_id": "6662",
+      "name": "Buzdoğan Eldiven",
       "status": "modified",
-      "direction": "nerf",
-      "in_personal_pool": true,
+      "direction": "adjustment",
+      "in_personal_pool": false,
       "changes": {
-        "bin_values": [
-          {
-            "field": "PercentCurrentHPMelee",
-            "before": "9",
-            "after": "8"
-          },
-          {
-            "field": "PercentCurrentHPRanged",
-            "before": "7",
-            "after": "6"
-          }
-        ]
+        "stat_lines": {
+          "before": [
+            "300 Can",
+            "50 Zırh",
+            "15 Yetenek Hızı"
+          ],
+          "after": [
+            "300 Can",
+            "50 Zırh",
+            "20 Yetenek Hızı"
+          ]
+        }
       }
     }
   ]

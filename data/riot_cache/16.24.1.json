@@ -1,8 +1,8 @@
 {
-  "version": "16.22.1",
+  "version": "16.24.1",
   "locale": "tr_TR",
   "cdragon_bin": true,
-  "fetched_at": "2026-11-27T17:52:00.454304+00:00",
+  "fetched_at": "2026-12-10T20:36:54.051919+00:00",
   "champions": {
     "Aatrox": {
       "id": "Aatrox",
@@ -2036,11 +2036,11 @@
           "AkshanE": {
             "data_values": {
               "BaseDamage": [
-                8,
-                16,
-                24,
-                32,
-                40
+                12,
+                21,
+                30,
+                39,
+                48
               ],
               "ADRatio": [
                 0.25,
@@ -2063,12 +2063,12 @@
                 0.5,
                 0.5
               ],
-              "OnHitDamageReduction": [
-                0.25,
-                0.25,
-                0.25,
-                0.25,
-                0.25
+              "OnHitRatio": [
+                0.3,
+                0.3,
+                0.3,
+                0.3,
+                0.3
               ],
               "AttackFrequency": [
                 0.2,
@@ -2356,6 +2356,13 @@
                 7,
                 8,
                 9
+              ],
+              "OnHitRatio": [
+                0.3,
+                0.3,
+                0.3,
+                0.3,
+                0.3
               ]
             },
             "calc_coeffs": {
@@ -4394,18 +4401,18 @@
                 650
               ],
               "AuraDamage": [
-                8,
-                12,
-                16,
+                10,
+                15,
                 20,
-                24
+                25,
+                30
               ],
               "TibbersAttackDamage": [
                 30,
-                45,
-                60,
-                75,
-                90
+                50,
+                70,
+                90,
+                110
               ],
               "TibbersAttackSpeedDecay": [
                 -0.1,
@@ -4479,8 +4486,9 @@
                 0.04
               ],
               "TibbersTotalHP": [
-                1150,
-                0.5
+                1275,
+                0.5,
+                1.5
               ],
               "TibbersTotalResists": [
                 30
@@ -7264,7 +7272,7 @@
         "armorperlevel": 5,
         "spellblock": 30,
         "spellblockperlevel": 1.3,
-        "attackrange": 525,
+        "attackrange": 550,
         "hpregen": 7,
         "hpregenperlevel": 0.75,
         "mpregen": 8,
@@ -7727,11 +7735,11 @@
                 110
               ],
               "OnHitMultiplier": [
-                0.5,
-                0.5,
-                0.5,
-                0.5,
-                0.5
+                0.67,
+                0.67,
+                0.67,
+                0.67,
+                0.67
               ],
               "SoldierDuration": [
                 10,
@@ -8353,17 +8361,17 @@
             "data_values": {
               "BaseDamage": [
                 80,
-                120,
-                160,
-                200,
-                240
+                125,
+                170,
+                215,
+                260
               ],
               "APRatio": [
-                0.8,
-                0.8,
-                0.8,
-                0.8,
-                0.8
+                1,
+                1,
+                1,
+                1,
+                1
               ],
               "SlowAmountPercentage": [
                 60,
@@ -11097,11 +11105,11 @@
                 220
               ],
               "WallHitBaseDamage": [
-                140,
-                215,
-                290,
-                365,
-                440
+                120,
+                185,
+                250,
+                315,
+                380
               ],
               "MinMissileRange": [
                 400,
@@ -11208,7 +11216,7 @@
                 1
               ],
               "WallHitDamage": [
-                2.4,
+                2,
                 2.4
               ]
             }
@@ -11338,7 +11346,7 @@
             "calc_coeffs": {
               "TotalDamage": [
                 0.6,
-                0.8
+                0.6
               ]
             }
           },
@@ -14414,7 +14422,7 @@
             },
             "calc_coeffs": {
               "BleedDamagePerStack": [
-                0.3
+                0.25
               ],
               "NoxianMightBonusAD": [
                 30,
@@ -16169,14 +16177,14 @@
         "hp": 655,
         "hpperlevel": 99,
         "mp": 280,
-        "mpperlevel": 70,
+        "mpperlevel": 60,
         "movespeed": 340,
         "armor": 32,
         "armorperlevel": 4.2,
         "spellblock": 32,
         "spellblockperlevel": 2.05,
         "attackrange": 125,
-        "hpregen": 9,
+        "hpregen": 8,
         "hpregenperlevel": 0.9,
         "mpregen": 7,
         "mpregenperlevel": 0.8,
@@ -18855,10 +18863,10 @@
             "data_values": {
               "BaseDamage": [
                 350,
-                550,
-                750,
-                950,
-                1150
+                600,
+                850,
+                1100,
+                1350
               ],
               "DamageReductionPerHit": [
                 0.1,
@@ -18875,11 +18883,11 @@
                 0.3
               ],
               "RAPRatio": [
-                1.1,
-                1.1,
-                1.1,
-                1.1,
-                1.1
+                1.2,
+                1.2,
+                1.2,
+                1.2,
+                1.2
               ],
               "BaseDamageMinionMonster": [
                 150,
@@ -18891,7 +18899,7 @@
             },
             "calc_coeffs": {
               "Damage": [
-                1
+                1.1
               ],
               "DamageMinionMonster": [
                 1,
@@ -18923,16 +18931,16 @@
                 4
               ],
               "APRatio": [
-                0.9,
-                0.9,
-                0.9,
-                0.9,
-                0.9
+                1,
+                1,
+                1,
+                1,
+                1
               ]
             },
             "calc_coeffs": {
               "Damage": [
-                1
+                1.15
               ]
             }
           }
@@ -20723,11 +20731,11 @@
                 180
               ],
               "PassiveShieldHealthRatio": [
-                0.075,
-                0.09,
-                0.105,
-                0.12,
-                0.135
+                0.08,
+                0.11,
+                0.14,
+                0.17,
+                0.2
               ],
               "MRRatio": [
                 0.0008,
@@ -22336,7 +22344,7 @@
             },
             "calc_coeffs": {
               "MegaTotalDamage": [
-                1.4
+                1.5
               ]
             }
           },
@@ -22568,10 +22576,10 @@
             },
             "calc_coeffs": {
               "MegaTotalDamage": [
-                1.4
+                1.5
               ],
               "MiniTotalDamage": [
-                1.25
+                1.35
               ]
             }
           },
@@ -27998,17 +28006,17 @@
             "data_values": {
               "BaseShield": [
                 75,
-                115,
-                155,
-                195,
-                235
+                110,
+                145,
+                180,
+                215
               ],
               "ShieldAPRatio": [
-                0.5,
-                0.5,
-                0.5,
-                0.5,
-                0.5
+                0.6,
+                0.6,
+                0.6,
+                0.6,
+                0.6
               ],
               "BaseDamage": [
                 70,
@@ -28161,11 +28169,11 @@
                 2
               ],
               "APRatio": [
-                0.7,
-                0.7,
-                0.7,
-                0.7,
-                0.7
+                0.8,
+                0.8,
+                0.8,
+                0.8,
+                0.8
               ]
             }
           },
@@ -28393,10 +28401,10 @@
               ],
               "BaseDamage": [
                 20,
-                27.5,
-                35,
-                42.5,
-                50
+                30,
+                40,
+                50,
+                60
               ],
               "AllyBaseDamage": [
                 10,
@@ -28439,7 +28447,7 @@
                 0.1
               ],
               "TotalDamage": [
-                0.2
+                0.3
               ]
             }
           }
@@ -31359,7 +31367,7 @@
           "description": "K'Sante güç toplar, daha az hasar alır ve ardından atılarak rakipleri geri savurup sersemletir.<br><br>Hodri Meydan etkisindeyken fazladan hasar verir ama hedefleri geri savurmaz veya sersemletmez.",
           "tooltip": "K'Sante silahlarını savunma amacıyla {{ mindurationtooltip }} ila {{ maxduration.1 }} saniye kaldırır. Bu esnada durdurulamaz hale gelir ve aldığı hasarı %{{ damagereduction*100 }} azaltır. Ardından ileri hücum ederek <physicalDamage>{{ basedamage }} artı azami canın {{ totalmaxhealthdamage }} kadarına eşdeğer miktarda fiziksel hasar</physicalDamage> verir. İsabet alan rakipler güç toplama süresine bağlı olarak {{ minknockbackduration }} ila {{ maxknockbackduration }} saniye <status>geri savrulur</status> ve <status>sersemler</status>.<br /><br /><keywordMajor>Hodri Meydan</keywordMajor>: Bekleme süresi sıfırlanır. Güç toplama süresine bağlı olarak fazladan %{{ rdamageincreasemin*100 }} ila %{{ rdamageincreasemax*100 }} <trueDamage>Gerçek Hasar</trueDamage> verir, hasar azaltma artarak %{{ rdamagereduction*100 }} olur ve atılma hızı artar. Ancak <status>geri savurmaz</status> veya <status>sersemletmez</status>.{{ spellmodifierdescriptionappend }}",
           "cooldownBurn": "14/13/12/11/10",
-          "costBurn": "45/50/55/60/65",
+          "costBurn": "45",
           "rangeBurn": "600",
           "effectBurn": [
             null,
@@ -32629,10 +32637,10 @@
             "data_values": {
               "BaseDamage": [
                 45,
-                75,
-                105,
-                135,
-                165
+                85,
+                125,
+                165,
+                205
               ],
               "MaxHealthDamage": [
                 0.08,
@@ -32768,11 +32776,11 @@
                 0.1
               ],
               "RDamageIncreaseMax": [
-                0.8,
-                0.8,
-                0.8,
-                0.8,
-                0.8
+                0.75,
+                0.75,
+                0.75,
+                0.75,
+                0.75
               ],
               "MinimumMinionDamage": [
                 80,
@@ -32931,7 +32939,7 @@
           "rangeBurn": "600",
           "effectBurn": [
             null,
-            "40/55/70/85/100",
+            "35/40/65/80/95",
             "6",
             "0.25",
             "2",
@@ -33205,32 +33213,32 @@
           "KaisaQ": {
             "data_values": {
               "MaxDamage": [
-                90,
-                123.75,
-                157.5,
-                191.25,
-                225
+                78.75,
+                112.5,
+                146.25,
+                180,
+                213.75
               ],
               "MaxDamageNL": [
-                123.75,
-                157.5,
-                191.25,
-                225,
-                258.75
+                112.5,
+                146.25,
+                180,
+                213.75,
+                247.5
               ],
               "MaxDamageEvolved": [
-                150,
-                206.25,
-                262.5,
-                318.75,
-                375
+                131.25,
+                187.5,
+                243.75,
+                300,
+                356.25
               ],
               "MaxDamageEvolvedNL": [
-                206.25,
-                262.5,
-                318.75,
-                375,
-                431.25
+                187.5,
+                243.75,
+                300,
+                356.25,
+                412.5
               ],
               "BonusADRatio": [
                 0.55,
@@ -33240,18 +33248,18 @@
                 0.55
               ],
               "APRatio": [
-                0.2,
-                0.2,
-                0.2,
-                0.2,
-                0.2
+                0.15,
+                0.15,
+                0.15,
+                0.15,
+                0.15
               ],
               "BaseDamage": [
-                40,
-                55,
-                70,
-                85,
-                100
+                35,
+                50,
+                65,
+                80,
+                95
               ],
               "ExtraHitReduction": [
                 0.25,
@@ -33277,11 +33285,11 @@
             },
             "effect_amounts": {
               "e1": [
+                35,
                 40,
-                55,
-                70,
-                85,
-                100
+                65,
+                80,
+                95
               ],
               "e2": [
                 6,
@@ -38223,13 +38231,13 @@
           "rangeBurn": "170",
           "effectBurn": [
             null,
-            "85/125/165/205/245",
-            "40",
-            "10/20/30/40/50",
-            "1",
-            "2",
             "0",
-            "4",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
             "0",
             "0",
             "0"
@@ -38389,17 +38397,17 @@
               ],
               "TotalAS": [
                 0.5,
-                0.6,
-                0.7,
+                0.65,
                 0.8,
-                0.9
+                0.95,
+                1.1
               ],
               "DurationAfterBall": [
-                4,
-                4,
-                4,
-                4,
-                4
+                5,
+                5,
+                5,
+                5,
+                5
               ],
               "DamageToMinions": [
                 0.65,
@@ -38428,50 +38436,6 @@
                 1,
                 1,
                 1
-              ]
-            },
-            "effect_amounts": {
-              "e1": [
-                85,
-                125,
-                165,
-                205,
-                245
-              ],
-              "e2": [
-                40,
-                40,
-                40,
-                40,
-                40
-              ],
-              "e3": [
-                10,
-                20,
-                30,
-                40,
-                50
-              ],
-              "e4": [
-                1,
-                1,
-                1,
-                1,
-                1
-              ],
-              "e5": [
-                2,
-                2,
-                2,
-                2,
-                2
-              ],
-              "e7": [
-                4,
-                4,
-                4,
-                4,
-                4
               ]
             },
             "calc_coeffs": {
@@ -38570,11 +38534,11 @@
           "KennenShurikenStorm": {
             "data_values": {
               "BaseDamage": [
-                40,
-                80,
+                50,
+                85,
                 120,
-                160,
-                200
+                155,
+                190
               ],
               "APRatio": [
                 0.25,
@@ -42033,11 +41997,11 @@
                 1
               ],
               "APRatio": [
-                0.4,
-                0.4,
-                0.4,
-                0.4,
-                0.4
+                0.35,
+                0.35,
+                0.35,
+                0.35,
+                0.35
               ]
             },
             "calc_coeffs": {
@@ -42874,7 +42838,7 @@
         "mp": 302,
         "mpperlevel": 40,
         "movespeed": 335,
-        "armor": 43,
+        "armor": 38,
         "armorperlevel": 4.8,
         "spellblock": 32,
         "spellblockperlevel": 2.05,
@@ -48319,11 +48283,11 @@
                 160
               ],
               "AttackDamageRatio": [
-                0.7,
-                0.7,
-                0.7,
-                0.7,
-                0.7
+                0.6,
+                0.6,
+                0.6,
+                0.6,
+                0.6
               ],
               "BonusCritDamageRatio": [
                 1,
@@ -48883,11 +48847,11 @@
                 60
               ],
               "BaseDamageSubsequent": [
-                5,
-                10,
-                15,
-                20,
-                25
+                6,
+                11,
+                16,
+                21,
+                26
               ],
               "APRatioInitial": [
                 0.25,
@@ -48897,11 +48861,11 @@
                 0.25
               ],
               "APRatioSubsuquent": [
-                0.08,
-                0.08,
-                0.08,
-                0.08,
-                0.08
+                0.09,
+                0.09,
+                0.09,
+                0.09,
+                0.09
               ],
               "Radius": [
                 200,
@@ -49010,17 +48974,17 @@
               ],
               "BaseShield": [
                 50,
-                80,
-                110,
-                140,
-                170
+                90,
+                130,
+                170,
+                210
               ],
               "BaseDamageInitial": [
                 35,
-                40,
                 45,
-                50,
-                55
+                55,
+                65,
+                75
               ],
               "BaseDamageSubsequent": [
                 5,
@@ -50054,7 +50018,7 @@
           "name": "Burgaç",
           "description": "Wukong sopasını uzatıp çevirerek hareket hızı kazanır.<br><br>İsabet alan rakipler hasar alır ve havaya savrulur.",
           "tooltip": "Wukong <speed>%{{ movespeed*100 }} Hareket Hızı</speed> kazanır, sopasını çevirerek yakınındaki rakipleri {{ knockupduration }} saniyeliğine <status>havaya savurur</status> ve onlara {{ spinduration }} saniye boyunca <physicalDamage>{{ totaldamagett }} artı azami canlarının {{ percenthpdamagett }} kadarına eşdeğer fiziksel hasar</physicalDamage> verir.<br /><br />Bu yetenek bekleme süresine girmeden önce {{ recastwindow }} saniye içinde ikinci kez kullanılabilir.{{ spellmodifierdescriptionappend }}",
-          "cooldownBurn": "130/110/90",
+          "cooldownBurn": "130/120/110",
           "costBurn": "100",
           "rangeBurn": "315",
           "effectBurn": [
@@ -50079,11 +50043,11 @@
           "MonkeyKingDecoy": {
             "data_values": {
               "CloneDamageMod": [
+                0.35,
                 0.4,
                 0.45,
                 0.5,
-                0.55,
-                0.6
+                0.55
               ],
               "StealthDuration": [
                 1,
@@ -53385,11 +53349,11 @@
                 0.5
               ],
               "MinRootDuration": [
-                0.7,
                 0.9,
                 1.1,
                 1.3,
-                1.5
+                1.5,
+                1.7
               ],
               "TargetsRequiredForMaxValue": [
                 2,
@@ -53668,6 +53632,11 @@
                 0.6,
                 0.6,
                 0.6
+              ]
+            },
+            "calc_coeffs": {
+              "PassiveBonusDamageCalc": [
+                0.3
               ]
             }
           },
@@ -54764,9 +54733,9 @@
         "mpperlevel": 35,
         "movespeed": 345,
         "armor": 36,
-        "armorperlevel": 4.2,
+        "armorperlevel": 4.6,
         "spellblock": 32,
-        "spellblockperlevel": 1.55,
+        "spellblockperlevel": 2.05,
         "attackrange": 125,
         "hpregen": 7,
         "hpregenperlevel": 0.75,
@@ -60350,7 +60319,7 @@
         {
           "id": "QuinnQ",
           "name": "Kör Eden Saldırı",
-          "description": "Quinn, Valor'u çağırarak bir rakibi işaretlemesini ve önce görüşünü engellemesini, sonra da yakınındaki bütün rakiplere hasar vermesini sağlar.",
+          "description": "Quinn, Valor'ı çağırarak bir rakibi işaretleyip onun görüşünü engellemesini ve sonra yakınındaki bütün rakiplere hasar vermesini sağlar.",
           "tooltip": "Quinn, Valor'a dalış yapmasını emrederek isabet alan ilk rakibi <keywordMajor>Alıcı Kuş</keywordMajor> ile işaretler, onun görüş menzilini {{ visionreductionduration }} saniyeliğine azaltır ve çevredeki tüm rakiplere <physicalDamage>{{ totaldamage }} Fiziksel Hasar</physicalDamage> verir.<br /><br />İsabet alan ilk rakip, şampiyon değilse {{ visionreductionduration }} saniyeliğine <status>silahsız bırakılır</status>.{{ spellmodifierdescriptionappend }}",
           "cooldownBurn": "11/10.5/10/9.5/9",
           "costBurn": "50/55/60/65/70",
@@ -60374,7 +60343,7 @@
         {
           "id": "QuinnW",
           "name": "Keskin Duyular",
-          "description": "Quinn, <keywordMajor>Alıcı Kuş</keywordMajor> ile işaretlenmiş bir hedefe saldırdıktan sonra pasif olarak saldırı hızı ve hareket hızı elde eder. Valor'un yakındaki geniş bir alanı açığa çıkarması için etkinleştir.",
+          "description": "Quinn, <keywordMajor>Alıcı Kuş</keywordMajor> ile işaretlenmiş bir hedefe saldırdıktan sonra pasif olarak saldırı hızı ve hareket hızı elde eder. Valor'ın yakındaki geniş bir alanı açığa çıkarması için etkinleştir.",
           "tooltip": "<spellPassive>Pasif:</spellPassive> <keywordMajor>Alıcı Kuş</keywordMajor> ile işaretlenmiş bir hedefe saldırmak, Quinn'e {{ buffduration }} saniyeliğine <attackSpeed>%{{ attackspeedbonus*100 }} Saldırı Hızı</attackSpeed> ve <speed>%{{ movespeedamount*100 }} Hareket Hızı</speed> kazandırır.<br /><br /><spellActive>Aktif:</spellActive> Valor yakınındaki geniş bir alanı {{ visionduration }} saniyeliğine açığa çıkarır.{{ spellmodifierdescriptionappend }}",
           "cooldownBurn": "50/45/40/35/30",
           "costBurn": "0",
@@ -65784,7 +65753,7 @@
             },
             "calc_coeffs": {
               "DamagePerSecond": [
-                0.4
+                0.48
               ]
             }
           },
@@ -66135,15 +66104,15 @@
           "rangeBurn": "1000",
           "effectBurn": [
             null,
-            "70/110/150/190/230",
-            "25/40/55/70/85",
-            "50/75/100/125/150",
-            "25/28/31/24/37",
-            "2",
-            "2",
-            "3",
-            "0.01",
-            "2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
             "0"
           ],
           "datavalues": {},
@@ -66183,14 +66152,14 @@
           "rangeBurn": "615",
           "effectBurn": [
             null,
-            "80/90/100/110/120",
-            "40/50/60/70/80",
-            "100",
-            "0.1",
-            "1.5",
-            "1.5",
-            "4",
-            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
             "0",
             "0"
           ],
@@ -66232,6 +66201,13 @@
                 120,
                 150,
                 180
+              ],
+              "APRatio": [
+                0.6,
+                0.6,
+                0.6,
+                0.6,
+                0.6
               ],
               "DebuffDuration": [
                 4,
@@ -66276,67 +66252,8 @@
                 500
               ]
             },
-            "effect_amounts": {
-              "e1": [
-                80,
-                90,
-                100,
-                110,
-                120
-              ],
-              "e2": [
-                40,
-                50,
-                60,
-                70,
-                80
-              ],
-              "e3": [
-                100,
-                100,
-                100,
-                100,
-                100
-              ],
-              "e4": [
-                0.1,
-                0.1,
-                0.1,
-                0.1,
-                0.1
-              ],
-              "e5": [
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5
-              ],
-              "e6": [
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5
-              ],
-              "e7": [
-                4,
-                4,
-                4,
-                4,
-                4
-              ],
-              "e8": [
-                1,
-                1,
-                1,
-                1,
-                1
-              ]
-            },
             "calc_coeffs": {
               "EDamageCalc": [
-                0.5,
                 0.02
               ]
             }
@@ -66502,6 +66419,13 @@
                 135,
                 155
               ],
+              "APRatio": [
+                0.6,
+                0.6,
+                0.6,
+                0.6,
+                0.6
+              ],
               "DamageAmp": [
                 40,
                 50,
@@ -66538,74 +66462,8 @@
                 4
               ]
             },
-            "effect_amounts": {
-              "e1": [
-                70,
-                110,
-                150,
-                190,
-                230
-              ],
-              "e2": [
-                25,
-                40,
-                55,
-                70,
-                85
-              ],
-              "e3": [
-                50,
-                75,
-                100,
-                125,
-                150
-              ],
-              "e4": [
-                25,
-                28,
-                31,
-                24,
-                37
-              ],
-              "e5": [
-                2,
-                2,
-                2,
-                2,
-                2
-              ],
-              "e6": [
-                2,
-                2,
-                2,
-                2,
-                2
-              ],
-              "e7": [
-                3,
-                3,
-                3,
-                3,
-                3
-              ],
-              "e8": [
-                0.015,
-                0.015,
-                0.015,
-                0.015,
-                0.015
-              ],
-              "e9": [
-                2,
-                2,
-                2,
-                2,
-                2
-              ]
-            },
             "calc_coeffs": {
               "QDamageCalc": [
-                0.55,
                 0.02
               ]
             }
@@ -69819,11 +69677,11 @@
           "rangeBurn": "500",
           "effectBurn": [
             null,
-            "35/50/65/80/95",
-            "200/300/400/500/600",
-            "0.5/0.75/1/1.25/1.5",
-            "40",
-            "2",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
             "0",
             "0",
             "0",
@@ -70139,6 +69997,13 @@
                 25,
                 30
               ],
+              "WAoEAPRatio": [
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1
+              ],
               "STBaseDamage": [
                 25,
                 40,
@@ -70146,12 +70011,12 @@
                 70,
                 85
               ],
-              "MinionFearDuration": [
-                2,
-                2,
-                2,
-                2,
-                2
+              "WSingleTargetAPRatio": [
+                0.15,
+                0.15,
+                0.15,
+                0.15,
+                0.15
               ],
               "MonsterBonusDamage": [
                 20,
@@ -70160,13 +70025,6 @@
                 65,
                 80
               ],
-              "MaxTraps": [
-                25000,
-                25000,
-                25000,
-                25000,
-                25000
-              ],
               "FearDuration": [
                 0.5,
                 0.75,
@@ -70174,19 +70032,12 @@
                 1.25,
                 1.5
               ],
-              "WAoEAPRatio": [
-                0.12,
-                0.12,
-                0.12,
-                0.12,
-                0.12
-              ],
-              "WSingleTargetAPRatio": [
-                0.18,
-                0.18,
-                0.18,
-                0.18,
-                0.18
+              "MinionFearDuration": [
+                2,
+                2,
+                2,
+                2,
+                2
               ],
               "BoxDuration": [
                 40,
@@ -70201,43 +70052,13 @@
                 2,
                 2,
                 2
-              ]
-            },
-            "effect_amounts": {
-              "e1": [
-                35,
-                50,
-                65,
-                80,
-                95
               ],
-              "e2": [
-                200,
-                300,
-                400,
-                500,
-                600
-              ],
-              "e3": [
-                0.5,
-                0.75,
-                1,
-                1.25,
-                1.5
-              ],
-              "e4": [
-                40,
-                40,
-                40,
-                40,
-                40
-              ],
-              "e5": [
-                2,
-                2,
-                2,
-                2,
-                2
+              "MaxTraps": [
+                25000,
+                25000,
+                25000,
+                25000,
+                25000
               ]
             },
             "calc_coeffs": {
@@ -70310,6 +70131,7 @@
                 1
               ],
               "ShivDamage": [
+                0.1,
                 0.1
               ]
             }
@@ -76730,8 +76552,8 @@
           "name": "Zayıflara Acıma",
           "description": "Syndra rakipleri ve Karanlık Küreleri geri savurarak büyü hasarı verir. Karanlık Kürelerin isabet ettiği rakipler sersemler.",
           "tooltip": "Syndra rakipleri ve <keywordMajor>Karanlık Küreleri</keywordMajor> <status>geri savurarak</status> <magicDamage>{{ totaldamage }} Büyü Hasarı</magicDamage> verir.<br /><br />İtilen <keywordMajor>Karanlık Küreler</keywordMajor> rakipleri {{ stunduration }} saniyeliğine <status>sersemletir</status> ve onlara <magicDamage>{{ totaldamage }} Büyü Hasarı</magicDamage> verir.<br /><br /><evolve>{{ spell.syndrapassive:eupgradethreshold }} Gazap Partikülü</evolve>: Bu yetenek daha geniş bir alana yayılır ve rakipleri {{ upgradedslowduration }} saniyeliğine <status>%{{ upgradedslowamount*100 }}</status> <status>yavaşlatır</status>.{{ spellmodifierdescriptionappend }}",
-          "cooldownBurn": "15",
-          "costBurn": "50",
+          "cooldownBurn": "17/16.5/16/15.5/15",
+          "costBurn": "60",
           "rangeBurn": "650",
           "effectBurn": [
             null,
@@ -85339,11 +85161,11 @@
           "VayneTumble": {
             "data_values": {
               "TotalADRatio": [
-                0.75,
                 0.85,
                 0.95,
                 1.05,
-                1.15
+                1.15,
+                1.25
               ],
               "Duration": [
                 3,
@@ -85854,7 +85676,7 @@
           "rangeBurn": "1575",
           "effectBurn": [
             null,
-            "450/700/925",
+            "450/700/950",
             "7",
             "20",
             "40",
@@ -86037,7 +85859,7 @@
               "e1": [
                 450,
                 700,
-                925,
+                950,
                 0,
                 0
               ],
@@ -86769,10 +86591,10 @@
               ],
               "BaseDamage": [
                 10,
-                30,
-                50,
-                70,
-                90
+                35,
+                60,
+                85,
+                110
               ],
               "BonusRange": [
                 50,
@@ -97684,8 +97506,8 @@
       "stats": {
         "hp": 606,
         "hpperlevel": 106,
-        "mp": 480,
-        "mpperlevel": 23.5,
+        "mp": 420,
+        "mpperlevel": 40,
         "movespeed": 325,
         "armor": 21,
         "armorperlevel": 4.7,
@@ -97742,7 +97564,7 @@
           "rangeBurn": "1000",
           "effectBurn": [
             null,
-            "70/105/140/175/210",
+            "0",
             "0",
             "0",
             "0",
@@ -98328,10 +98150,10 @@
             "data_values": {
               "BaseDamage": [
                 70,
-                105,
-                140,
-                175,
-                210
+                115,
+                160,
+                205,
+                250
               ],
               "BombDuration": [
                 4,
@@ -98395,15 +98217,6 @@
                 6,
                 6,
                 6
-              ]
-            },
-            "effect_amounts": {
-              "e1": [
-                70,
-                105,
-                140,
-                175,
-                210
               ]
             },
             "calc_coeffs": {
@@ -107939,7 +107752,8 @@
         "data_values": {
           "NashorsBaseValue": 15,
           "NashorsAPValue": 0.2,
-          "NashorADValue": 0.33
+          "NashorADValue": 0.33,
+          "NashorHSPValue": 150
         }
       }
     },
@@ -110302,7 +110116,7 @@
     },
     "226662": {
       "name": "Buzdoğan Eldiven",
-      "description": "<mainText><stats><attention>300</attention> Can<br><attention>45</attention> Zırh<br><attention>15</attention> Yetenek Hızı</stats><br><br><passive>Büyülükılıç</passive><br>Bir yetenek kullandıktan sonraki saldırın <OnHit>isabet halinde</OnHit> <physicalDamage>ilave fiziksel hasar</physicalDamage> verir ve 2 saniyeliğine <status>yavaşlatan</status> bir buz alanı oluşturur.</mainText>",
+      "description": "<mainText><stats><attention>300</attention> Can<br><attention>45</attention> Zırh<br><attention>20</attention> Yetenek Hızı</stats><br><br><passive>Büyülükılıç</passive><br>Bir yetenek kullandıktan sonraki saldırın <OnHit>isabet halinde</OnHit> <physicalDamage>ilave fiziksel hasar</physicalDamage> verir ve 2 saniyeliğine <status>yavaşlatan</status> bir buz alanı oluşturur.</mainText>",
       "plaintext": "",
       "from": [],
       "into": [],
@@ -110507,9 +110321,9 @@
         "data_values": {
           "Cooldown": 10,
           "ActiveRadius": 450,
-          "ActivePrimaryTargetHPRatio": 0.06,
+          "ActivePrimaryTargetHPRatio": 0.04,
           "RangedEffectiveness": 0.5,
-          "ActiveSplashHPRatio": 0.1,
+          "ActiveSplashHPRatio": 0.07,
           "RavenousProfaneActiveADRatio": 1.6,
           "VampAmp": 1,
           "CleaveRadius": 350,
@@ -119949,7 +119763,7 @@
     },
     "4015": {
       "name": "Çetrefil",
-      "description": "<mainText><stats><attention>60</attention> Yetenek Gücü<br><attention>%5</attention> Hareket Hızı<br><attention>%22</attention> Zırh Delme<br><attention>%30</attention> Büyü Nüfuzu</stats><br><br><passive>Dev Katili</passive><br>Azami canı seninkinden fazla olan rakip şampiyonlara en fazla %15 İlave Hasar verir.<br><br><rules>Aradaki can farkı 3000 değerinden fazlaysa azami hasar artışına ulaşılır.</rules></mainText>",
+      "description": "<mainText><stats><attention>60</attention> Yetenek Gücü<br><attention>%5</attention> Hareket Hızı<br><attention>%22</attention> Zırh Delme<br><attention>%30</attention> Büyü Nüfuzu<br><attention>%500</attention> Taban Mana Yenilenmesi</stats><br><br><passive>Dev Katili</passive><br>Azami canı seninkinden fazla olan rakip şampiyonlara en fazla %15 İlave Hasar verir.<br><br><rules>Aradaki can farkı 3000 değerinden fazlaysa azami hasar artışına ulaşılır.</rules></mainText>",
       "plaintext": "",
       "from": [],
       "into": [],
@@ -120623,7 +120437,7 @@
     },
     "443079": {
       "name": "Turbo Kimyasal Tankı",
-      "description": "<mainText><stats><attention>600</attention> Can<br><attention>80</attention> Değişken Kuvvet</stats><br><br>Bir sonraki <status>hareketsiz bırakma</status> etkisini yok sayarsın ve bunun yerine yakınına bir hazne bırakırsın (0 sn. bekleme süresi). Hazneyi almak bekleme süresini 15 saniye azaltır ve <scaleHealth>azami canının %20 kadarını</scaleHealth> yeniler. Haznenin üzerine basan rakipler onu yok eder.</mainText>",
+      "description": "<mainText><stats><attention>600</attention> Can<br><attention>80</attention> Değişken Kuvvet</stats><br><br>Bir sonraki <status>hareketsiz bırakma</status> etkisini yok sayarsın ve bunun yerine yakınına bir hazne bırakırsın (0 sn. bekleme süresi). Hazneyi almak bekleme süresini 15 saniye azaltır ve <scaleHealth>azami canının %16 kadarını</scaleHealth> yeniler. Haznenin üzerine basan rakipler onu yok eder.</mainText>",
       "plaintext": "",
       "from": [],
       "into": [],
@@ -120663,7 +120477,7 @@
           "CannisterGroundDuration": 7,
           "CannisterPickupRadius": 115,
           "PickupCooldownRefund": 15,
-          "PickupHealthGain": 0.2,
+          "PickupHealthGain": 0.16,
           "CannisterDropHealthLoss": 0.04
         }
       }
@@ -124032,7 +123846,7 @@
     },
     "6662": {
       "name": "Buzdoğan Eldiven",
-      "description": "<mainText><stats><attention>300</attention> Can<br><attention>50</attention> Zırh<br><attention>15</attention> Yetenek Hızı</stats><br><br><passive>Büyülükılıç</passive><br>Bir yetenek kullandıktan sonraki saldırın <OnHit>isabet halinde</OnHit> <physicalDamage>ilave fiziksel hasar</physicalDamage> verir ve 2 saniyeliğine <status>yavaşlatan</status> bir buz alanı oluşturur.</mainText>",
+      "description": "<mainText><stats><attention>300</attention> Can<br><attention>50</attention> Zırh<br><attention>20</attention> Yetenek Hızı</stats><br><br><passive>Büyülükılıç</passive><br>Bir yetenek kullandıktan sonraki saldırın <OnHit>isabet halinde</OnHit> <physicalDamage>ilave fiziksel hasar</physicalDamage> verir ve 2 saniyeliğine <status>yavaşlatan</status> bir buz alanı oluşturur.</mainText>",
       "plaintext": "Yüksek miktarda büyü direnci sağlar. Yakınındaki rakipleri pasif olarak yavaşlatır. Yakınında yetenek kullanıldığında rakiplere hasar veren ve onları yavaşlatan bir enerji dalgası saçar.",
       "from": [
         "3057",
@@ -125087,8 +124901,8 @@
       },
       "bin_data": {
         "data_values": {
-          "PercentCurrentHPMelee": 9,
-          "PercentCurrentHPRanged": 7,
+          "PercentCurrentHPMelee": 8,
+          "PercentCurrentHPRanged": 6,
           "LethalityBonusModMelee": 15,
           "LethalityBonusModRanged": 12,
           "LethalityBonusDuration": 4,
@@ -129642,7 +129456,7 @@
     },
     "773134": {
       "name": "Hırpalayan",
-      "description": "<mainText><stats><attention>25</attention> Saldırı Gücü</stats><br><br><jadeUnique>Kıyım:</jadeUnique> Bekleme süresinde %10 azalma.<br><jadeUnique>Yıkıcı Vuruş:</jadeUnique> <armorPen>10 Zırh Deşme</armorPen></mainText>",
+      "description": "<mainText><stats><attention>25</attention> Saldırı Gücü</stats><br><br><jadeUnique>Kıyım:</jadeUnique> Bekleme Süresinde %10 Azalma<br><jadeUnique>Yıkıcı Vuruş:</jadeUnique> <armorPen>10 Zırh Deşme</armorPen></mainText>",
       "plaintext": "",
       "from": [
         "771036",
@@ -131003,7 +130817,7 @@
     },
     "773222": {
       "name": "Mikael'in Kazanı",
-      "description": "<mainText><stats><attention>40</attention> Büyü Direnci<br>5 saniyede bir <attention>7</attention> Can Yenilenmesi<br>5 saniyede bir <attention>18</attention> Mana Yenilenmesi</stats><br><br><jadeUnique>Mana Kaynağı:</jadeUnique> Her %1 Eksik Mana başına <scaleMana>mana yenilenmesini</scaleMana> %1 arttırır.<jadeUnique>Aktif</jadeUnique> 180 sn.<br>Bir takım arkadaşının üstündeki <status>sersemletme, yavaşlatma, kışkırtma, korkutma, susturma, körleştirme</status> ve <status>hareketsiz bırakma</status> etkilerini kaldırır ve o şampiyonu <healing>150</healing> (<scaleHealth>+ azami canının %10 kadarı</scaleHealth>) Can <healing>iyileştirir</healing>.</mainText>",
+      "description": "<mainText><stats><attention>40</attention> Büyü Direnci<br>5 saniyede bir <attention>7</attention> Can Yenilenmesi<br>5 saniyede bir <attention>18</attention> Mana Yenilenmesi</stats><br><br><jadeUnique>Mana Kaynağı:</jadeUnique> Her %1 Eksik Mana başına <scaleMana>mana yenilenmesini</scaleMana> %1 arttırır.<jadeUnique>Aktif</jadeUnique> 180 sn.<br>Bir takım arkadaşının üstündeki tüm <status>sersemletme, yavaşlatma, kışkırtma, korkutma, susturma, kör etme</status> ve <status>hareketsiz bırakma</status> etkilerini kaldırır. Ayrıca o şampiyonu <healing>150</healing> (<scaleHealth>+%10 Azami Can</scaleHealth>) Can <healing>iyileştirir</healing>.</mainText>",
       "plaintext": "",
       "from": [
         "773096",
