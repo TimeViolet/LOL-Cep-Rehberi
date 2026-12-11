@@ -1,7 +1,127 @@
 {
-  "updated_at": "2026-11-27T18:07:14.979707+00:00",
+  "updated_at": "2026-12-10T20:39:30.054782+00:00",
   "max_patches": 10,
   "patches": [
+    {
+      "patch": "26.24",
+      "riot_version": "16.24.1",
+      "prev_riot_version": "16.23.1",
+      "date": "2026-12-10",
+      "counts": {
+        "changed_champions": 16,
+        "buff_champions": 5,
+        "nerf_champions": 8,
+        "adjustment_champions": 3,
+        "changed_items": 1
+      },
+      "headline": "26.24 Yaması: Suikastçı ve Büyücü Dengelemeleriyle Metada Kabuk Değişimi",
+      "overview": "26.24 yaması, Darius, Briar ve Wukong gibi güçlü dövüşçülerin yanı sıra Ryze, Kai'Sa ve Ekko gibi popüler karakterlerin zayıflatılmasıyla meta dengelerini sarsıyor. Akshan, Neeko ve Vayne gibi isimlere yapılan güçlendirmeler ise alt koridor ve orta koridorda alternatif taşıyıcıların önünü açıyor.",
+      "roles": {
+        "top": {
+          "role_label": "Üst Koridor",
+          "rising_archetypes": [
+            "Dövüşçü"
+          ],
+          "falling_archetypes": [
+            "Dövüşçü/Tank"
+          ],
+          "summary": "Darius ve Wukong gibi dayanıklı dövüşçülerin hasar ile yetenek oranlarının düşmesi, üst koridorda alternatif tercihlere alan açarken, Rumble ve Kennen gibi esnek heriflerin metadaki yerini sağlamlaştırıyor."
+        },
+        "jungle": {
+          "role_label": "Orman",
+          "rising_archetypes": [
+            "Suikastçı/Savaşçı"
+          ],
+          "falling_archetypes": [
+            "Saldırgan Ormancılar"
+          ],
+          "summary": "Briar ve Shaco gibi ormancıların hasar ve tuzak oranlarının zayıflatılması, Nocturne gibi tanklık ve direnç değerleri artırılan ormancıların popülaritesini artırıyor."
+        },
+        "mid": {
+          "role_label": "Orta Koridor",
+          "rising_archetypes": [
+            "Nişancı/Suikastçı",
+            "Büyücü"
+          ],
+          "falling_archetypes": [
+            "Kontrol Büyücüleri"
+          ],
+          "summary": "Ryze ve Ekko'nun zayıflatılması klasik orta koridor büyücülerini geriye iterken, Akshan ve Neeko güçlendirmeleri bu koridorda daha agresif ve işlevsel alternatifleri öne çıkarıyor."
+        },
+        "bot": {
+          "role_label": "Alt Koridor",
+          "rising_archetypes": [
+            "Hamle Odaklı Nişancılar"
+          ],
+          "falling_archetypes": [
+            "Hibrit Taşıyıcılar"
+          ],
+          "summary": "Kai'Sa'nın Q yeteneği hasar oranlarının düşürülmesiyle zayıflarken, Vayne'in Q yeteneği saldırı gücü oranının artmasıyla doğrudan güç kazanıyor ve nişancı tercihleri bu eksende kayıyor."
+        },
+        "support": {
+          "role_label": "Destek",
+          "rising_archetypes": [
+            "Büyücü Destekler"
+          ],
+          "falling_archetypes": [
+            "Tank Destekler"
+          ],
+          "summary": "Leona'nın taban zırhının düşürülmesi tank desteklerin dayanıklılığını azaltırken, Neeko ve Ivern gibi yetenek gücü odaklı desteklerin güçlenmesi harita üzerindeki büyü hasarı baskısını artırıyor."
+        }
+      },
+      "winners": [
+        {
+          "name": "Akshan",
+          "category": "Nişancı",
+          "reason": "E yeteneğinin taban hasarı artırıldı ve isabet halinde hasar oranı eklendi."
+        },
+        {
+          "name": "Vayne",
+          "category": "Nişancı",
+          "reason": "Q yeteneğinin toplam saldırı gücü oranı seviye başına yükseltildi."
+        },
+        {
+          "name": "Neeko",
+          "category": "Büyücü",
+          "reason": "W pasif hasar oranı eklendi ve E kök tutma süresi artırıldı."
+        },
+        {
+          "name": "Nocturne",
+          "category": "Savaşçı",
+          "reason": "Seviye başına zırh ve büyü direnci artış oranları iyileştirildi."
+        }
+      ],
+      "losers": [
+        {
+          "name": "Ryze",
+          "category": "Büyücü",
+          "reason": "Q ve E yeteneklerinin temel hasar değerleri sıfırlanarak büyük oranda zayıflatıldı."
+        },
+        {
+          "name": "Kai'Sa",
+          "category": "Nişancı",
+          "reason": "Q yeteneğinin hem taban hasarı hem de AP oranı düşürüldü."
+        },
+        {
+          "name": "Darius",
+          "category": "Dövüşçü",
+          "reason": "Pasif kanama hasarı her yük başına düşürüldü."
+        },
+        {
+          "name": "Leona",
+          "category": "Tank",
+          "reason": "Taban zırh değeri 43'ten 38'e indirildi."
+        }
+      ],
+      "item_class_shifts": [
+        {
+          "class_name": "Tank",
+          "direction": "adjustment",
+          "summary": "Buzdoğan Eldiven üzerindeki yetenek hızı artırılırken genel tank eşyası çeşitliliği korunmuştur."
+        }
+      ],
+      "consecutive_trend": "26.22 ve 26.23 yamalarındaki geç oyun büyücülerini destekleyen ve erken koridor değerlerini törpüleyen çizgi, bu yamada bazı dominant büyücülerin (Ryze, Ekko) zayıflatılması ve erken oyun nişancı/suikastçı dengelerinin yeniden ele alınmasıyla devam etmektedir."
+    },
     {
       "patch": "26.23",
       "riot_version": "16.23.1",

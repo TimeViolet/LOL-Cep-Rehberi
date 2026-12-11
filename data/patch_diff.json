@@ -1,31 +1,49 @@
 {
   "meta": {
-    "old_version": "16.22.1",
-    "new_version": "16.23.1",
-    "generated_at": "2026-11-27T18:07:02.599493+00:00",
+    "old_version": "16.23.1",
+    "new_version": "16.24.1",
+    "generated_at": "2026-12-10T20:36:55.905382+00:00",
     "checked_champions": 13,
     "changed_champions": 1,
     "checked_items": 112,
-    "changed_items": 1,
+    "changed_items": 0,
     "has_personal_changes": true
   },
   "champions": [
     {
-      "id": 4,
-      "riot_id": "Vi",
-      "display_name": "4. Vi",
+      "id": 6,
+      "riot_id": "Briar",
+      "display_name": "6. Briar",
       "stats": [],
       "passive": null,
       "spells": [
         {
-          "slot": "E",
-          "name": "Yılmaz Güç",
+          "slot": "Q",
+          "name": "Kudurtan Açlık",
           "changes": {
             "bin_values": [
               {
-                "field": "BaseDamage",
-                "before": "10/30/50/70/90",
-                "after": "10/35/60/85/110"
+                "field": "TotalDamage",
+                "before": "0.6/0.8",
+                "after": "0.6"
+              }
+            ]
+          }
+        },
+        {
+          "slot": "E",
+          "name": "Dehşet Çığlığı",
+          "changes": {
+            "bin_values": [
+              {
+                "field": "WallHitBaseDamage",
+                "before": "140/215/290/365/440",
+                "after": "120/185/250/315/380"
+              },
+              {
+                "field": "WallHitDamage",
+                "before": "2.4",
+                "after": "2/2.4"
               }
             ]
           }
@@ -33,30 +51,5 @@
       ]
     }
   ],
-  "items": [
-    {
-      "item_id": "6699",
-      "official_name": "Elektrikli Devirkılıcı",
-      "status": "modified",
-      "used_by_champions": [
-        "Briar",
-        "Talon"
-      ],
-      "in_glossary": true,
-      "changes": {
-        "bin_values": [
-          {
-            "field": "PercentCurrentHPMelee",
-            "before": "9",
-            "after": "8"
-          },
-          {
-            "field": "PercentCurrentHPRanged",
-            "before": "7",
-            "after": "6"
-          }
-        ]
-      }
-    }
-  ]
+  "items": []
 }
